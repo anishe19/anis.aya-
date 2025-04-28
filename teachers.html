@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teachers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    :root {
+        --primary-color: #4270f4;
+        --primary-light: #edf0fb;
+        --primary-dark: #0f2a65;
+        --secondary-color: #3b3f5c;
+        --gray-light: #f5f7ff;
+        --gray-medium: #e6e9f4;
+        --gray-dark: #828795;
+        --danger: #f36c6c;
+        --success: #2dbf78;
+        --white: #ffffff;
+        --text-primary: #262a39;
+        --text-secondary: #6c7380;
+        --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        --sidebar-width: 280px;
+        --header-height: 80px;
+        --border-radius: 18px;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    
+    body {
+        background-color: var(--gray-light);
+        color: var(--primary-color);
+        display: flex;
+        min-height: 100vh;
+    }
+    
+    .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100px; /* tu peux ajuster selon ta préférence */
+        padding-bottom: 20px;
+    }
+    
+    .logo img {
+        margin-top: 20px;
+        max-height: 130px;
+        max-width: 100%;
+        object-fit: contain;
+    }
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--white);
+    border-right: 1px solid var(--gray-medium);
+    padding: 35px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.03);
+    transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 0 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+}
+
+.nav-item i {
+    margin-right: 15px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Main Content Styles */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    max-width: 1800px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: 0;
+}
+/* Main Content Styles */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    max-width: 1800px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+.welcome-title {
+    font-size: 30px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--text-primary), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@media (max-width: 992px) {
+    .sidebar {
+        width: 80px;
+        padding: 25px 0;
+    }
+
+    .nav-item span {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .nav-item i {
+        margin-right: 0;
+        font-size: 20px;
+    }
+
+    .main-content {
+        margin-left: 80px;
+    }
+}
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-title {
+        font-size: 24px;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300&family=Poppins:wght@100;200;300;400&display=swap');
+
+
+:root{
+    --dark1: #0000004d;
+    --dark2: #181c20;
+    --dark3: #212529;
+    --dark4: #2d3135;
+    --dark5: #424549;
+    --dark6: #404346;
+    --dark7: #9c9c9c;
+    --dark8: #dae0e7;
+    --dark9: #262a2e;
+    --red1: #902e31;
+}
+
+
+
+.container {
+    padding: 30px;
+    background-color: var(--white);
+    /* border-radius: var(--border-radius); */
+    border-radius:8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin: 30px 0;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+
+  .container:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  }
+  
+
+  .container header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .container header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .container .addMemberBtn button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.3s;
+  }
+  
+  .container .addMemberBtn button:hover {
+    background-color: var(--primary-dark);
+  }
+
+
+
+  .filterEntries .entries {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.filterEntries .entries select,
+.filterEntries .filter input {
+    padding: 8px 12px; 
+    border: 1px solid var(--gray-medium);
+    color: var(--text-primary);
+    background: var(--white);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 13px; 
+    box-shadow: var(--card-shadow);
+    height: 32px; 
+    min-width: 80px; 
+}
+
+.filterEntries .entries select:hover,
+.filterEntries .filter input:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
+}
+
+.filterEntries .entries select {
+    padding: 6px 10px;
+}
+
+.filterEntries .filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filter input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
+}
+header .addMemberBtn button, .popup header .closeBtn, .popup footer .submitBtn{
+    padding: 9px 14px;
+    color: var(--dark2);
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    pointer-events: auto;
+    outline: none;
+    border: 1px solid var(--primary-color);
+    background: var(--white);
+    border-radius: 5px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-color: var(--white);
+    font-size: 14px;
+    color: var(--text-primary);
+    border-radius: 6px; 
+    overflow: hidden;
+}
+
+table thead {
+    background-color: var(--gray-medium);
+}
+
+table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-light);
+    font-weight: 500;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: var(--gray-light);
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--white);
+}
+
+table td img {
+    height: 40px;
+    width: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+table td button {
+    width: 35px;
+    height: 35px;
+    margin: 0 3px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+table td button:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+table td button.readBtn {
+    background-color: var(--gray-light);
+    color: var(--text-secondary);
+}
+
+table td button.readBtn:hover {
+    background-color: var(--gray-dark);
+    color: var(--white);
+}
+
+table td button.editBtn {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+table td button.editBtn:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+table td button.deleteBtn {
+    background-color: #ffebeb;
+    color: var(--danger);
+}
+
+table td button.deleteBtn:hover {
+    background-color: var(--danger);
+    color: var(--white);
+}
+
+table td button i {
+    font-size: 16px;
+}
+
+.container footer{
+    margin-top: 25px;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container footer span{
+    color: var(--dark8);
+}
+
+footer .pagination {
+    display: flex;
+}
+
+/* Style général des boutons de pagination */
+footer .pagination button {
+    width: 40px;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
+    border-left: none;
+    background-color: var(--gray-light); /* ✅ Couleur d'arrière-plan claire */
+    color: var(--text-primary); /* ✅ Texte assorti */
+    transition: background-color 0.3s;
+    
+}
+
+/* ✅ Premier bouton (Previous) */
+.pagination button:first-child {
+    width: 90px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-left: 1px solid var(--gray-medium);
+    background-color: var(--primary-color);
+    color: var(--white);/* ✅ Texte blanc */
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ✅ Dernier bouton (Next) */
+.pagination button:last-child {
+    width: 90px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background-color: var(--primary-color);
+    color: var(--white); /* ✅ Texte blanc */
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ✅ Bouton actif ou au survol */
+.pagination button.active,
+.pagination button:hover {
+    background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+    color: var(--white);
+}
+
+/* ✅ Activer le bouton Previous si possible */
+.pagination button.act:first-child {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ✅ Activer le bouton Next si possible */
+.pagination button.act:last-child {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+
+table tr .empty{
+    padding: 6px;
+    background: var(--gray-light);
+}
+
+
+
+/* Popup Form */
+
+.dark_bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.dark_bg.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup {
+  background: var(--white);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.7);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.popup.active {
+  transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup header {
+  padding: 20px;
+  border-bottom: 1px solid var(--gray-medium);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popup header h2 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.popup header .closeBtn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.popup header .closeBtn:hover {
+  background: var(--gray-light);
+  color: var(--text-primary);
+}
+
+.popup footer{
+  padding: 12px 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.popup footer .submitBtn {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.popup footer .submitBtn:hover {
+    background-color: #0f2a65;
+}
+.popup form{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(90vh - 120px);
+    overflow-y: auto;
+}
+
+.popup .imgholder{
+    width: 180px;
+    height: 180px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto 20px;
+}
+
+.popup .imgholder .upload{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(0,0,0,0.3);
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    cursor: pointer;
+    display: none;
+}
+.imgholder:hover .upload{
+    display: flex !important;
+}
+
+.imgholder .upload input{
+    display: none;
+}
+
+.imgholder .upload i{
+    color: white;
+    font-size: 35px;
+    font-weight: 300;
+}
+
+.imgholder .img{
+    width: 100%;
+    height: 100%;
+}
+
+form .inputFieldContainer .nameField,
+form .inputFieldContainer .ModuleCityField,
+form .inputFieldContainer .postSalary{
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+form .inputFieldContainer .nameField input,
+form .inputFieldContainer .ModuleCityField input,
+form .inputFieldContainer .postSalary input{
+    width: 200px;
+}
+
+.inputFieldContainer .form_control{
+    margin: 10px 0;
+}
+
+.inputFieldContainer .form_control label{
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.form_control select,
+.form_control input{
+  padding: 10px;
+  border: 1px solid var(--gray-medium);
+  color: var(--text-primary);
+  background: var(--white);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+.inputFieldContainer .form_control{
+  margin: 10px 0;
+}
+.form_control select:hover,
+.form_control input:hover{
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button{
+    display: none;
+}
+
+
+.active{
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.class-checkbox:hover {
+  background-color: var(--primary-light);
+  border-color: var(--primary-color);
+}
+
+.class-checkbox input[type="checkbox"]:checked + span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.class-checkbox input[type="checkbox"]:checked {
+  accent-color: var(--primary-color);
+}
+
+.form-section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-section:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+.class-checkbox:hover {
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.class-checkbox input[type="checkbox"]:checked + span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.class-checkbox input[type="checkbox"]:checked {
+  accent-color: var(--primary-color);
+}
+
+.class-group {
+  transition: all 0.3s ease;
+}
+
+.class-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .classes-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .popup {
+    width: 95vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .classes-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.level-group:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.class-checkbox:hover {
+  border-color: var(--primary-color);
+  background-color: var(--primary-light);
+}
+
+.class-checkbox input[type="checkbox"]:checked + span {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.class-checkbox input[type="checkbox"]:checked {
+  accent-color: var(--primary-color);
+}
+
+.semester-section {
+  transition: all 0.3s ease;
+}
+
+.semester-section:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .year-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Add these button styles */
+.addMemberBtn {
+  display: flex;
+  gap: 10px;
+}
+
+.addMemberBtn button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  color: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+
+
+.addMemberBtn .newBtn {
+  background-color: var(--primary-color);
+}
+
+.addMemberBtn .newBtn:hover {
+  background-color: var(--primary-dark);
+}
+
+.addMemberBtn button i {
+  font-size: 16px;
+}
+  </style>
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <div class="logo"><img src="./logo1.png" alt="Logo"></div>
+    <div class="nav-menu">
+      <a href="log.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="sudent.html" class="nav-item"><i class="fas fa-user-graduate"></i><span>Students</span></a>
+      <a href="teachers.html" class="nav-item active"><i class="fas fa-chalkboard-teacher"></i><span>Teachers</span></a>
+      <a href="parent.html" class="nav-item"><i class="fas fa-user-friends"></i><span>Parents</span></a>
+      <a href="schooltimetable.html" class="nav-item"><i class="fas fa-table"></i><span>School timetable</span></a>
+      <a href="adminanalystics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="admincalendar.html" class="nav-item"><i class="far fa-calendar-alt"></i><span>Calendar</span></a>
+      <a href="message.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+      <a href="adminprofile.html" class="nav-item"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+      <a href="ex.html" class="nav-item"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+    </div>
+  </div>
+
+  
+  <div class="main-content">
+    <div class="header">
+      <div class="welcome-section">
+        <h1 class="welcome-title">Teacher registration.</h1>
+      </div>
+    </div>
+
+    <div class="container">
+      <header>
+        <div class="filterEntries">
+          <div class="entries">
+            <span>Show :</span>
+            <select name="" id="table_size">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+            <span>entries.</span>
+          </div>
+
+          <div class="filter" style="margin-top: 10px;">
+            <label for="search">Search :</label>
+            <input type="search" id="search" placeholder="Enter name/class">
+          </div>
+        </div>
+
+        <div class="addMemberBtn">
+          <button class="printBtn" style="margin-right: 10px; background-color: var(--success);"><i class="fas fa-print"></i> Print List</button>
+          <button class="newBtn"> New member</button>
+        </div>
+      </header>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr class="heading">
+              <th>Id</th>
+              <th>Picture</th>
+              <th>Full Name</th>
+              <th>Module</th>
+              <th>Class</th>
+              <th>Date of Birth</th>
+              <th>Phone</th>
+              <th>Password</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody class="userInfo">
+           
+          </tbody>
+        </table>
+      </div>
+
+      <footer>
+        <span class="showEntries" style="color: #2c2c2c;">Showing entries</span>
+        <div class="pagination"></div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="dark_bg">
+    <div class="popup">
+      <header>
+        <h2 class="modalTitle">Fill the Form</h2>
+        <button class="closeBtn">&times;</button>
+      </header>
+  
+      <div class="body">
+        <form id="myForm" action="teacher_crud.php" method="POST" enctype="multipart/form-data">
+          
+          <!-- Image Holder Section -->
+          <div class="form-section" style="text-align: center; padding: 20px; margin: 0 20px; margin-bottom: 20px;">
+            <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; text-align: left;">
+              Profile Photo
+            </h3>
+            <div class="imgholder" style="width: 160px; height: 160px; margin: 0 auto; position: relative; border-radius: 50%; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+              <label for="uploadimg" class="upload" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: none; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s ease;">
+                <input type="file" name="photo" id="uploadimg" accept="image/*" style="display: none;">
+                <i class="fa-solid fa-plus" style="color: white; font-size: 24px;"></i>
+              </label>
+              <img src="./user.png" alt="User" class="img" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p style="color: var(--text-secondary); font-size: 12px; margin-top: 10px;">
+              Click to upload photo (JPG, JPEG, PNG)
+            </p>
+          </div>
+
+          <!-- Rest of the form content -->
+          <div class="inputFieldContainer" style="display: flex; flex-direction: column; gap: 20px; padding: 0 20px;">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+              <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+                Personal Information
+              </h3>
+            <!-- First & Last Name -->
+            <div style="display: flex; gap: 20px;">
+              <div class="form_control" style="flex: 1;">
+                <label for="fName">First Name:</label>
+                <input type="text" name="first_name" id="fName" required>
+              </div>
+              <div class="form_control" style="flex: 1;">
+                <label for="lName">Last Name:</label>
+                <input type="text" name="last_name" id="lName" required>
+              </div>
+            </div>
+  
+              <div class="form_control" style="margin-top: 15px;">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" name="birth_date" id="dob" required>
+              </div>
+              </div>
+
+            <!-- Teaching Information Section -->
+            <div class="form-section">
+              <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+                Teaching Information
+              </h3>
+              <div class="form_control">
+                <label for="module">Module:</label>
+                <select name="module" id="module" required>
+                  <option value="">Select a module</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Science">Science</option>
+                  <option value="Arabic">Arabic</option>
+                  <option value="French">French</option>
+                  <option value="English">English</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Islamic Education">Islamic Education</option>
+                  <option value="Art Education">Art Education</option>
+                  <option value="Computer Science">Computer Science</option>
+                </select>
+              </div>
+  
+            <div class="form_control">
+                <label>Classes:</label>
+                <div class="classes-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 8px;">
+                  <!-- Semester 1 -->
+                  <div class="semester-group" style="background: var(--gray-light); padding: 12px; border-radius: 8px;">
+                    <div style="font-weight: 600; color: var(--primary-color); margin-bottom: 10px; font-size: 14px; border-bottom: 1px solid var(--primary-light); padding-bottom: 5px;">Semester 1</div>
+                    
+                    <!-- Level 1 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;"> 1st Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="1MS1:1" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="1MS2:1" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+            </div>
+  
+                    <!-- Level 2 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">2nd Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="2MS1:1" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="2MS2:1" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 3 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">3rd Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="3MS1:1" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="3MS2:1" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 4 -->
+                    <div class="level-group">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">4th Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="4MS1:1" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester1][]" value="4MS2:1" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Semester 2 -->
+                  <div class="semester-group" style="background: var(--gray-light); padding: 12px; border-radius: 8px;">
+                    <div style="font-weight: 600; color: var(--primary-color); margin-bottom: 10px; font-size: 14px; border-bottom: 1px solid var(--primary-light); padding-bottom: 5px;">Semester 2</div>
+                    
+                    <!-- Level 1 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">1st Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="1MS1:2" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="1MS2:2" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 2 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">2nd Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="2MS1:2" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="2MS2:2" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 3 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">3rd Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="3MS1:2" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="3MS2:2" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 4 -->
+                    <div class="level-group">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">4th Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="4MS1:2" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester2][]" value="4MS2:2" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Semester 3 -->
+                  <div class="semester-group" style="background: var(--gray-light); padding: 12px; border-radius: 8px;">
+                    <div style="font-weight: 600; color: var(--primary-color); margin-bottom: 10px; font-size: 14px; border-bottom: 1px solid var(--primary-light); padding-bottom: 5px;">Semester 3</div>
+                    
+                    <!-- Level 1 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">1st Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="1MS1:3" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="1MS2:3" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 2 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">2nd Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="2MS1:3" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="2MS2:3" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 3 -->
+                    <div class="level-group" style="margin-bottom: 12px;">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">3rd Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="3MS1:3" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="3MS2:3" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Level 4 -->
+                    <div class="level-group">
+                      <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; display: flex; align-items: center;">
+                        <span style="background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">4th Year</span>
+                        <span style="color: var(--text-secondary); font-size: 12px;">Class:</span>
+                      </div>
+                      <div style="display: flex; gap: 8px;">
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="4MS1:3" style="width: 16px; height: 16px;">
+                          <span>MS1</span>
+                        </label>
+                        <label class="class-checkbox" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--gray-medium); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; background: var(--white);">
+                          <input type="checkbox" name="classes[semester3][]" value="4MS2:3" style="width: 16px; height: 16px;">
+                          <span>MS2</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Information Section -->
+            <div class="form-section">
+              <h3 style="color: var(--text-primary); margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+                Contact Information
+              </h3>
+            <div class="form_control">
+              <label for="email">Email:</label>
+              <input type="email" name="email" id="email" required>
+            </div>
+  
+              <div class="form_control" style="margin-top: 15px;">
+              <label for="phone">Phone:</label>
+              <input type="tel" name="phone" id="phone" required>
+            </div>
+            </div>
+          </div>
+
+          <!-- Submit Button - Moved outside the scrollable area -->
+          <div style="padding: 20px; text-align: right; border-top: 1px solid var(--gray-medium); background: var(--white); position: sticky; bottom: 0;">
+            <button type="submit" form="myForm" class="submitBtn" style="background-color: var(--primary-color); color: var(--white); border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.3s ease;">
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // --------------------------- VARIABLES ---------------------------
+    const sidebar = document.querySelector(".sidebar");
+    const toggleSidebarBtn = document.querySelector("#toggleSidebar");
+    const addMemberBtn = document.querySelector(".addMemberBtn button:last-child");
+    const popup = document.querySelector(".popup");
+    const darkBg = document.querySelector(".dark_bg");
+    const closeBtn = document.querySelector(".closeBtn");
+    const form = document.querySelector("form");
+    const tableBody = document.querySelector("tbody");
+    const searchInput = document.querySelector(".filter input");
+    const entriesSelect = document.querySelector(".entries select");
+    const pagination = document.querySelector(".pagination");
+    
+    let teachers = [];  // Initialize the teachers array
+    let currentPage = 1;
+    let rowsPerPage = 5;
+    let idCounter = 1;
+
+    function filteredTeachers() {
+      const keyword = searchInput.value.toLowerCase();
+      return teachers.filter(teacher =>
+        teacher.fullName.toLowerCase().includes(keyword) ||
+        (teacher.class && teacher.class.toLowerCase().includes(keyword)) ||
+        teacher.phone.includes(keyword)
+      );
+    }
+
+    function loadTeachers() {
+      fetch('teacher_crud.php')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('Received data:', data);
+          
+          if (Array.isArray(data)) {
+            teachers = data.map(teacher => ({
+              id: teacher.id,
+              photo: teacher.photo,
+              first_name: teacher.first_name,
+              last_name: teacher.last_name,
+              fullName: `${teacher.first_name} ${teacher.last_name}`,
+              module: teacher.module,
+              class: teacher.classes.map(c => c.class_name).join(', '),
+              birth_date: teacher.birth_date,
+              email: teacher.email,
+              phone: teacher.phone,
+              password: teacher.password
+            }));
+            
+            console.log('Processed teachers:', teachers);
+            renderTable(filteredTeachers());
+          } else if (data.error) {
+            throw new Error(data.error);
+          } else {
+            throw new Error('Invalid data format received from server');
+          }
+        })
+        .catch(error => {
+          console.error('Error loading teachers:', error);
+          tableBody.innerHTML = `<tr><td class="empty" colspan="10" style="text-align: center;">Error loading teachers: ${error.message}</td></tr>`;
+        });
+    }
+
+    // Call loadTeachers when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM Content Loaded - Starting teacher load');
+      loadTeachers();
+    });
+
+    // Update renderTable function
+    function renderTable(data) {
+      tableBody.innerHTML = "";
+      
+      if (!Array.isArray(data) || data.length === 0) {
+        tableBody.innerHTML = `<tr><td class="empty" colspan="10" style="text-align: center;">No teachers found.</td></tr>`;
+        pagination.innerHTML = "";
+        return;
+      }
+      
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      const paginatedData = data.slice(start, end);
+      
+      paginatedData.forEach(teacher => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${teacher.id}</td>
+          <td><img src="${teacher.photo}" alt="Teacher"></td>
+          <td>${teacher.fullName}</td>
+          <td>${teacher.module}</td>
+          <td>${teacher.class}</td>
+          <td>${teacher.birth_date}</td>
+          <td>${teacher.phone}</td>
+          <td>${teacher.password}</td>
+          <td>
+            <button class="readBtn" data-id="${teacher.id}"><i class="fa-regular fa-eye"></i></button>
+            <button class="editBtn" data-id="${teacher.id}"><i class="fas fa-edit"></i></button>
+            <button class="deleteBtn" data-id="${teacher.id}"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+      
+      renderPagination(data);
+    }
+
+    function renderPagination(data) {
+      const totalPages = Math.ceil(data.length / rowsPerPage);
+      pagination.innerHTML = "";
+    
+      const prevBtn = document.createElement("button");
+      prevBtn.textContent = "Previous";
+      prevBtn.disabled = currentPage === 1;
+      if (!prevBtn.disabled) prevBtn.classList.add("act");
+      prevBtn.onclick = () => {
+        currentPage--;
+        renderTable(filteredTeachers());
+      };
+    
+      const nextBtn = document.createElement("button");
+      nextBtn.textContent = "Next";
+      nextBtn.disabled = currentPage === totalPages;
+      if (!nextBtn.disabled) nextBtn.classList.add("act");
+      nextBtn.onclick = () => {
+        currentPage++;
+        renderTable(filteredTeachers());
+      };
+    
+      pagination.appendChild(prevBtn);
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        if (i === currentPage) btn.classList.add("active");
+        btn.onclick = () => {
+          currentPage = i;
+          renderTable(filteredTeachers());
+        };
+        pagination.appendChild(btn);
+      }
+      pagination.appendChild(nextBtn);
+    }
+
+    // Add event listeners
+    searchInput.addEventListener("input", () => {
+      currentPage = 1;
+      renderTable(filteredTeachers());
+    });
+    
+    entriesSelect.addEventListener("change", () => {
+      rowsPerPage = parseInt(entriesSelect.value);
+      currentPage = 1;
+      renderTable(filteredTeachers());
+    });
+
+    // Add the table event listeners
+    tableBody.addEventListener("click", e => {
+      const readBtn = e.target.closest(".readBtn");
+      const editBtn = e.target.closest(".editBtn");
+      const deleteBtn = e.target.closest(".deleteBtn");
+    
+      if (readBtn) {
+        const id = readBtn.dataset.id;
+        readInfo(id);
+      }
+    
+      if (editBtn) {
+        const id = editBtn.dataset.id;
+        editInfo(id);
+      }
+    
+      if (deleteBtn) {
+        const id = deleteBtn.dataset.id;
+        if (confirm("Are you sure you want to delete this teacher?")) {
+          const formData = new FormData();
+          formData.append("action", "delete");
+          formData.append("id", id);
+          
+          fetch("teacher_crud.php", {
+            method: "POST",
+            body: formData
+          })
+          .then(response => response.json())
+          .then(result => {
+            if (result.status === "success") {
+              loadTeachers(); // Reload the table
+            } else {
+              alert("Delete failed: " + result.message);
+            }
+          })
+          .catch(err => {
+            console.error("Delete error:", err);
+            alert("Error deleting teacher.");
+          });
+        }
+      }
+    });
+
+    // Update form submit handler
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      const phone = formData.get("phone").trim();
+      
+      // Validate phone number
+      if (!/^\d{10}$/.test(phone)) {
+        alert("Phone number must contain exactly 10 digits.");
+        return;
+      }
+      
+      // --- Collect checked classes and convert to JSON ---
+      const checkedClasses = [];
+      form.querySelectorAll('input[type="checkbox"][name^="classes["]:checked').forEach(cb => {
+        const [className, semester] = cb.value.split(":");
+        checkedClasses.push({ name: className, semester: Number(semester) });
+      });
+      formData.append("classes", JSON.stringify(checkedClasses));
+      // ---------------------------------------------------
+      
+      // Add action based on whether we're editing or adding
+      if (form.dataset.editing) {
+        formData.append("action", "update");
+        formData.append("id", form.dataset.editing);
+      } else {
+        formData.append("action", "add");
+      }
+      
+      try {
+        const response = await fetch("teacher_crud.php", {
+          method: "POST",
+          body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === "success") {
+          alert(result.message);
+          closePopup();
+          loadTeachers(); // Reload the table
+        } else {
+          alert("Error: " + result.message);
+        }
+      } catch (err) {
+        console.error("Save error:", err);
+        alert("Could not save teacher.");
+      }
+    });
+
+    // Add other event listeners
+    addMemberBtn.addEventListener("click", openPopup);
+    closeBtn.addEventListener("click", closePopup);
+    darkBg.addEventListener("click", (e) => {
+      if (e.target === darkBg) closePopup();
+    });
+
+    // Add these functions for handling teacher data
+    function readInfo(id) {
+      const teacher = teachers.find(t => t.id == id);
+      if (!teacher) return;
+      
+      // Reset form and disable all fields
+      form.reset();
+      
+      // Set form values
+      document.getElementById("fName").value = teacher.first_name;
+      document.getElementById("lName").value = teacher.last_name;
+      document.getElementById("module").value = teacher.module;
+      document.getElementById("dob").value = teacher.birth_date;
+      document.getElementById("email").value = teacher.email;
+      document.getElementById("phone").value = teacher.phone;
+      
+      // Set photo if exists
+      const imgElement = document.querySelector('.imgholder .img');
+      imgElement.src = teacher.photo || './user.png';
+      
+      // Hide the photo upload button in read mode
+      document.querySelector('.upload').style.display = 'none';
+      
+      // Disable all form fields for read-only view
+      const formElements = form.elements;
+      for (let i = 0; i < formElements.length; i++) {
+        formElements[i].disabled = true;
+      }
+      
+      // Hide the submit button in read mode
+      document.querySelector('.submitBtn').style.display = 'none';
+      
+      // Change popup title
+      document.querySelector('.modalTitle').textContent = 'Teacher Information';
+      
+      openPopup();
+    }
+
+    function editInfo(id) {
+      const teacher = teachers.find(t => t.id == id);
+      if (!teacher) return;
+      
+      // Reset form and enable all fields
+      form.reset();
+      
+      // Set form values
+      document.getElementById("fName").value = teacher.first_name;
+      document.getElementById("lName").value = teacher.last_name;
+      document.getElementById("module").value = teacher.module;
+      document.getElementById("dob").value = teacher.birth_date;
+      document.getElementById("email").value = teacher.email;
+      document.getElementById("phone").value = teacher.phone;
+      
+      // Set photo if exists
+      const imgElement = document.querySelector('.imgholder .img');
+      imgElement.src = teacher.photo || './user.png';
+      
+      // Show the photo upload button in edit mode
+      document.querySelector('.upload').style.display = 'flex';
+      
+      // Enable all form fields for editing
+      const formElements = form.elements;
+      for (let i = 0; i < formElements.length; i++) {
+        formElements[i].disabled = false;
+      }
+      
+      // Show the submit button in edit mode
+      document.querySelector('.submitBtn').style.display = 'block';
+      
+      // Change popup title
+      document.querySelector('.modalTitle').textContent = 'Edit Teacher Information';
+      
+      // Set editing mode
+      form.dataset.editing = id;
+      
+      openPopup();
+    }
+
+    function openPopup() {
+      darkBg.classList.add('active');
+      popup.classList.add('active');
+    }
+
+    function closePopup() {
+      darkBg.classList.remove('active');
+      popup.classList.remove('active');
+      
+      // Reset form and enable all fields
+      form.reset();
+      form.dataset.editing = "";
+      
+      // Reset photo to default
+      document.querySelector('.imgholder .img').src = './user.png';
+      
+      // Show all elements that might have been hidden
+      document.querySelector('.submitBtn').style.display = 'block';
+      document.querySelector('.upload').style.display = 'flex';
+      
+      // Enable all form fields
+      const formElements = form.elements;
+      for (let i = 0; i < formElements.length; i++) {
+        formElements[i].disabled = false;
+      }
+      
+      // Reset popup title
+      document.querySelector('.modalTitle').textContent = 'Fill the Form';
+    }
+
+    // Update the event listeners
+    document.querySelector('.newBtn').addEventListener('click', openPopup);
+    document.querySelector('.printBtn').addEventListener('click', printTeacherList);
+    closeBtn.addEventListener('click', closePopup);
+    darkBg.addEventListener('click', (e) => {
+      if (e.target === darkBg) closePopup();
+    });
+
+    // Add this after the existing script tag content
+    const imgHolder = document.querySelector(".imgholder");
+    const uploadLabel = document.querySelector(".upload");
+    const img = document.querySelector(".img");
+    const uploadInput = document.querySelector("#uploadimg");
+
+    // Show upload button on hover
+    imgHolder.addEventListener("mouseover", () => {
+      uploadLabel.style.display = "flex";
+    });
+
+    imgHolder.addEventListener("mouseleave", () => {
+      uploadLabel.style.display = "none";
+    });
+
+    // Handle image preview
+    uploadInput.addEventListener("change", function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Reset image when form is reset
+    form.addEventListener("reset", () => {
+      img.src = "./user.png";
+    });
+
+    // Add the print functionality before the window.onload
+    function printTeacherList() {
+      const tableData = teachers.map(teacher => ({
+        'ID': teacher.id,
+        'Full Name': teacher.fullName,
+        'Module': teacher.module,
+        'Classes': teacher.class,
+        'Date of Birth': teacher.birth_date,
+        'Phone': teacher.phone,
+        'Email': teacher.email
+      }));
+
+      let printWindow = window.open('', '_blank');
+      printWindow.document.write(`
+        <html>
+          <head>
+            <title>Teachers List</title>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+            <style>
+              :root {
+                --primary-color: #4270f4;
+                --primary-light: #edf0fb;
+                --primary-dark: #0f2a65;
+                --secondary-color: #3b3f5c;
+                --gray-light: #f5f7ff;
+                --gray-medium: #e6e9f4;
+                --gray-dark: #828795;
+                --white: #ffffff;
+                --text-primary: #262a39;
+                --text-secondary: #6c7380;
+              }
+              
+              body { 
+                font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                padding: 20px;
+                background-color: var(--white);
+              }
+              
+              .header {
+                text-align: center;
+                margin-bottom: 30px;
+              }
+              
+              h1 {
+                font-size: 30px;
+                font-weight: 700;
+                color: var(--primary-color);
+                margin-bottom: 10px;
+              }
+              
+              .print-date {
+                color: var(--text-secondary);
+                font-size: 14px;
+                margin-bottom: 20px;
+              }
+              
+              table {
+                width: 100%;
+                border-collapse: collapse;
+                border-spacing: 0;
+                background-color: var(--white);
+                font-size: 14px;
+                color: var(--text-primary);
+                border-radius: 6px;
+                overflow: hidden;
+                margin-bottom: 30px;
+              }
+              
+              thead {
+                background-color: var(--gray-medium);
+              }
+              
+              th {
+                padding: 12px 15px;
+                text-align: left;
+                font-weight: 600;
+                color: var(--text-primary);
+                border-bottom: 1px solid var(--gray-light);
+              }
+              
+              td {
+                padding: 12px 15px;
+                border-bottom: 1px solid var(--gray-light);
+                font-weight: 500;
+              }
+              
+              tbody tr:nth-child(odd) {
+                background-color: var(--gray-light);
+              }
+              
+              tbody tr:nth-child(even) {
+                background-color: var(--white);
+              }
+
+              @media print {
+                body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                thead { background-color: var(--gray-medium) !important; }
+                tbody tr:nth-child(odd) { background-color: var(--gray-light) !important; }
+                h1 { color: var(--primary-color) !important; }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="header">
+              <h1>Teachers List</h1>
+              <div class="print-date">Printed on: ${new Date().toLocaleDateString()}</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  ${Object.keys(tableData[0] || {}).map(key => `<th>${key}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${tableData.map(row => `
+                  <tr>
+                    ${Object.values(row).map(value => `<td>${value}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+    }
+    </script>
+    
+    
+</html>
