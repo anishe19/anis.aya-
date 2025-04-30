@@ -1,158 +1,122 @@
 <?php
 session_start();
-header('Content-Type: application/json');
 
+// Enable error reporting for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// Debug form submission
+error_log("Form submitted: " . print_r($_POST, true));
+
+// Database connection
 $host = "localhost";
-$user = "root";
+$username = "root";
 $password = "";
-$dbname = "school_db";
+$database = "school_db";
 
-$conn = new mysqli($host, $user, $password, $dbname);
-if ($conn->connect_error) {
-    die(json_encode(["status" => "error", "message" => "Connection failed: " . $conn->connect_error]));
+try {
+    $conn = new PDO("mysql:host=$host;dbname=$database", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email']);
-    $password = trim($_POST['password']);
-    $role = trim($_POST['role']);
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = trim($_POST['email']); // Remove any whitespace
+    $password = trim($_POST['password']); // Remove any whitespace
+    $role = $_POST['role'];
 
-    // Validation
-    if (empty($email) || empty($password) || empty($role)) {
-        echo json_encode(["status" => "error", "message" => "Tous les champs sont obligatoires"]);
-        exit;
+    // Debug information
+    error_log("Login attempt - Email: " . $email . ", Role: " . $role);
+
+    // Admin login
+    if ($role === 'admin') {
+        error_log("Admin login attempt");
+        error_log("Provided email: " . $email);
+        error_log("Provided password: " . $password);
+        
+        if ($email === 'at376371@gmail.com' && $password === 'ayatalhi') {
+            error_log("Admin credentials matched");
+            $_SESSION['user_role'] = 'admin';
+            $_SESSION['user_email'] = $email;
+            header("Location: log.html");
+            exit();
+        } else {
+            error_log("Admin credentials did not match");
+            error_log("Expected: at376371@gmail.com / ayatalhi");
+            error_log("Received: " . $email . " / " . $password);
+            header("Location: login.html?error=invalid_admin");
+            exit();
+        }
     }
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo json_encode(["status" => "error", "message" => "Format d'email invalide"]);
-        exit;
+    // Student login
+    else if ($role === 'student') {
+        $stmt = $conn->prepare("SELECT id, first_name, last_name, email, class, birth_date FROM students WHERE email = ? AND password = ? AND deleted = 0");
+        $stmt->execute([$email, $password]);
+        
+        if ($stmt->rowCount() > 0) {
+            $student = $stmt->fetch();
+            $_SESSION['user_role'] = 'student';
+            $_SESSION['user_email'] = $email;
+            $_SESSION['user_id'] = $student['id'];
+            $_SESSION['user_name'] = $student['first_name'] . ' ' . $student['last_name'];
+            $_SESSION['user_class'] = $student['class'];
+            header("Location: Eleve.html");
+            exit();
+        } else {
+            header("Location: login.html?error=invalid_student");
+            exit();
+        }
     }
 
-    $success = false;
-    $redirect = '';
-
-    switch ($role) {
-        case 'admin':
-            // Vérifier dans la table users pour l'admin
-            $stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'admin'");
-            if (!$stmt) {
-                echo json_encode(["status" => "error", "message" => "Erreur de préparation de la requête"]);
-                exit;
-            }
+    // Teacher login
+    else if ($role === 'teacher') {
+        $stmt = $conn->prepare("SELECT id, first_name, last_name, email, module, birth_date FROM teachers WHERE email = ? AND password = ? AND deleted = 0");
+        $stmt->execute([$email, $password]);
+        
+        if ($stmt->rowCount() > 0) {
+            $teacher = $stmt->fetch();
+            $_SESSION['user_role'] = 'teacher';
+            $_SESSION['user_email'] = $email;
+            $_SESSION['user_id'] = $teacher['id'];
+            $_SESSION['user_name'] = $teacher['first_name'] . ' ' . $teacher['last_name'];
+            $_SESSION['module'] = $teacher['module'];
             
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
-            $result = $stmt->get_result();
+            // Debug session
+            error_log("Login successful - Session data: " . print_r($_SESSION, true));
             
-            if ($result->num_rows === 0) {
-                echo json_encode([
-                    "status" => "error",
-                    "message" => "The user cannot access the platform"
-                ]);
-                exit;
-            }
-
-            $user = $result->fetch_assoc();
-            
-            // Vérifier si le mot de passe correspond
-            if (!password_verify($password, $user['password'])) {
-                echo json_encode([
-                    "status" => "error",
-                    "message" => "Incorrect password",
-                    "field" => "password"
-                ]);
-                exit;
-            }
-
-            // Si tout est correct, on définit les variables de session et on redirige
-            $_SESSION['user_id'] = $user['id'];
-            $_SESSION['role'] = 'admin';
-            $_SESSION['email'] = $user['email'];
-            $success = true;
-            $redirect = 'log.html';
-            break;
-
-        case 'student':
-            // Vérifier dans la table students
-            $stmt = $conn->prepare("SELECT * FROM students WHERE email = ?");
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            
-            if ($result->num_rows > 0) {
-                $student = $result->fetch_assoc();
-                if ($password !== $student['password']) {
-                    echo json_encode([
-                        "status" => "error",
-                        "message" => "Incorrect password",
-                        "field" => "password"
-                    ]);
-                    exit;
-                }
-                $success = true;
-                $redirect = 'Eleve.html';
-                $_SESSION['user_id'] = $student['id'];
-                $_SESSION['role'] = 'student';
-            }
-            break;
-
-        case 'teacher':
-            // Vérifier dans la table teachers
-            $stmt = $conn->prepare("SELECT * FROM teachers WHERE email = ?");
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            
-            if ($result->num_rows > 0) {
-                $teacher = $result->fetch_assoc();
-                if ($password !== $teacher['password']) {
-                    echo json_encode([
-                        "status" => "error",
-                        "message" => "Incorrect password",
-                        "field" => "password"
-                    ]);
-                    exit;
-                }
-                $success = true;
-                $redirect = 'homeprof.html';
-                $_SESSION['user_id'] = $teacher['id'];
-                $_SESSION['role'] = 'teacher';
-            }
-            break;
-
-        case 'parent':
-            // Vérifier dans la table students car les parents utilisent les informations de leurs enfants
-            $stmt = $conn->prepare("SELECT * FROM students WHERE email = ?");
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            
-            if ($result->num_rows > 0) {
-                $student = $result->fetch_assoc();
-                if ($password === $student['password']) {
-                    $success = true;
-                    $redirect = 'parents.html';
-                    $_SESSION['user_id'] = $student['id'];
-                    $_SESSION['role'] = 'parent';
-                    $_SESSION['student_id'] = $student['id'];
-                }
-            }
-            break;
+            header("Location: homeprof.html");
+            exit();
+        } else {
+            error_log("Login failed - No matching teacher found");
+            header("Location: login.html?error=invalid_teacher");
+            exit();
+        }
     }
 
-    if ($success) {
-        echo json_encode([
-            "status" => "success",
-            "message" => "Connexion réussie",
-            "redirect" => $redirect
-        ]);
+    // Parent login (using student credentials)
+    else if ($role === 'parent') {
+        $stmt = $conn->prepare("SELECT id, first_name, last_name, email, class FROM students WHERE email = ? AND password = ? AND deleted = 0");
+        $stmt->execute([$email, $password]);
+        
+        if ($stmt->rowCount() > 0) {
+            $student = $stmt->fetch();
+            $_SESSION['user_role'] = 'parent';
+            $_SESSION['user_email'] = $email;
+            $_SESSION['student_id'] = $student['id'];
+            $_SESSION['student_name'] = $student['first_name'] . ' ' . $student['last_name'];
+            $_SESSION['student_class'] = $student['class'];
+            header("Location: parents.html");
+            exit();
     } else {
-        echo json_encode([
-            "status" => "error",
-            "message" => "The user cannot access the platform"
-        ]);
+            header("Location: login.html?error=invalid_parent");
+            exit();
+        }
     }
 }
 
-$conn->close();
+// If something goes wrong, redirect back to login
+header("Location: login.html?error=general");
+exit();
 ?>

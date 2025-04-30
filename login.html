@@ -11,10 +11,9 @@
 
     :root {
       --primary-color: #4270f4;
-      /* --primary-light: #edf0fb; */
+      --primary-light: #edf0fb;
       --primary-dark: #0f2a65;
       --secondary-color: #3b3f5c;
-      /* --gray-light: #f5f7ff; */
       --gray-light: #ffffff;
       --gray-medium: #e6e9f4;
       --gray-dark: #828795;
@@ -31,900 +30,487 @@
       font-family: "Poppins", sans-serif;
     }
 
-    body,
-    input {
-      font-family: "Poppins", sans-serif;
-    }
-
-    .container {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
+    body {
       background-color: var(--gray-light);
-      overflow: hidden;
-      padding-top: 60px;
-    }
-
-    .forms-container {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      /* top: 0; */
-      margin-top: -25px;
-      left: 0;
-    }
-
-    .signin-signup {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      left: 75%;
-      width: 50%;
-      transition: 1s 0.7s ease-in-out;
-      display: grid;
-      grid-template-columns: 1fr;
-      z-index: 5;
-    }
-
-    form {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      padding: 2rem 3rem;
-      transition: all 0.2s 0.7s;
-      overflow: hidden;
-      grid-column: 1 / 2;
-      grid-row: 1 / 2;
-      background-color: var(--white);
-      border-radius: 20px;
-      box-shadow: var(--card-shadow);
-      border: 1px solid var(--gray-medium);
-      max-width: 400px;
-      margin: 0 auto;
     }
 
-    form.sign-up-form {
-      opacity: 0;
-      z-index: 1;
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      width: 100%;
+      max-width: 1200px;
+      gap: 4rem;
     }
 
-    form.sign-in-form {
-      z-index: 2;
+    .login-section {
+      width: 100%;
+      max-width: 450px;
+      padding: 2rem;
     }
 
-    .container.sign-up-mode {
-      background-color: var(--gray-light);
+    .logo {
+      text-align: center;
+      margin-bottom: 2rem;
     }
 
-    .container.sign-up-mode .signin-signup {
-      left: 25%;
+    .logo h3 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 0.5rem;
     }
 
-    .container.sign-up-mode form.sign-up-form {
-      opacity: 1;
-      z-index: 2;
-      transition: opacity 0.2s 0.7s ease;
-    }
-
-    .container.sign-up-mode form.sign-in-form {
-      opacity: 0;
-      z-index: 1;
+    .logo p {
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: -20px;
     }
 
     .title {
-      font-size: 2rem;
-      /* color: var(--primary-color); */
-      color: #000;
-      margin-bottom: 20px;
+      font-size: 1.75rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
       text-align: center;
       font-weight: 600;
     }
 
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
     .input-field {
-      max-width: 320px;
-      width: 100%;
-      /* background-color: var(--white); */
-      background-color: #f5f7ff;
-      margin: 10px 0;
-      height: 55px;
-      border-radius: 12px;
-      display: grid;
-      grid-template-columns: 15% 85%;
-      padding: 0 0.4rem;
-      position: relative;
-      border: 2px solid var(--gray-medium);
+      background-color: var(--gray-light);
+      margin: 1rem 0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      border: 1px solid var(--gray-medium);
       transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .input-field:focus-within {
       border-color: var(--primary-color);
-      box-shadow: 0 0 0 4px var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      background-color: var(--white);
     }
 
     .input-field i {
-      text-align: center;
-      line-height: 55px;
-      color: var(--text-secondary);
-      transition: 0.5s;
-      font-size: 1.1rem;
+      color: var(--gray-dark);
+      font-size: 1rem;
+      margin-right: 0.75rem;
+      transition: color 0.3s ease;
     }
 
-    .input-field input, .input-field select {
+    .input-field:focus-within i {
+      color: var(--primary-color);
+    }
+
+    .input-field input,
+    .input-field select {
+      width: 100%;
       background: none;
-      outline: none;
       border: none;
+      outline: none;
       line-height: 1;
       font-weight: 500;
-      font-size: 1.1rem;
+      font-size: 0.875rem;
       color: var(--text-primary);
-      padding: 0 15px;
+      padding: 0.875rem 0.5rem;
+      transition: all 0.3s ease;
     }
 
-    .input-field input::placeholder {
+    .input-field input::placeholder,
+    .input-field select {
       color: var(--text-secondary);
-      font-weight: 400;
+    }
+
+    .input-field::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary-color);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .input-field:focus-within::after {
+      transform: scaleX(1);
     }
 
     .btn {
-      width: 180px;
-      background-color: var(--primary-color);
-      border: none;
-      outline: none;
-      height: 45px;
-      border-radius: 12px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
       color: var(--white);
-      text-transform: uppercase;
+      padding: 0.875rem;
+      border-radius: 8px;
+      border: none;
       font-weight: 600;
-      margin: 20px 0;
+      font-size: 0.875rem;
       cursor: pointer;
       transition: all 0.3s ease;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
     }
 
     .btn:hover {
-      background-color: var(--primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(66, 112, 244, 0.3);
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.15);
     }
 
-    .panels-container {
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn::before {
+      content: '';
       position: absolute;
-      height: 100%;
-      width: 100%;
       top: 0;
-      /* margin-left: 45px; */
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      transition: 0.5s;
     }
 
-    .panel {
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .btn.loading::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      border: 3px solid transparent;
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: button-loading-spinner 1s ease infinite;
+    }
+
+    @keyframes button-loading-spinner {
+      from {
+        transform: rotate(0turn);
+      }
+      to {
+        transform: rotate(1turn);
+      }
+    }
+
+    .image-section {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      justify-content: space-around;
-      text-align: center;
-      z-index: 6;
-    }
-
-    .left-panel {
-      pointer-events: all;
-      padding: 3rem 17% 2rem 12%;
-      margin-left: 60px;
-    }
-
-    .right-panel {
-      pointer-events: none;
-      padding: 3rem 12% 2rem 17%;
-      margin-right: 60px;
-    }
-
-    .panel .content {
-      color: var(--text-primary);
-      transition: transform 0.9s ease-in-out;
-      transition-delay: 0.6s;
-    }
-
-    .container.sign-up-mode .left-panel .content {
-      transform: translateX(-800px);
-    }
-
-    .container.sign-up-mode .right-panel .content {
-      transform: translateX(0px);
-    }
-
-    .right-panel .content {
-      transform: translateX(800px);
-    }
-
-    .container.sign-up-mode .left-panel {
-      pointer-events: none;
-    }
-
-    .container.sign-up-mode .right-panel {
-      pointer-events: all;
-    }
-
-    .panel h3 {
-      font-weight: 600;
-      line-height: 1;
-      font-size: 2rem;
-      color: var(--primary-color);
-      margin-bottom: 15px;
-    }
-
-    .panel p {
-      font-size: 1.1rem;
-      padding: 0.7rem 0;
-      color: #000;
-    }
-
-    .btn.transparent {
-      margin: 0;
-      background: var(--gray-light);
-      color: var(--primary-color);;
-      border-radius: 25px;
-      width: 140px;
-      height: 45px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 3px solid #4481eb;
-    }
-    .btn.transparent:hover {
-      transform: translateY(-2px);
-    }
-/* 
-    .btn.transparent:hover {
-      background: var(--primary-color);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 10px rgb(46, 113, 244);
-      color: var(--white);;
-    } */
-
-    #parent-options {
-      display: none;
-      flex-direction: row;
-      justify-content: flex-start;
       align-items: center;
-      background-color: var(--gray-light);
-      border-radius: 12px;
-      padding: 15px 20px;
-      max-width: 320px;
-      width: 100%;
-      margin-top: 10px;
-      gap: 20px;
-      border: 1px solid var(--gray-medium);
+      justify-content: center;
+      flex: 1;
+      padding: 2rem;
+      min-height: 600px;
+      position: relative;
     }
 
-    #parent-options label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    #parent-options input[type="radio"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary-color);
-      cursor: pointer;
-    }
-
-    .error-message {
-      color: #f44336;
-      font-size: 0.85rem;
-      margin-top: 5px;
-      font-weight: 500;
-    }
-
-    .input-field.error {
-      border-color: #f44336;
-    }
-
-    /* Navigation styles */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 1rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: var(--white);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      z-index: 1000;
-    }
-
-    .nav__logo a {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .nav__logo a span {
-      color: var(--primary-color);
-    }
-
-    .nav__links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav__links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-
-    .nav__links a:hover {
-      color: var(--primary-color);
-    }
-
-    .btnnn {
-      padding: 0.6rem 1.5rem;
-      background-color: var(--primary-color);
-      color: var(--white);
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 500;
+    .image-section img {
+      max-width: 70%;
+      height: auto;
+      border-radius: 0.5rem;
       transition: all 0.3s ease;
+      margin-bottom: 0.5rem;
     }
 
-    .btnnn:hover {
-      background-color: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(66, 112, 244, 0.3);
+    .image-section:hover img {
+      transform: translateY(-15px) scale(0.95);
     }
 
-    .welcome-text {
+    .image-description {
       text-align: center;
-      color: #000;
-      font-size: 1.1rem;
-      margin-top: 1.5rem;
-      font-weight: 500;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      max-width: 70%;
+      margin-top: -30px;
+    }
+
+    .image-section:hover .image-description {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-description p {
+      font-size: 0.875rem;
       line-height: 1.5;
-      padding: 0 1rem;
+      margin: 0;
+      padding-top: 0.25rem;
     }
 
-    @media (max-width: 870px) {
-      .container {
-        min-height: 800px;
-        height: 100vh;
-      }
-
-      .signin-signup {
-        width: 100%;
-        top: 95%;
-        transform: translate(-50%, -100%);
-        transition: 1s 0.8s ease-in-out;
-      }
-
-      .signin-signup,
-      .container.sign-up-mode .signin-signup {
-        left: 50%;
-      }
-
-      .panels-container {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 2fr 1fr;
-      }
-
-      .panel {
-        flex-direction: row;
-        justify-content: space-around;
-        align-items: center;
-        padding: 2.5rem 8%;
-        grid-column: 1 / 2;
-      }
-
-      .right-panel {
-        grid-row: 3 / 4;
-      }
-
-      .left-panel {
-        grid-row: 1 / 2;
-      }
-
-      .panel .content {
-        padding-right: 15%;
-        transition: transform 0.9s ease-in-out;
-        transition-delay: 0.8s;
-      }
-
-      .container.sign-up-mode .signin-signup {
-        top: 5%;
-        transform: translate(-50%, 0);
-      }
-
-      .panel h3 {
-        font-size: 1.8rem;
-      }
-
-      .panel p {
-        font-size: 1rem;
-      }
-
-      .btn.transparent {
-        width: 110px;
-        height: 40px;
-        font-size: 0.8rem;
-      }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
     }
 
-    @media (max-width: 570px) {
-      form {
-        padding: 0 1.5rem;
-      }
-
-      .panel .content {
-        padding: 0.5rem 1rem;
-      }
-      
-      .container {
-        padding: 1.5rem;
-      }
-
-      .panel h3 {
-        font-size: 1.2rem;
-      }
-
-      .panel p {
-        font-size: 0.9rem;
-        padding: 0.5rem 0;
-      }
-
-      .input-field {
-        max-width: 100%;
-      }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.875rem;
     }
 
-    /* Styles pour la popup de confirmation */
-    .success-popup {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: white;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-      z-index: 1000;
-      text-align: center;
-      max-width: 400px;
-      width: 90%;
-    }
-
-    .success-popup h3 {
-      color: var(--primary-color);
-      margin-bottom: 15px;
-      font-size: 1.5rem;
-    }
-
-    .success-popup p {
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .success-popup button {
-      background: var(--primary-color);
-      color: white;
-      border: none;
-      padding: 10px 25px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.3s ease;
-    }
-
-    .success-popup button:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-    }
-
-    .popup-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 999;
-    }
-
-    /* Nouveau style pour les messages d'erreur */
-    .input-field.error {
-      border: 2px solid #ff4d4d !important;
-      background-color: #fff2f2;
-      animation: shake 0.5s;
+    .feature-list li i {
+      margin-right: 0.5rem;
+      color: var(--white);
     }
 
     .error-message {
       color: #ff4d4d;
-      font-size: 0.75rem;
-      margin-top: 5px;
-      margin-bottom: 5px;
-      padding-left: 15px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
       display: flex;
       align-items: center;
-      font-weight: 500;
-      width: 100%;
-      max-width: 320px;
+      padding-left: 1rem;
     }
 
     .error-message::before {
       content: "⚠️";
-      margin-right: 5px;
-      font-size: 0.9rem;
+      margin-right: 0.5rem;
     }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
-      20%, 40%, 60%, 80% { transform: translateX(2px); }
+    .input-field.error {
+      border-color: #ff4d4d;
+      background-color: #fff2f2;
     }
 
-    /* Style pour le conteneur des champs */
-    .input-field-container {
-      width: 100%;
-      max-width: 320px;
-      margin-bottom: 15px;
+    @media (max-width: 968px) {
+      .container {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .image-section {
+        display: none;
+      }
+
+      .login-section {
+        max-width: 100%;
+      }
     }
 
-    /* Ajuster l'espacement des champs de formulaire */
-    .sign-up-form .input-field {
-      margin: 5px 0;
+    .error-alert {
+      background-color: #fee2e2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .error-alert.show {
+      display: block;
     }
     </style>
   </head>
   <body>
-    <nav>
-      <div class="nav__header">
-        <div class="nav__logo">
-          <a href="#"><span>A-</span>Education</a>
-        </div>
-        <div class="nav__menu__btn" id="menu-btn">
-          <i class="ri-menu-3-line"></i>
-        </div>
-      </div>
-      <ul class="nav__links" id="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#package">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav__btns">
-        <a href="ex.html" class="btnnn">Return to Home</a>
-      </div>
-    </nav>
-
     <div class="container">
-      <div class="forms-container">
-        <div class="signin-signup">
-          <form action="login.php" method="POST" class="sign-in-form">
-            <h2 class="title">Sign in</h2>
+      <div class="login-section">
+        <div class="logo">
+          <h3>ACADEMY</h3>
+          <p>EDUCATION</p>
+        </div>
+        <h2 class="title">Hello There!</h2>
+        <p class="subtitle">Let's sign you in.</p>
+        
+        <form action="login.php" method="POST" id="loginForm">
+          <div class="error-alert" id="errorAlert"></div>
+          
+          <div class="input-field">
+            <i class="fas fa-envelope"></i>
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="Enter your email address" 
+              pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+              title="Please enter a valid email address"
+              required 
+            />
+          </div>
 
-            <div class="input-field">
-              <i class="fas fa-envelope"></i>
-              <input type="email" name="email" placeholder="Email" required />
-            </div>
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required />
+          </div>
 
-            <div class="input-field">
-              <i class="fas fa-lock"></i>
-              <input type="password" name="password" placeholder="Password" required minlength="8" />
-            </div>
+          <div class="input-field">
+            <i class="fas fa-user-tag"></i>
+            <select id="role-select" name="role" required>
+              <option value="">Select your role</option>
+              <option value="admin">Admin</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+            </select>
+          </div>
 
+          <div id="parent-options" style="display: none;">
             <div class="input-field">
-              <i class="fas fa-user-tag"></i>
-              <select id="role-select" name="role" required>
-                <option value="">-- Select your role --</option>
-                <option value="admin">Admin</option>
-                <option value="student">Student</option>
-                <option value="teacher">Teacher</option>
-                <option value="parent">Parent</option>
+              <i class="fas fa-users"></i>
+              <select name="parent-type" required>
+                <option value="">Select parent type</option>
+                <option value="father">Father</option>
+                <option value="mother">Mother</option>
               </select>
             </div>
+          </div>
 
-            <!-- Parent sub-selection (shown only if Parent is selected) -->
-            <div class="input-field" id="parent-options">
-              <label><input type="radio" name="parent-type" value="father" /> Father</label>
-              <label><input type="radio" name="parent-type" value="mother" /> Mother</label>
-            </div>
+          <button type="submit" class="btn" id="submitBtn">Sign In</button>
+        </form>
+      </div>
 
-            <input type="submit" value="Login" class="btn solid" />
-
-            <p class="welcome-text">Welcome to A-Education, your online learning platform</p>
-          </form>
-          
-          <form action="signup.php" method="POST" class="sign-up-form">
-            <h2 class="title">Sign up</h2>
-            
-            <div class="input-field-container">
-              <div class="input-field">
-                <i class="fas fa-user"></i>
-                <input type="text" name="username" placeholder="Username" required />
-              </div>
-            </div>
-            
-            <div class="input-field-container">
-              <div class="input-field">
-                <i class="fas fa-envelope"></i>
-                <input type="email" name="email" placeholder="Email" required />
-              </div>
-            </div>
-            
-            <div class="input-field-container">
-              <div class="input-field">
-                <i class="fas fa-lock"></i>
-                <input type="password" name="password" placeholder="Password" required />
-              </div>
-            </div>
-            
-            <div class="input-field-container">
-              <div class="input-field">
-                <i class="fas fa-lock"></i>
-                <input type="password" name="confirm-password" placeholder="Confirm Password" required />
-              </div>
-            </div>
-            
-            <input type="submit" value="Sign up" class="btn" />
-          </form>
+      <div class="image-section">
+        <img src="./Aeducation.png" alt="Education Illustration">
+        <div class="image-description">
+          <p>Welcome to Academy Education our comprehensive school management platform designed to streamline educational processes and enhance learning experiences.</p>
         </div>
-        </div>
-
-        <div class="panels-container">
-            <div class="panel left-panel">
-                <div class="content">
-                    <h3>New here ?</h3>
-                    <p>If you want to use our website as an Admin , Register with your personal details.</p>
-                    <button class="btn transparent" id="sign-up-btn">Sign up</button>
-                </div>
-            </div>
-            <div class="panel right-panel">
-                <div class="content">
-                    <h3>One of us ?</h3>
-                    <p>Enter your personal details to use all of site features.</p>
-                    <button class="btn transparent" id="sign-in-btn">Sign in</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Ajouter la popup de confirmation -->
-    <div class="popup-overlay" id="signupPopupOverlay">
-      <div class="success-popup" id="signupSuccessPopup">
-        <h3>Registration Successful!</h3>
-        <p>Your account has been created successfully. You can now sign in with your credentials.</p>
-        <button onclick="redirectToSignIn()">Go to Sign In</button>
       </div>
     </div>
 
     <script>
+    const roleSelect = document.getElementById("role-select");
+    const parentOptions = document.getElementById("parent-options");
+    const loginForm = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("submitBtn");
 
-   const sign_in_btn = document.querySelector("#sign-in-btn");
-  const sign_up_btn = document.querySelector("#sign-up-btn");
-  const container = document.querySelector(".container");
-
-  sign_up_btn.addEventListener("click", () => {
-    container.classList.add("sign-up-mode");
-  });
-
-  sign_in_btn.addEventListener("click", () => {
-    container.classList.remove("sign-up-mode");
-  });
-
-  const roleSelect = document.getElementById("role-select");
-  const parentOptions = document.getElementById("parent-options");
-
-  roleSelect.addEventListener("change", () => {
-    if (roleSelect.value === "parent") {
-      parentOptions.style.display = "flex";
-    } else {
-      parentOptions.style.display = "none";
-    }
-  });
-
-  // LOGIN VALIDATION
-  document.querySelector(".sign-in-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    
-    const email = this.querySelector('input[name="email"]');
-    const password = this.querySelector('input[name="password"]');
-    const role = this.querySelector("#role-select");
-    
-    clearError(email);
-    clearError(password);
-    clearError(role);
-
-    let isValid = true;
-
-    if (email.value.trim() === "") {
-      isValid = showError(email, "Email is required.");
-    } else if (!isValidEmail(email.value)) {
-      isValid = showError(email, "Please enter a valid email address.");
-    }
-
-    if (password.value.trim() === "") {
-      isValid = showError(password, "Password is required.");
-    }
-
-    if (role.value === "") {
-      isValid = showError(role, "Please select your role.");
-    }
-
-    if (role.value === "parent") {
-      const parentType = this.querySelector('input[name="parent-type"]:checked');
-      if (!parentType) {
-        isValid = showError(role, "Please select parent type (Father or Mother).");
+    roleSelect.addEventListener("change", () => {
+      if (roleSelect.value === "parent") {
+        parentOptions.style.display = "block";
+        parentOptions.querySelector('select[name="parent-type"]').setAttribute('required', 'required');
+      } else {
+        parentOptions.style.display = "none";
+        parentOptions.querySelector('select[name="parent-type"]').removeAttribute('required');
       }
+    });
+
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const email = this.querySelector('input[name="email"]');
+      const password = this.querySelector('input[name="password"]');
+      const role = this.querySelector("#role-select");
+      
+      let isValid = true;
+
+      // Clear previous errors
+      document.querySelectorAll('.error-message').forEach(el => el.remove());
+      document.querySelectorAll('.input-field.error').forEach(el => el.classList.remove('error'));
+
+      // Basic validation
+      if (!email.value.trim()) {
+        showError(email, "Email is required");
+        isValid = false;
+      } else if (!isValidEmail(email.value)) {
+        showError(email, "Please enter a valid email address");
+        isValid = false;
+      }
+
+      if (!password.value.trim()) {
+        showError(password, "Password is required");
+        isValid = false;
+      }
+
+      if (!role.value) {
+        showError(role, "Please select your role");
+        isValid = false;
+      }
+
+      if (isValid) {
+        console.log("Form is valid, submitting...");
+        submitBtn.classList.add('loading');
+        // Submit the form
+        this.submit();
+      } else {
+        console.log("Form validation failed");
+      }
+    });
+
+    function showError(input, message) {
+      const field = input.closest('.input-field');
+      field.classList.add('error');
+      
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'error-message';
+      errorDiv.textContent = message;
+      field.after(errorDiv);
     }
 
-    if (isValid) {
-      fetch(this.action, {
-        method: 'POST',
-        body: new FormData(this)
-      })
-      .then(response => response.json())
-      .then(data => {
-        if (data.status === "success") {
-          window.location.href = data.redirect;
-        } else {
-          const field = data.field || "email";
-          const input = this.querySelector(`input[name="${field}"]`);
-          showError(input, data.message || "L'utilisateur ne peut pas accéder à la plateforme");
+    function isValidEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // Handle URL parameters for error messages
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const error = urlParams.get('error');
+      const errorAlert = document.getElementById('errorAlert');
+      
+      if (error) {
+        let errorMessage = '';
+        switch(error) {
+          case 'invalid_admin':
+            errorMessage = 'Invalid admin credentials. Please try again.';
+            break;
+          case 'invalid_student':
+            errorMessage = 'Invalid student credentials. Please try again.';
+            break;
+          case 'invalid_teacher':
+            errorMessage = 'Invalid teacher credentials. Please try again.';
+            break;
+          case 'invalid_parent':
+            errorMessage = 'Invalid parent credentials. Please try again.';
+            break;
+          default:
+            errorMessage = 'An error occurred. Please try again.';
         }
-      })
-      .catch(error => {
-        showError(email, "L'utilisateur ne peut pas accéder à la plateforme");
-      });
-    }
-  });
-
-  // Fonction pour effacer les erreurs
-  function clearError(input) {
-    const container = input.parentElement.parentElement || input.parentElement;
-    const errorElement = container.querySelector('.error-message');
-    if (errorElement) {
-      errorElement.remove();
-    }
-    input.parentElement.classList.remove('error');
-  }
-
-  // VALIDATION FONCTION
-  function showError(input, message) {
-    clearError(input); // Nettoyer les erreurs existantes
-    
-    const container = input.parentElement.parentElement || input.parentElement;
-    const errorElement = document.createElement('div');
-    errorElement.className = 'error-message';
-    errorElement.textContent = message;
-    
-    input.parentElement.classList.add('error');
-    
-    // Insérer le message d'erreur après le champ
-    if (input.parentElement.nextElementSibling) {
-      input.parentElement.after(errorElement);
-    } else {
-      container.appendChild(errorElement);
-    }
-    
-    return false;
-  }
-
-  // Ajouter des styles pour les erreurs
-  const style = document.createElement('style');
-  style.textContent = `
-    .input-field.error {
-      border: 1px solid red;
-    }
-    .error-message {
-      color: red;
-      font-size: 0.8rem;
-      margin-top: 5px;
-      display: inline-block;
-      white-space: nowrap;
-    }
-    .password-error-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 5px;
-    }
-  `;
-  document.head.appendChild(style);
-
-  // Modifier la validation du formulaire d'inscription
-  document.querySelector(".sign-up-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    
-    const username = this.querySelector('input[name="username"]');
-    const email = this.querySelector('input[name="email"]');
-    const password = this.querySelector('input[name="password"]');
-    const confirmPassword = this.querySelector('input[name="confirm-password"]');
-    
-    // Effacer les erreurs précédentes
-    clearError(username);
-    clearError(email);
-    clearError(password);
-    clearError(confirmPassword);
-
-    let isValid = true;
-
-    // Validation du nom d'utilisateur
-    if (username.value.trim() === "") {
-      isValid = showError(username, "Username is required.");
-    } else if (username.value.length < 3) {
-      isValid = showError(username, "Username must be at least 3 characters.");
-    }
-
-    // Validation de l'email
-    if (email.value.trim() === "") {
-      isValid = showError(email, "Email is required.");
-    } else if (!isValidEmail(email.value)) {
-      isValid = showError(email, "Please enter a valid email address.");
-    }
-
-    // Validation du mot de passe - uniquement longueur minimale
-    if (password.value.trim() === "") {
-      isValid = showError(password, "Password is required.");
-    } else if (password.value.length < 8) {
-      isValid = showError(password, "Password must be at least 8 characters.");
-    }
-
-    // Validation de la confirmation du mot de passe
-    if (confirmPassword.value.trim() === "") {
-      isValid = showError(confirmPassword, "Please confirm your password.");
-    } else if (confirmPassword.value !== password.value) {
-      isValid = showError(confirmPassword, "Passwords do not match.");
-    }
-
-    if (isValid) {
-      // Simuler l'envoi au serveur
-      fetch(this.action, {
-        method: 'POST',
-        body: new FormData(this)
-      })
-      .then(response => {
-        if (response.ok) {
-          // Afficher la popup de succès
-          document.getElementById('signupPopupOverlay').style.display = 'block';
-          document.getElementById('signupSuccessPopup').style.display = 'block';
-          
-          // Réinitialiser le formulaire
-          this.reset();
-        } else {
-          throw new Error('Registration failed');
-        }
-      })
-      .catch(error => {
-        showError(username, "An error occurred during registration. Please try again.");
-      });
-    }
-  });
-
-  // Fonction pour vérifier si l'email est valide
-  function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  }
-
-  // Fonction pour rediriger vers la page de connexion
-  function redirectToSignIn() {
-    document.getElementById('signupPopupOverlay').style.display = 'none';
-    document.getElementById('signupSuccessPopup').style.display = 'none';
-    container.classList.remove("sign-up-mode");
-  }
-
-</script>
-
-   
+        errorAlert.textContent = errorMessage;
+        errorAlert.classList.add('show');
+      }
+    };
+    </script>
   </body>
 </html>

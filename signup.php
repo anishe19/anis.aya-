@@ -18,6 +18,7 @@ $createTable = "CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role VARCHAR(20) DEFAULT 'admin',
+    school_name VARCHAR(100) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )";
 
@@ -29,9 +30,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
     $password = trim($_POST['password']);
+    $school_name = trim($_POST['school_name']);
     
     // Validation
-    if (empty($username) || empty($email) || empty($password)) {
+    if (empty($username) || empty($email) || empty($password) || empty($school_name)) {
         echo json_encode(["status" => "error", "message" => "All fields are required"]);
         exit;
     }
@@ -56,8 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
     // Insérer le nouvel admin
-    $stmt = $conn->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'admin')");
-    $stmt->bind_param("sss", $username, $email, $hashed_password);
+    $stmt = $conn->prepare("INSERT INTO users (username, email, password, role, school_name) VALUES (?, ?, ?, 'admin', ?)");
+    $stmt->bind_param("ssss", $username, $email, $hashed_password, $school_name);
 
     if ($stmt->execute()) {
         echo json_encode(["status" => "success", "message" => "Registration successful"]);
