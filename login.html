@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://kit.fontawesome.com/64d58efce2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Login</title>
+    <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+
+    :root {
+      --primary-color: #4270f4;
+      --primary-light: #edf0fb;
+      --primary-dark: #0f2a65;
+      --secondary-color: #3b3f5c;
+      --gray-light: #ffffff;
+      --gray-medium: #e6e9f4;
+      --gray-dark: #828795;
+      --white: #ffffff;
+      --text-primary: #262a39;
+      --text-secondary: #6c7380;
+      --card-shadow: 0 10px 25px rgba(66, 112, 244, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--gray-light);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      width: 100%;
+      max-width: 1200px;
+      gap: 4rem;
+    }
+
+    .login-section {
+      width: 100%;
+      max-width: 450px;
+      padding: 2rem;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo h3 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 0.5rem;
+    }
+
+    .logo p {
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: -20px;
+    }
+
+    .title {
+      font-size: 1.75rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .input-field {
+      background-color: var(--gray-light);
+      margin: 1rem 0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      border: 1px solid var(--gray-medium);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .input-field:focus-within {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      background-color: var(--white);
+    }
+
+    .input-field i {
+      color: var(--gray-dark);
+      font-size: 1rem;
+      margin-right: 0.75rem;
+      transition: color 0.3s ease;
+    }
+
+    .input-field:focus-within i {
+      color: var(--primary-color);
+    }
+
+    .input-field input,
+    .input-field select {
+      width: 100%;
+      background: none;
+      border: none;
+      outline: none;
+      line-height: 1;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      padding: 0.875rem 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .input-field input::placeholder,
+    .input-field select {
+      color: var(--text-secondary);
+    }
+
+    .input-field::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary-color);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .input-field:focus-within::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: var(--white);
+      padding: 0.875rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .btn.loading::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      border: 3px solid transparent;
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: button-loading-spinner 1s ease infinite;
+    }
+
+    @keyframes button-loading-spinner {
+      from {
+        transform: rotate(0turn);
+      }
+      to {
+        transform: rotate(1turn);
+      }
+    }
+
+    .image-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 2rem;
+      min-height: 600px;
+      position: relative;
+    }
+
+    .image-section img {
+      max-width: 70%;
+      height: auto;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      margin-bottom: 0.5rem;
+    }
+
+    .image-section:hover img {
+      transform: translateY(-15px) scale(0.95);
+    }
+
+    .image-description {
+      text-align: center;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      max-width: 70%;
+      margin-top: -30px;
+    }
+
+    .image-section:hover .image-description {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-description p {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: 0;
+      padding-top: 0.25rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .feature-list li i {
+      margin-right: 0.5rem;
+      color: var(--white);
+    }
+
+    .error-message {
+      color: #ff4d4d;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      padding-left: 1rem;
+    }
+
+    .error-message::before {
+      content: "⚠️";
+      margin-right: 0.5rem;
+    }
+
+    .input-field.error {
+      border-color: #ff4d4d;
+      background-color: #fff2f2;
+    }
+
+    @media (max-width: 968px) {
+      .container {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .image-section {
+        display: none;
+      }
+
+      .login-section {
+        max-width: 100%;
+      }
+    }
+
+    .error-alert {
+      background-color: #fee2e2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .error-alert.show {
+      display: block;
+    }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="login-section">
+        <div class="logo">
+          <h3>ACADEMY</h3>
+          <p>EDUCATION</p>
+        </div>
+        <h2 class="title">Hello There!</h2>
+        <p class="subtitle">Let's sign you in.</p>
+        
+        <form action="login.php" method="POST" id="loginForm">
+          <div class="error-alert" id="errorAlert"></div>
+          
+          <div class="input-field">
+            <i class="fas fa-envelope"></i>
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="Enter your email address" 
+              pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+              title="Please enter a valid email address"
+              required 
+            />
+          </div>
+
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required />
+          </div>
+
+          <div class="input-field">
+            <i class="fas fa-user-tag"></i>
+            <select id="role-select" name="role" required>
+              <option value="">Select your role</option>
+              <option value="admin">Admin</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+            </select>
+          </div>
+
+          <div id="parent-options" style="display: none;">
+            <div class="input-field">
+              <i class="fas fa-users"></i>
+              <select name="parent-type" required>
+                <option value="">Select parent type</option>
+                <option value="father">Father</option>
+                <option value="mother">Mother</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" id="submitBtn">Sign In</button>
+        </form>
+      </div>
+
+      <div class="image-section">
+        <img src="./Aeducation.png" alt="Education Illustration">
+        <div class="image-description">
+          <p>Welcome to Academy Education our comprehensive school management platform designed to streamline educational processes and enhance learning experiences.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    const roleSelect = document.getElementById("role-select");
+    const parentOptions = document.getElementById("parent-options");
+    const loginForm = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    roleSelect.addEventListener("change", () => {
+      if (roleSelect.value === "parent") {
+        parentOptions.style.display = "block";
+        parentOptions.querySelector('select[name="parent-type"]').setAttribute('required', 'required');
+      } else {
+        parentOptions.style.display = "none";
+        parentOptions.querySelector('select[name="parent-type"]').removeAttribute('required');
+      }
+    });
+
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const email = this.querySelector('input[name="email"]');
+      const password = this.querySelector('input[name="password"]');
+      const role = this.querySelector("#role-select");
+      
+      let isValid = true;
+
+      // Clear previous errors
+      document.querySelectorAll('.error-message').forEach(el => el.remove());
+      document.querySelectorAll('.input-field.error').forEach(el => el.classList.remove('error'));
+
+      // Basic validation
+      if (!email.value.trim()) {
+        showError(email, "Email is required");
+        isValid = false;
+      } else if (!isValidEmail(email.value)) {
+        showError(email, "Please enter a valid email address");
+        isValid = false;
+      }
+
+      if (!password.value.trim()) {
+        showError(password, "Password is required");
+        isValid = false;
+      }
+
+      if (!role.value) {
+        showError(role, "Please select your role");
+        isValid = false;
+      }
+
+      if (isValid) {
+        console.log("Form is valid, submitting...");
+        submitBtn.classList.add('loading');
+        // Submit the form
+        this.submit();
+      } else {
+        console.log("Form validation failed");
+      }
+    });
+
+    function showError(input, message) {
+      const field = input.closest('.input-field');
+      field.classList.add('error');
+      
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'error-message';
+      errorDiv.textContent = message;
+      field.after(errorDiv);
+    }
+
+    function isValidEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // Handle URL parameters for error messages
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const error = urlParams.get('error');
+      const errorAlert = document.getElementById('errorAlert');
+      
+      if (error) {
+        let errorMessage = '';
+        switch(error) {
+          case 'invalid_admin':
+            errorMessage = 'Invalid admin credentials. Please try again.';
+            break;
+          case 'invalid_student':
+            errorMessage = 'Invalid student credentials. Please try again.';
+            break;
+          case 'invalid_teacher':
+            errorMessage = 'Invalid teacher credentials. Please try again.';
+            break;
+          case 'invalid_parent':
+            errorMessage = 'Invalid parent credentials. Please try again.';
+            break;
+          default:
+            errorMessage = 'An error occurred. Please try again.';
+        }
+        errorAlert.textContent = errorMessage;
+        errorAlert.classList.add('show');
+      }
+    };
+    </script>
+  </body>
+</html>
