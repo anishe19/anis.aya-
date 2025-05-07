@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Absences and Tardiness</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="log.css" />
+    <style>
+        :root {
+            --primary-color: #4270f4;
+            --white: #ffffff;
+            --danger: #f36c6c;
+            --success: #2dbf78;
+            --gray-dark: #828795;
+        }
+        /* Add custom styles for your page */
+        .container1 {
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            min-height: 300px; /* Set a minimum height */
+            height: auto; /* Make height auto-adjustable */
+        }
+          
+        .container1:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+        
+        .container1 header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .container1 header h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .container1 .addMemberBtn button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(66, 112, 244, 0.2);
+            transition: background-color 0.3s;
+        }
+        
+        .container1 .addMemberBtn button:hover {
+            background-color: var(--primary-dark);
+        }
+        /* Modal styles */
+        .modal {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background-color: rgba(0, 0, 0, 0.4);
+          justify-content: center;
+          align-items: center;
+          z-index: 1000;
+          animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        .modal-content {
+          background-color: var(--white);
+          padding: 30px 25px;
+          border-radius: 16px;
+          width: 100%;
+          max-width: 400px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+          animation: slideIn 0.3s ease;
+          position: relative;
+        }
+        
+        @keyframes slideIn {
+          from { transform: translateY(-20px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content h3 {
+          font-size: 22px;
+          color: #1e1e2f;
+          margin-bottom: 20px;
+          font-weight: 600;
+        }
+        
+        .modal-content label {
+          display: block;
+          margin-bottom: 6px;
+          font-size: 14px;
+          color: var(--gray-dark);
+          text-align: left;
+        }
+        
+        .modal-content select,
+        .modal-content input[type="time"] {
+          width: 100%;
+          padding: 10px 12px;
+          margin-bottom: 18px;
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          font-size: 14px;
+          outline: none;
+          transition: border-color 0.3s ease;
+        }
+        
+        .modal-content select:focus,
+        .modal-content input[type="time"]:focus {
+          border-color: var(--primary-color);
+        }
+        
+        .modal-content .modal-buttons {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          margin-top: 15px;
+        }
+        
+        .modal-content button {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          border-radius: 8px;
+          font-weight: 500;
+          font-size: 14px;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+        }
+        
+        .modal-content button:first-child {
+          background-color: var(--primary-color);
+          color: white;
+        }
+        
+        .modal-content button:first-child:hover {
+          background-color: #2f57d0;
+        }
+        
+        .modal-content button:last-child {
+          background-color: #f2f2f2;
+          color: #333;
+        }
+        
+        .modal-content button:last-child:hover {
+          background-color: #e0e0e0;
+        }
+        
+        #date {
+            display: none;
+          }
+          .action-btn{
+            color: white;
+            background-color: #4270f4;
+            border-radius: 8px;
+            width: 40%;
+          }
+
+          /* New elegant button styles */
+          .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: auto;
+            min-width: 100px;
+            margin: 0 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(66, 112, 244, 0.2);
+          }
+
+          .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(66, 112, 244, 0.3);
+          }
+
+          .action-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(66, 112, 244, 0.2);
+          }
+
+          .action-btn.edit-btn {
+            background-color: #6c757d;
+            box-shadow: 0 2px 4px rgba(108, 117, 125, 0.2);
+          }
+
+          .action-btn.edit-btn:hover {
+            background-color: #5a6268;
+            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+          }
+
+          .action-btn:disabled {
+            background-color: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+          }
+
+          .action-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+          }
+
+          /* Add icons to buttons */
+          .action-btn::before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+          }
+
+          .action-btn:not(.edit-btn)::before {
+            content: "\f044"; /* Edit icon */
+          }
+
+          .action-btn.edit-btn::before {
+            content: "\f303"; /* Pencil icon */
+          }
+
+          /* Add status color styles */
+          .status-present {
+            color: var(--success);
+            font-weight: 500;
+          }
+          
+          .status-absent {
+            color: var(--danger);
+            font-weight: 500;
+          }
+          
+          .status-late {
+            color: #4270f4;
+            font-weight: 500;
+          }
+
+          footer .pagination {
+            display: flex;
+        }
+        
+        /* Style général des boutons de pagination */
+        footer .pagination button {
+            width: 40px;
+            padding: 6px 0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
+            border-left: none;
+            background-color: var(--gray-light); /* ✅ Couleur d'arrière-plan claire */
+            color: var(--text-primary); /* ✅ Texte assorti */
+            transition: background-color 0.3s;
+            
+        }
+        
+        /* ✅ Premier bouton (Previous) */
+        .pagination button:first-child {
+            width: 90px;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            border-left: 1px solid var(--gray-medium);
+            background-color: var(--primary-color);
+            color: var(--white);/* ✅ Texte blanc */
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        /* ✅ Dernier bouton (Next) */
+        .pagination button:last-child {
+            width: 90px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+            background-color: var(--primary-color);
+            color: var(--white); /* ✅ Texte blanc */
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        /* ✅ Bouton actif ou au survol */
+        .pagination button.active,
+        .pagination button:hover {
+            background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+            color: var(--white);
+        }
+        
+        /* ✅ Activer le bouton Previous si possible */
+        .pagination button.act:first-child {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* ✅ Activer le bouton Next si possible */
+        .pagination button.act:last-child {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .footer-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 15px;
+        }
+        
+    </style>
+  <link rel="icon" href="uploads/logo1111.png">
+  <link rel="stylesheet" href="profile.css">
+</head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <img src="uploads/logo1.png" alt="Logo" />
+      </div>
+      <div class="nav-menu">
+        <a href="homeprof.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="mystudent.html" class="nav-item"><i class="fas fa-user-graduate"></i><span>My students</span></a>
+        <a href="note.html" class="nav-item"><i class="fas fa-pencil-alt"></i><span>Exam notes</span></a>
+        <a href="absences.html" class="nav-item active"><i class="fa-solid fa-user-xmark"></i><span>Absences and tardiness</span></a>
+        <a href="mytimetable.html" class="nav-item"><i class='fas fa-table'></i><span>My timetable</span></a>
+        <a href="myanalystics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+        <a href="calendar.html" class="nav-item"><i class='far fa-calendar-alt'></i><span>Calendar</span></a>
+        <a href="profmessage.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+      </div>
+
+      <!-- Profile button -->
+      <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a>
+
+      <!-- Logout item -->
+      <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+
+
+    </div >
+    <div class="main-content" >
+      <!-- Header -->
+      <div class="header">
+        <div class="welcome-section">
+          <h1 class="welcome-title">Track Student Attendance and Absences.</h1>
+        </div>
+      </div>
+    <!-- Main content -->
+    <div class="container1">
+      <header>
+        <div class="filterEntries">
+          <div class="entries">
+            <span>Show :</span>
+            <select id="table_size">
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+            </select>
+            <span>entries.</span>
+          </div>
+          <div class="filter"style="margin-top: 10px;">
+            <label for="search">Search:</label>
+            <input type="search" id="search" placeholder="Enter class number" />
+          </div>
+          <input type="date" id="date" name="date" value="" />
+        </div>
+      </header>
+
+      <!-- Table to display students -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Class</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="student-table">
+            <!-- Rows will be dynamically added here -->
+          </tbody>
+        </table>
+        <div id="noResults" class="no-results" style="display: none;">No results found</div>
+      </div>
+      <footer class="footer-bar">
+        <span class="showEntries">Showing entries</span>
+        <div class="pagination"></div>
+      </footer>
+      
+    </div>
+
+    <!-- Modal for student status -->
+<div id="statusModal" class="modal">
+  <div class="modal-content">
+    <h3>Student Status</h3>
+
+    <label for="status">Status:</label>
+    <select id="status">
+      <option value="">--Select Statu--</option>
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+      <option value="Late">Late</option>
+    </select>
+
+    <label for="start-time">Start Time:</label>
+    <input type="time" id="start-time" />
+
+    <label for="end-time">End Time:</label>
+    <input type="time" id="end-time" />
+
+    <div class="modal-buttons">
+      <button onclick="saveStatus()">Save</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+    <script>
+      let currentPage = 1;
+      let rowsPerPage = parseInt(document.getElementById("table_size").value);
+      let filteredData = [];
+      let allStudents = []; // Add this to store all students
+    
+      const today = new Date().toISOString().split("T")[0];
+    
+      // Load attendance data when page loads
+      async function loadAttendance(date = today) {
+        try {
+          const response = await fetch(`teacher_attendance.php?date=${date}`);
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          const students = await response.json();
+          
+          // Check if the response is an error message
+          if (students.error) {
+            throw new Error(students.error);
+          }
+          
+          allStudents = students; // Store all students
+          filteredData = [...students]; // Initialize filteredData with all students
+          currentPage = 1;
+          renderTable();
+        } catch (error) {
+          console.error('Error loading attendance:', error);
+          alert('Error loading attendance data. Please try again.');
+        }
+      }
+    
+      function displayStudents(filteredStudents) {
+        const tableBody = document.getElementById("student-table");
+        const noResults = document.getElementById("noResults");
+        tableBody.innerHTML = "";
+    
+        if (filteredStudents.length === 0) {
+          noResults.style.display = "block";
+        } else {
+          noResults.style.display = "none";
+          filteredStudents.forEach((student) => {
+            const canEdit = student.status !== "" && student.time !== "";
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td>${student.id}</td>
+              <td>${student.fullName}</td>
+              <td>${student.class}</td>
+              <td>${student.time || "-"}</td>
+              <td class="status-${student.status ? student.status.toLowerCase() : ''}">${student.status || "-"}</td>
+              <td>${student.date}</td>
+              <td>
+                <button class="action-btn" onclick="openModal(${student.id})">Set Status</button>
+                <button class="action-btn edit-btn" onclick="editStudent(${student.id})" ${!canEdit ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>Edit</button>
+              </td>`;
+            tableBody.appendChild(row);
+          });
+        }
+      }
+    
+      function search() {
+        const searchTerm = document.getElementById("search").value.toLowerCase().trim();
+        
+        if (searchTerm === '') {
+          filteredData = [...allStudents]; // Reset to all students if search is empty
+        } else {
+          filteredData = allStudents.filter(student =>
+            student.class.toLowerCase().includes(searchTerm) ||
+            student.fullName.toLowerCase().includes(searchTerm)
+          );
+        }
+        
+        currentPage = 1; // Reset to first page when searching
+        renderTable();
+      }
+    
+      function renderTable() {
+        const tableBody = document.getElementById("student-table");
+        tableBody.innerHTML = "";
+      
+        rowsPerPage = parseInt(document.getElementById("table_size").value);
+      
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = start + rowsPerPage;
+        let paginatedItems = filteredData.slice(start, end);
+      
+        if (paginatedItems.length === 0) {
+          tableBody.innerHTML = `<tr><td class="empty" colspan="7" style="text-align: center; background: var(--gray-light); color: var(--text-primary);">No student found.</td></tr>`;
+          pagination.innerHTML = '';
+          document.querySelector(".showEntries").textContent = 'Showing 0 to 0 of 0 entries';
+          return;
+        }
+      
+        paginatedItems.forEach((student) => {
+          const isDisabled = !student.status || !student.time;
+    
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${student.id}</td>
+            <td>${student.fullName}</td>
+            <td>${student.class}</td>
+            <td>${student.time || "-"}</td>
+            <td class="status-${student.status ? student.status.toLowerCase() : ''}">${student.status || "-"}</td>
+            <td>${student.date}</td>
+            <td>
+              <button class="action-btn" onclick="openModal(${student.id})">Set Status</button>
+              <button class="action-btn edit-btn" ${isDisabled ? "disabled" : ""} onclick="editStudent(${student.id})">Edit</button>
+            </td>`;
+          tableBody.appendChild(row);
+        });
+      
+        document.querySelector(".showEntries").textContent =
+          `Showing ${start + 1} to ${Math.min(end, filteredData.length)} of ${filteredData.length} entries`;
+      
+        renderPagination();
+      }
+      
+      function renderPagination() {
+        const pagination = document.querySelector(".pagination");
+        pagination.innerHTML = "";
+      
+        const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+      
+        // Previous button
+        const prevBtn = document.createElement("button");
+        prevBtn.textContent = "Previous";
+        prevBtn.disabled = currentPage === 1;
+        if (!prevBtn.disabled) prevBtn.classList.add("act");
+        prevBtn.onclick = () => {
+          currentPage--;
+          renderTable();
+        };
+        pagination.appendChild(prevBtn);
+      
+        // Page number buttons
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.textContent = i;
+          if (i === currentPage) btn.classList.add("active");
+          btn.onclick = () => {
+            currentPage = i;
+            renderTable();
+          };
+          pagination.appendChild(btn);
+        }
+      
+        // Next button
+        const nextBtn = document.createElement("button");
+        nextBtn.textContent = "Next";
+        nextBtn.disabled = currentPage === totalPages;
+        if (!nextBtn.disabled) nextBtn.classList.add("act");
+        nextBtn.onclick = () => {
+          currentPage++;
+          renderTable();
+        };
+        pagination.appendChild(nextBtn);
+      }
+      
+      async function saveStatus() {
+        const status = document.getElementById("status").value;
+        const startTime = document.getElementById("start-time").value;
+        const endTime = document.getElementById("end-time").value;
+        const studentId = parseInt(document.getElementById("statusModal").getAttribute("data-student-id"));
+      
+        if (!status) {
+          alert("Please select a status before saving.");
+          return;
+        }
+      
+        if (!startTime || !endTime) {
+          alert("Please specify both start time and end time.");
+          return;
+        }
+      
+        const attendanceData = [{
+          student_id: studentId,
+          date: document.getElementById("date").value,
+          status: status,
+          start_time: startTime,
+          end_time: endTime
+        }];
+      
+        try {
+          const response = await fetch('teacher_attendance.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(attendanceData)
+          });
+      
+          const result = await response.json();
+          if (result.success) {
+            closeModal();
+            loadAttendance(document.getElementById("date").value);
+          } else {
+            alert('Error saving attendance: ' + (result.error || 'Unknown error'));
+          }
+        } catch (error) {
+          console.error('Error saving attendance:', error);
+          alert('Error saving attendance. Please try again.');
+        }
+      }
+      
+      function editStudent(studentId) {
+        const student = filteredData.find((s) => s.id === studentId);
+      
+        if (student && student.status && student.time) {
+          document.getElementById("status").value = student.status;
+          const [start, end] = student.time.split(" - ");
+          document.getElementById("start-time").value = start || "";
+          document.getElementById("end-time").value = end || "";
+      
+          document.getElementById("statusModal").setAttribute("data-student-id", studentId);
+          document.getElementById("statusModal").style.display = "flex";
+        } else {
+          alert("This student has no status or time information to edit.");
+        }
+      }
+      
+      function openModal(studentId) {
+        // Reset form fields
+        document.getElementById("status").value = "";
+        document.getElementById("start-time").value = "";
+        document.getElementById("end-time").value = "";
+        
+        document.getElementById("statusModal").setAttribute("data-student-id", studentId);
+        document.getElementById("statusModal").style.display = "flex";
+      }
+      function closeModal() {
+        document.getElementById("statusModal").style.display = "none";
+      }
+      
+      document.getElementById("date").value = today;
+      document.getElementById("search").addEventListener("input", search);
+      document.getElementById("date").addEventListener("change", (e) => {
+        loadAttendance(e.target.value);
+      });
+      document.getElementById("table_size").addEventListener("change", () => {
+        rowsPerPage = parseInt(document.getElementById("table_size").value);
+        currentPage = 1;
+        renderTable();
+      });
+    
+      // Initial load
+      loadAttendance();
+    </script>
+    
+
+    <script src="profileprof.js"></script>
+    <!-- Overlay -->
+    <div id="profile-overlay" class="overlay"></div>
+    <!-- Profile popup -->
+    <div id="profile-popup" class="popup-overlay" style="display: none;">
+      <div class="popup-content profile-content">
+        <h3>User Profile</h3>
+        <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+        <form class="profile-form">
+          <label>First Name:</label>
+          <input type="text" id="first-name" readonly>
+          <label>Last Name:</label>
+          <input type="text" id="last-name" readonly>
+          <label>Email:</label>
+          <input type="email" id="email" readonly>
+          <label>Phone Number:</label>
+          <input type="tel" id="phone" readonly>
+          <label>Class:</label>
+          <input type="text" id="class" readonly>
+          <label>Birth Date:</label>
+          <input type="text" id="birth-date" readonly>
+        </form>
+        <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+      </div>
+    </div>
+    <!-- Logout confirmation popup -->
+    <div id="logout-popup" class="popup-overlay">
+      <div class="popup-content">
+        <p>Are you sure you want to logout?</p>
+        <div class="popup-buttons">
+          <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+          <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+        </div>
+      </div>
+    </div>
+    
+
+
+  </body>
+</html>

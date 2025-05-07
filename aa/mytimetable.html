@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>My timetable school</title>
+  <link rel="stylesheet" href="log.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    th, td {
+      border: 1px solid #ddd;
+      padding: 15px;
+      text-align: center;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 20px auto;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+
+    .timetable {
+      width: 100%;
+    }
+
+    .legend {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .legend span {
+      display: inline-block;
+      margin: 5px 10px;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    /* Subject Styles */
+    .mathematics { background-color: #E3F2FD; color: #1976D2; } /* Light Blue */
+    .physics { background-color: #FFEBEE; color: #D32F2F; } /* Light Red */
+    .science { background-color: #E8F5E9; color: #388E3C; } /* Light Green */
+    .arabic { background-color: #FFF3E0; color: #F57C00; } /* Light Orange */
+    .french { background-color: #fffece; color: #dce92e; } /* Fresh Green */
+    .english { background-color: #F3E5F5; color: #7B1FA2; } /* Light Purple */
+    .history { background-color: #ffd0f3; color: #a3007a; } /* Amber */
+    .geography { background-color: #a8d8d3; color: #00796B; } /* Mint */
+    .islamic { background-color: #f7beb8; color: #c55d3e; } /* Deep Orange */
+    .art { background-color: #bea1e9; color: #512DA8; } /* Light Deep Purple */
+    .computer { background-color: #E8EAF6; color: #303F9F; } /* Light Indigo */
+
+  </style>
+<link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <img src="uploads/logo1.png" alt="Logo">
+    </div>
+    <div class="nav-menu">
+      <a href="homeprof.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="mystudent.html" class="nav-item">
+        <i class="fas fa-user-graduate"></i>
+        <span>My students</span>
+      </a>
+      <a href="note.html" class="nav-item">
+        <i class="fas fa-pencil-alt"></i>
+        <span >Exam notes</span>
+      </a>
+      <a href="absences.html" class="nav-item">
+        <i class="fa-solid fa-user-xmark"></i>
+        <span >Absences and tardiness</span>
+      </a>
+      <a href="mytimetable.html" class="nav-item active">
+        <i class='fas fa-table'></i>
+        <span>My timetable </span>
+      </a>
+      <a href="myanalystics.html" class="nav-item">
+        <i class="fas fa-chart-bar"></i>
+        <span>Analytics</span>
+      </a>
+      <a href="calendar.html" class="nav-item">
+        <i class='far fa-calendar-alt'></i>
+        <span>Calendar</span>
+      </a>
+      <a href="profmessage.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+    </div>
+
+    <!-- Profile button -->
+    <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+      <i class="fas fa-user-circle"></i><span>Profile</span>
+    </a>
+
+    <!-- Logout item -->
+    <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+      <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+    </a>
+
+
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <div class="welcome-section">
+        <p class="greeting">My Weekly Schedule</p>
+        <h1 class="welcome-title">Here is my teaching timetable for the week.</h1>
+      </div>
+    </div>
+    <div class="timetable">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>08:00 - 09:00</td>
+            <td class="mathematics">Mathematics<br>1MS1</td>
+            <td class="science">Science<br>1MS2</td>
+            <td class="arabic">Arabic<br>2MS1</td>
+            <td class="mathematics">Mathematics<br>2MS1</td>
+            <td class="history">History<br>2MS2</td>
+            <td class="physics">Physics<br>3MS1</td>
+          </tr>
+          <tr>
+            <td>09:00 - 10:00</td>
+            <td class="french">French<br>1MS1</td>
+            <td class="english">English<br>1MS2</td>
+            <td class="physics">Physics<br>3MS2</td>
+            <td class="science">Science<br>4MS1</td>
+            <td class="geography">Geography<br>2MS1</td>
+            <td class="mathematics">Mathematics<br>4MS2</td>
+          </tr>
+          <tr>
+            <td>10:00 - 11:00</td>
+            <td class="physics">Physics<br>1MS1</td>
+            <td class="history">History<br>1MS2</td>
+            <td class="islamic">Islamic Education<br>2MS1</td>
+            <td class="art">Art Education<br>3MS1</td>
+            <td class="science">Science<br>2MS1</td>
+            <td class="computer">Computer Science<br>4MS1</td>
+          </tr>
+          <tr>
+            <td>11:00 - 12:00</td>
+            <td colspan="6"><strong>Lunch Time</strong></td>
+          </tr>
+          <tr>
+            <td>12:00 - 13:00</td>
+            <td class="history">History<br>2MS2</td>
+            <td class="mathematics">Mathematics<br>3MS1</td>
+            <td></td>
+            <td class="physics">Physics<br>3MS2</td>
+            <td class="mathematics">Mathematics<br>4MS1</td>
+            <td class="history">History<br>4MS2</td>
+          </tr>
+          <tr>
+            <td>13:00 - 14:00</td>
+            <td class="science">Science<br>1MS1</td>
+            <td class="physics">Physics<br>1MS2</td>
+            <td></td>
+            <td class="history">History<br>2MS1</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>14:00 - 15:00</td>
+            <td class="physics">Physics<br>2MS2</td>
+            <td class="mathematics">Mathematics<br>3MS1</td>
+            <td class="science">Science<br>3MS2</td>
+            <td></td>
+            <td class="history">History<br>4MS1</td>
+            <td class="mathematics">Mathematics<br>4MS2</td>
+          </tr>
+          <tr>
+            <td>15:00 - 16:00</td>
+            <td class="history">History<br>1MS1</td>
+            <td class="science">Science<br>1MS2</td>
+            <td class="mathematics">Mathematics<br>2MS1</td>
+            <td class="physics">Physics<br>2MS2</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="legend">
+        <span class="mathematics">Mathematics</span>
+        <span class="physics">Physics</span>
+        <span class="science">Science</span>
+        <span class="arabic">Arabic</span>
+        <span class="french">French</span>
+        <span class="english">English</span>
+        <span class="history">History</span>
+        <span class="geography">Geography</span>
+        <span class="islamic">Islamic Education</span>
+        <span class="art">Art Education</span>
+        <span class="computer">Computer Science</span>
+      </div>
+    </div>
+  </div>
+
+  
+<script src="profileprof.js"></script>
+<!-- Overlay -->
+<div id="profile-overlay" class="overlay"></div>
+<!-- Profile popup -->
+<div id="profile-popup" class="popup-overlay" style="display: none;">
+  <div class="popup-content profile-content">
+    <h3>User Profile</h3>
+    <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+    <form class="profile-form">
+      <label>First Name:</label>
+      <input type="text" id="first-name" readonly>
+      <label>Last Name:</label>
+      <input type="text" id="last-name" readonly>
+      <label>Email:</label>
+      <input type="email" id="email" readonly>
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" readonly>
+      <label>Class:</label>
+      <input type="text" id="class" readonly>
+      <label>Birth Date:</label>
+      <input type="text" id="birth-date" readonly>
+    </form>
+    <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+  </div>
+</div>
+<!-- Logout confirmation popup -->
+<div id="logout-popup" class="popup-overlay">
+  <div class="popup-content">
+    <p>Are you sure you want to logout?</p>
+    <div class="popup-buttons">
+      <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+      <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
+

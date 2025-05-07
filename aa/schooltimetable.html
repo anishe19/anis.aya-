@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>School Timetable</title>
+  <!-- Fonts & Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="log.css">
+  <style>
+   
+    /* Tables */
+    table {
+      width: 100%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 15px;
+      text-align: center;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* Subject Styles */
+    .mathematics { background-color: #E3F2FD; color: #1976D2; } /* Light Blue */
+    .physics { background-color: #FFEBEE; color: #D32F2F; } /* Light Red */
+    .science { background-color: #E8F5E9; color: #388E3C; } /* Light Green */
+    .arabic { background-color: #FFF3E0; color: #F57C00; } /* Light Orange */
+    .french { background-color: #fffece; color: #dce92e; } /* Fresh Green */
+    .english { background-color: #F3E5F5; color: #7B1FA2; } /* Light Purple */
+    .history { background-color: #ffd0f3; color: #a3007a; } /* Amber */
+    .geography { background-color: #a8d8d3; color: #00796B; } /* Mint */
+    .islamic { background-color: #f7beb8; color: #c55d3e; } /* Deep Orange */
+    .art { background-color: #bea1e9; color: #512DA8; } /* Light Deep Purple */
+    .computer { background-color: #E8EAF6; color: #303F9F; } /* Light Indigo */
+
+    /* Select Menu */
+    .select-menu {
+      width: 280px;
+      margin-top: 20px;
+      margin-left: 40px;
+    }
+
+    .select-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 15px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .select-btn i {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .select-menu.active .select-btn i {
+      transform: rotate(-180deg);
+    }
+
+    .options {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .select-menu.active .options {
+      display: block;
+    }
+
+    .option {
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background-color: #f2f2f2;
+    }
+    .option1 {
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+  
+      .option1:hover {
+        background-color: #f2f2f2;
+      }
+    /* Legend */
+    .legend {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .legend span {
+      display: inline-block;
+      margin: 5px 10px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .legend .mathematics { background: #E3F2FD; color: #1976D2; }
+    .legend .physics { background: #FFEBEE; color: #D32F2F; }
+    .legend .science { background: #E8F5E9; color: #388E3C; }
+    .legend .arabic { background: #FFF3E0; color: #F57C00; }
+    .legend .french { background-color: #fffece; color: #dce92e; }
+    .legend .english { background: #F3E5F5; color: #7B1FA2; }
+    .legend .history { background-color: #ffd0f3; color: #a3007a; }
+    .legend .geography { background-color: #a8d8d3; color: #00796B; }
+    .legend .islamic { background-color: #f7beb8; color: #c55d3e; }
+    .legend .art { background-color: #bea1e9; color: #512DA8; }
+    .legend .computer { background: #E8EAF6; color: #303F9F; }
+
+    
+
+    h2 {
+      color: #0f2a65;
+    }
+    @media print {
+        /* Hide elements that shouldn't appear in print */
+        .sidebar, .main-content .header, button {
+          display: none;
+        }
+    
+        /* Ensure the tables take up the full page width */
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+    
+        th, td {
+          padding: 10px;
+          border: 1px solid #ddd;
+        }
+      
+    
+        /* Maintain subject colors in print */
+        .mathematics, .legend .mathematics { background-color: #E3F2FD !important; color: #1976D2 !important; }
+        .physics, .legend .physics { background-color: #FFEBEE !important; color: #D32F2F !important; }
+        .science, .legend .science { background-color: #E8F5E9 !important; color: #388E3C !important; }
+        .arabic, .legend .arabic { background-color: #FFF3E0 !important; color: #F57C00 !important; }
+        .french, .legend .french { background-color: #fffece !important; color: #dce92e !important; }
+        .english, .legend .english { background-color: #F3E5F5 !important; color: #7B1FA2 !important; }
+        .history, .legend .history { background-color: #ffd0f3 !important; color: #a3007a !important; }
+        .geography, .legend .geography { background-color: #E0F2F1 !important; color: #00796B !important; }
+        .islamic, .legend .islamic { background-color: #FBE9E7 !important; color: #D84315 !important; }
+        .art, .legend .art { background-color: #EDE7F6 !important; color: #512DA8 !important; }
+        .computer, .legend .computer { background-color: #E8EAF6 !important; color: #303F9F !important; }
+
+        /* Show legend in print */
+        .legend {
+          display: block !important;
+        }
+        
+        .legend span {
+          display: inline-block;
+          margin: 5px 10px;
+          padding: 8px 12px;
+          border-radius: 5px;
+          font-weight: 500;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+  </style>
+<link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <img src="uploads/logo1.png" alt="Logo">
+    </div>
+    <div class="nav-menu">
+      <a href="log.html" class="nav-item"><i class="fas fa-home"></i>Home</a>
+      <a href="sudent.html" class="nav-item"><i class="fas fa-user-graduate"></i>Students</a>
+      <a href="teachers.html" class="nav-item"><i class="fas fa-chalkboard-teacher"></i>Teachers</a>
+      <a href="parent.html" class="nav-item"><i class="fas fa-user-friends"></i>Parents</a>
+      <a href="schooltimetable.html" class="nav-item active"><i class="fas fa-table"></i>Timetable</a>
+      <a href="adminanalystics.html" class="nav-item"><i class="fas fa-chart-bar"></i>Analytics</a>
+      <a href="admincalendar.html" class="nav-item"><i class="far fa-calendar-alt"></i>Calendar</a>
+      <a href="message.html" class="nav-item"><i class='far fa-comments'></i>Messages</a>
+          </div>
+          <!-- Profile button -->
+      <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a> -->
+
+      <!-- Logout item -->
+      <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+        <div class="welcome-section">
+          <h1 class="welcome-title">School Teaching Schedules.</h1>
+        </div>
+    </div>
+    <div style="text-align: right; margin: 10px 0;">
+        <button onclick="printTimetable()" style="padding: 8px 15px; background-color: #0f2a65; color: white; border: none; border-radius: 5px; cursor: pointer;">
+          <i class="fas fa-print"></i> Print the tables
+        </button>
+      </div>
+      
+    <!-- Teachers Timetable -->
+    <h2>Teachers' Timetable</h2>
+
+    <!-- Include your timetable table here -->
+    <table id="teacher-timetable">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>08:00 - 09:00</td>
+            <td class="mathematics">Mathematics<br>1MS1</td>
+            <td class="science">Science<br>1MS2</td>
+            <td class="arabic">Arabic<br>2MS1</td>
+            <td class="mathematics">Mathematics<br>2MS1</td>
+            <td class="history">History<br>2MS2</td>
+            <td class="physics">Physics<br>3MS1</td>
+          </tr>
+          <tr>
+            <td>09:00 - 10:00</td>
+            <td class="french">French<br>1MS1</td>
+            <td class="english">English<br>1MS2</td>
+            <td class="physics">Physics<br>3MS2</td>
+            <td class="science">Science<br>4MS1</td>
+            <td class="geography">Geography<br>2MS1</td>
+            <td class="mathematics">Mathematics<br>4MS2</td>
+          </tr>
+          <tr>
+            <td>10:00 - 11:00</td>
+            <td class="physics">Physics<br>1MS1</td>
+            <td class="history">History<br>1MS2</td>
+            <td class="islamic">Islamic Education<br>2MS1</td>
+            <td class="art">Art Education<br>3MS1</td>
+            <td class="science">Science<br>2MS1</td>
+            <td class="computer">Computer Science<br>4MS1</td>
+          </tr>
+          <tr>
+            <td>11:00 - 12:00</td>
+            <td colspan="6"><strong>Lunch Time</strong></td>
+          </tr>
+          <tr>
+            <td>12:00 - 13:00</td>
+            <td class="history">History<br>2MS2</td>
+            <td class="mathematics">Mathematics<br>3MS1</td>
+            <td></td>
+            <td class="physics">Physics<br>3MS2</td>
+            <td class="mathematics">Mathematics<br>4MS1</td>
+            <td class="history">History<br>4MS2</td>
+          </tr>
+          <tr>
+            <td>13:00 - 14:00</td>
+            <td class="science">Science<br>1MS1</td>
+            <td class="physics">Physics<br>1MS2</td>
+            <td></td>
+            <td class="history">History<br>2MS1</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>14:00 - 15:00</td>
+            <td class="physics">Physics<br>2MS2</td>
+            <td class="mathematics">Mathematics<br>3MS1</td>
+            <td class="science">Science<br>3MS2</td>
+            <td></td>
+            <td class="history">History<br>4MS1</td>
+            <td class="mathematics">Mathematics<br>4MS2</td>
+          </tr>
+          <tr>
+            <td>15:00 - 16:00</td>
+            <td class="history">History<br>1MS1</td>
+            <td class="science">Science<br>1MS2</td>
+            <td class="mathematics">Mathematics<br>2MS1</td>
+            <td class="physics">Physics<br>2MS2</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+    <!-- Students Timetable -->
+    <h2>Students' Timetable</h2>
+    <div class="select-menu" id="class-select">
+      <div class="select-btn">
+        <span class="sBtn-text">Select the class</span>
+        <i class="bx bx-chevron-down"></i>
+      </div>
+      <ul class="options">
+        <div class="option"><span class="option-text">1MS1</span></div>
+        <div class="option"><span class="option-text">1MS2</span></div>
+        <div class="option"><span class="option-text">2MS1</span></div>
+        <div class="option"><span class="option-text">2MS2</span></div>
+        <div class="option"><span class="option-text">3MS1</span></div>
+        <div class="option"><span class="option-text">3MS2</span></div>
+        <div class="option"><span class="option-text">4MS1</span></div>
+        <div class="option"><span class="option-text">4MS2</span></div>
+      </ul>
+    </div>
+
+    <!-- Include your second timetable table here -->
+    <table id="student-timetable">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>08:00 - 09:00</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+            <td class="science">Science<br>Prof</td>
+            <td class="arabic">Arabic<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+            <td class="history">History<br>Prof</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>09:00 - 10:00</td>
+            <td class="french">French<br>Prof</td>
+            <td class="english">English<br>Prof</td>
+            <td class="physics">Physics<br>Prof</td>
+            <td class="science">Science<br>Prof</td>
+            <td class="geography">Geography<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+          </tr>
+          <tr>
+            <td>10:00 - 11:00</td>
+            <td class="physics">Physics<br>Prof</td>
+            <td class="history">History<br>Prof</td>
+            <td class="islamic">Islamic Education<br>Prof</td>
+            <td class="art">Art Education<br>Prof</td>
+            <td class="science">Science<br>Prof</td>
+            <td class="computer">Computer Science<br>Prof</td>
+          </tr>
+          <tr>
+            <td>11:00 - 12:00</td>
+            <td colspan="6"><strong>Lunch Time</strong></td>
+          </tr>
+          <tr>
+            <td>12:00 - 13:00</td>
+            <td class="history">History<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+            <td></td>
+            <td class="physics">Physics<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+            <td class="history">History<br>Prof</td>
+          </tr>
+          <tr>
+            <td>13:00 - 14:00</td>
+            <td class="science">Science<br>Prof</td>
+            <td class="physics">Physics<br>Prof</td>
+            <td></td>
+            <td class="history">History<br>Prof</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>14:00 - 15:00</td>
+            <td class="physics">Physics<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+            <td class="science">Science<br>Prof</td>
+            <td></td>
+            <td class="history">History<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+          </tr>
+          <tr>
+            <td>15:00 - 16:00</td>
+            <td class="history">History<br>Prof</td>
+            <td class="science">Science<br>Prof</td>
+            <td class="mathematics">Mathematics<br>Prof</td>
+            <td class="physics">Physics<br>Prof</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    <!-- Legend -->
+    <div class="legend">
+      <span class="mathematics">Mathematics</span>
+      <span class="physics">Physics</span>
+      <span class="science">Science</span>
+      <span class="arabic">Arabic</span>
+      <span class="french">French</span>
+      <span class="english">English</span>
+      <span class="history">History</span>
+      <span class="geography">Geography</span>
+      <span class="islamic">Islamic Education</span>
+      <span class="art">Art Education</span>
+      <span class="computer">Computer Science</span>
+    </div>
+  </div>
+
+  <!-- JS (for dropdown toggle) -->
+  <script>
+    
+      const classSchedules = {
+        "1MS1": [
+          ["Mathematics<br>Prof", "Science<br>Prof", "Arabic<br>Prof", "Mathematics<br>Prof", "History<br>Prof", ""],
+          ["French<br>Prof", "English<br>Prof", "Physics<br>Prof", "Science<br>Prof", "Geography<br>Prof", "Mathematics<br>Prof"],
+          ["Physics<br>Prof", "History<br>Prof", "Islamic Education<br>Prof", "Art Education<br>Prof", "Science<br>Prof", "Computer Science<br>Prof"],
+          ["Lunch Time"],
+          ["History<br>Prof", "Mathematics<br>Prof", "", "Physics<br>Prof", "Mathematics<br>Prof", "History<br>Prof"],
+          ["Science<br>Prof", "Physics<br>Prof", "", "History<br>Prof", "", ""]
+        ],
+        "1MS2": [
+          ["History<br>Prof", "Mathematics<br>Prof", "Arabic<br>Prof", "History<br>Prof", "Mathematics<br>Prof", ""],
+          ["French<br>Prof", "Science<br>Prof", "English<br>Prof", "", "History<br>Prof", "Science<br>Prof"],
+          ["Mathematics<br>Prof", "Physics<br>Prof", "", "Mathematics<br>Prof", "Science<br>Prof", "Mathematics<br>Prof"],
+          ["Lunch Time"],
+          ["Physics<br>Prof", "Geography<br>Prof", "Mathematics<br>Prof", "Islamic Education<br>Prof", "Art Education<br>Prof", "Physics<br>Prof"],
+          ["Computer Science<br>Prof", "", "History<br>Prof", "Physics<br>Prof", "", ""]
+        ],
+        "2MS1": [
+          ["Science<br>Prof", "Arabic<br>Prof", "Mathematics<br>Prof", "Science<br>Prof", "History<br>Prof", "Mathematics<br>Prof"],
+          ["History<br>Prof", "Mathematics<br>Prof", "Physics<br>Prof", "Science<br>Prof", "Mathematics<br>Prof", "French<br>Prof"],
+          ["English<br>Prof", "Geography<br>Prof", "Islamic Education<br>Prof", "Art Education<br>Prof", "Science<br>Prof", "Physics<br>Prof"],
+          ["Lunch Time"],
+          ["Mathematics<br>Prof", "Computer Science<br>Prof", "", "Physics<br>Prof", "", "Mathematics<br>Prof"],
+          ["History<br>Prof", "Physics<br>Prof", "", "History<br>Prof", "", ""]
+        ],
+        "2MS2": [
+          ["Physics<br>Prof", "Science<br>Prof", "Arabic<br>Prof", "Mathematics<br>Prof", "French<br>Prof", "English<br>Prof"],
+          ["Mathematics<br>Prof", "History<br>Prof", "Geography<br>Prof", "Science<br>Prof", "Physics<br>Prof", "Islamic Education<br>Prof"],
+          ["History<br>Prof", "Art Education<br>Prof", "Computer Science<br>Prof", "", "Science<br>Prof", "Mathematics<br>Prof"],
+          ["Lunch Time"],
+          ["Physics<br>Prof", "", "Mathematics<br>Prof", "History<br>Prof", "", ""],
+          ["", "Physics<br>Prof", "", "", "", "Mathematics<br>Prof"]
+        ],
+        "3MS1": [
+          ["Mathematics<br>Prof", "Science<br>Prof", "Arabic<br>Prof", "Mathematics<br>Prof", "History<br>Prof", "French<br>Prof"],
+          ["English<br>Prof", "Geography<br>Prof", "Physics<br>Prof", "Science<br>Prof", "Islamic Education<br>Prof", "Mathematics<br>Prof"],
+          ["Physics<br>Prof", "History<br>Prof", "Art Education<br>Prof", "Computer Science<br>Prof", "Science<br>Prof", ""],
+          ["Lunch Time"],
+          ["History<br>Prof", "Mathematics<br>Prof", "", "Physics<br>Prof", "Mathematics<br>Prof", "History<br>Prof"],
+          ["Science<br>Prof", "Physics<br>Prof", "", "History<br>Prof", "", ""]
+        ],
+        "3MS2": [
+          ["History<br>Prof", "Mathematics<br>Prof", "Arabic<br>Prof", "History<br>Prof", "Mathematics<br>Prof", "French<br>Prof"],
+          ["English<br>Prof", "Science<br>Prof", "Geography<br>Prof", "Islamic Education<br>Prof", "History<br>Prof", "Science<br>Prof"],
+          ["Mathematics<br>Prof", "Physics<br>Prof", "Art Education<br>Prof", "Mathematics<br>Prof", "Science<br>Prof", "Mathematics<br>Prof"],
+          ["Lunch Time"],
+          ["Physics<br>Prof", "Computer Science<br>Prof", "Mathematics<br>Prof", "", "", "Physics<br>Prof"],
+          ["", "", "History<br>Prof", "Physics<br>Prof", "", ""]
+        ],
+        "4MS1": [
+          ["Science<br>Prof", "Arabic<br>Prof", "Mathematics<br>Prof", "Science<br>Prof", "History<br>Prof", "Mathematics<br>Prof"],
+          ["History<br>Prof", "Mathematics<br>Prof", "Physics<br>Prof", "Science<br>Prof", "Mathematics<br>Prof", "French<br>Prof"],
+          ["English<br>Prof", "Geography<br>Prof", "Islamic Education<br>Prof", "Art Education<br>Prof", "Science<br>Prof", "Physics<br>Prof"],
+          ["Lunch Time"],
+          ["Mathematics<br>Prof", "Computer Science<br>Prof", "", "Physics<br>Prof", "", "Mathematics<br>Prof"],
+          ["History<br>Prof", "Physics<br>Prof", "", "History<br>Prof", "", ""]
+        ],
+        "4MS2": [
+          ["Physics<br>Prof", "Science<br>Prof", "Arabic<br>Prof", "Mathematics<br>Prof", "French<br>Prof", "English<br>Prof"],
+          ["Mathematics<br>Prof", "History<br>Prof", "Geography<br>Prof", "Science<br>Prof", "Physics<br>Prof", "Islamic Education<br>Prof"],
+          ["History<br>Prof", "Art Education<br>Prof", "Computer Science<br>Prof", "", "Science<br>Prof", "Mathematics<br>Prof"],
+          ["Lunch Time"],
+          ["Physics<br>Prof", "", "Mathematics<br>Prof", "History<br>Prof", "", ""],
+          ["", "Physics<br>Prof", "", "", "", "Mathematics<br>Prof"]
+        ]
+      };
+    
+      const classSelectMenu = document.getElementById("class-select");
+      const classOptions = classSelectMenu.querySelectorAll(".option");
+      const studentTable = document.querySelector("#student-timetable tbody");
+    
+      classOptions.forEach(option => {
+        option.addEventListener("click", () => {
+          const selectedClass = option.textContent.trim();
+          const schedule = classSchedules[selectedClass];
+    
+          const sBtnText = classSelectMenu.querySelector(".sBtn-text");
+          sBtnText.textContent = selectedClass;
+    
+          // Clear current table rows
+          studentTable.innerHTML = "";
+    
+          schedule.forEach((row, i) => {
+            const tr = document.createElement("tr");
+    
+            const timeCell = document.createElement("td");
+            const times = [
+              "08:00 - 09:00",
+              "09:00 - 10:00",
+              "10:00 - 11:00",
+              "11:00 - 12:00",
+              "12:00 - 13:00",
+              "13:00 - 14:00",
+              "14:00 - 15:00",
+              "15:00 - 16:00"
+            ];
+    
+            if (row.length === 1 && row[0] === "Lunch Time") {
+              timeCell.textContent = times[i];
+              tr.appendChild(timeCell);
+              const lunchCell = document.createElement("td");
+              lunchCell.colSpan = 6;
+              lunchCell.innerHTML = "<strong>Lunch Time</strong>";
+              tr.appendChild(lunchCell);
+            } else {
+              timeCell.textContent = times[i];
+              tr.appendChild(timeCell);
+              row.forEach(subject => {
+                const td = document.createElement("td");
+                td.innerHTML = subject;
+    
+                if (subject.includes("Mathematics")) td.className = "mathematics";
+                else if (subject.includes("Physics")) td.className = "physics";
+                else if (subject.includes("Science")) td.className = "science";
+                else if (subject.includes("Arabic")) td.className = "arabic";
+                else if (subject.includes("French")) td.className = "french";
+                else if (subject.includes("English")) td.className = "english";
+                else if (subject.includes("History")) td.className = "history";
+                else if (subject.includes("Geography")) td.className = "geography";
+                else if (subject.includes("Islamic Education")) td.className = "islamic";
+                else if (subject.includes("Art Education")) td.className = "art";
+                else if (subject.includes("Computer Science")) td.className = "computer";
+    
+                tr.appendChild(td);
+              });
+            }
+    
+            studentTable.appendChild(tr);
+          });
+    
+          // Collapse menu
+          classSelectMenu.classList.remove("active");
+        });
+      });
+    
+      // Toggle menu
+    document.querySelectorAll(".select-menu").forEach(menu => {
+        const btn = menu.querySelector(".select-btn");
+        btn.addEventListener("click", () => {
+          menu.classList.toggle("active");
+        });
+      });
+   
+
+
+
+      function printTimetable() {
+        window.print(); // This will trigger the browser's print dialog
+      }
+      
+  </script>
+    <script src="profile.js"></script>
+  
+<!-- Overlay -->
+<div id="profile-overlay" class="overlay"></div>
+<!-- Profile popup -->
+<div id="profile-popup" class="popup-overlay" style="display: none;">
+  <div class="popup-content profile-content">
+    <h3>User Profile</h3>
+    <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+    <form class="profile-form">
+      <label>First Name:</label>
+      <input type="text" id="first-name" readonly>
+      <label>Last Name:</label>
+      <input type="text" id="last-name" readonly>
+      <label>Email:</label>
+      <input type="email" id="email" readonly>
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" readonly>
+      <label>Class:</label>
+      <input type="text" id="class" readonly>
+      <label>Birth Date:</label>
+      <input type="text" id="birth-date" readonly>
+    </form>
+    <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+  </div>
+</div>
+<!-- Logout confirmation popup -->
+<div id="logout-popup" class="popup-overlay">
+  <div class="popup-content">
+    <p>Are you sure you want to logout?</p>
+    <div class="popup-buttons">
+      <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+      <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+    
+
+</body>
+</html>

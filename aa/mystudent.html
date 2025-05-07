@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>My student</title>
+  <link rel="stylesheet" href="log.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #4270f4;
+      --white: #ffffff;
+      --danger: #f36c6c;
+      --success: #2dbf78;
+      --gray-dark: #828795;
+    }
+
+    /* Popup amélioré */
+    .dark_bg1 {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup1 {
+      background: #fff;
+      padding: 25px 30px;
+      width: 450px;
+      max-width: 90%;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      position: relative;
+      text-align: left;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      animation: fadeInUp 0.4s ease-in-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .popup1 h3 {
+      margin-top: 0;
+      font-size: 22px;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      text-align: center;
+    }
+    
+    .popup-section {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .popup-section h4 {
+      color: #333;
+      font-size: 15px;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .profile-section {
+      text-align: center;
+    }
+
+    .profile-section img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 4px 8px rgba(66, 112, 244, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .info-section p, .contact-section p {
+      margin: 8px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .info-section p strong, .contact-section p strong {
+      min-width: 110px;
+      color: #262a39;
+      font-weight: 500;
+    }
+
+    .info-section p span, .contact-section p span {
+      color: #555;
+    }
+    
+    .closeBtn1 {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 20px;
+      background: none;
+      border: none;
+      color: #aaa;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .closeBtn1:hover {
+      color: var(--danger);
+      transform: scale(1.1);
+    }
+    
+
+    .popup1 input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .popup1 .btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 10px 15px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .closeBtn1 {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 18px;
+      background: none;
+      border: none;
+      color: red;
+      cursor: pointer;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 20px;
+      font-style: italic;
+      color: var(--gray-dark);
+    }
+
+    .action-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin: 0 4px;
+    }
+
+    .container1 {
+        padding: 30px;
+        background-color: var(--white);
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        margin-top: 40px;
+        transition: all 0.3s ease;
+        min-height: 200px;
+    }
+      
+      .container1:hover {
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      }
+      
+    
+      .container1 header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      
+      .container1 header h2 {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      
+      .container1 .addMemberBtn button {
+        background-color: var(--primary-color);
+        color: var(--white);
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(66, 112, 244, 0.2);
+        transition: background-color 0.3s;
+      }
+      
+      .container1 .addMemberBtn button:hover {
+        background-color: var(--primary-dark);
+      }
+      
+
+      .action-icons {
+        width: 35px;
+        height: 35px;
+        background-color: #f8f9fa;
+        color: #4270f4;
+        border: 1px solid #e9ecef;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      
+      .action-icons:hover {
+        transform: translateY(-2px);
+        background-color: #4270f4;
+        color: white;
+        box-shadow: 0 4px 8px rgba(66, 112, 244, 0.2);
+      }
+      
+      .action-icons i {
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+      
+
+
+      .container1 footer{
+        margin-top: 25px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .container1 footer span{
+        color: var(--dark8);
+    }
+    
+    footer .pagination {
+        display: flex;
+    }
+    
+    /* Style général des boutons de pagination */
+    footer .pagination button {
+        width: 40px;
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
+        border-left: none;
+        background-color: var(--gray-light); /* ✅ Couleur d'arrière-plan claire */
+        color: var(--text-primary); /* ✅ Texte assorti */
+        transition: background-color 0.3s;
+        
+    }
+    
+    /* ✅ Premier bouton (Previous) */
+    .pagination button:first-child {
+        width: 90px;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+        border-left: 1px solid var(--gray-medium);
+        background-color: var(--primary-color);
+        color: var(--white);/* ✅ Texte blanc */
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    /* ✅ Dernier bouton (Next) */
+    .pagination button:last-child {
+        width: 90px;
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+        background-color: var(--primary-color);
+        color: var(--white); /* ✅ Texte blanc */
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    /* ✅ Bouton actif ou au survol */
+    .pagination button.active,
+    .pagination button:hover {
+        background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+        color: var(--white);
+    }
+    
+    /* ✅ Activer le bouton Previous si possible */
+    .pagination button.act:first-child {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    /* ✅ Activer le bouton Next si possible */
+    .pagination button.act:last-child {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+  </style>
+<link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="uploads/logo1.png" alt="Logo">
+          </div>
+      <div class="nav-menu">
+        <a href="homeprof.html" class="nav-item">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="mystudent.html" class="nav-item active">
+            <i class="fas fa-user-graduate"></i>
+            <span> My students</span>
+        </a>
+        <a href="note.html" class="nav-item">
+          <i class="fas fa-pencil-alt"></i>
+            <span >Exam notes</span>
+        </a>
+        <a href="absences.html" class="nav-item"><i class="fa-solid fa-user-xmark"></i>
+          <span>Absences and tardiness</span></a>
+
+        <a href="mytimetable.html" class="nav-item">
+            <i class='fas fa-table'></i>
+            <span>My timetable </span>
+        </a>
+        <a href="myanalystics.html" class="nav-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Analytics</span>
+        </a>
+        <a href="calendar.html" class="nav-item">
+            <i class='far fa-calendar-alt'></i>
+            <span>Calendar</span>
+        </a>
+        <a href="profmessage.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+      </div>
+
+      <!-- Profile button -->
+      <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a>
+
+      <!-- Logout item -->
+      <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+
+    </div>
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="welcome-section">
+          <h1 class="welcome-title">My student list.</h1>
+        </div>
+      </div>
+<!-- TABLE CONTENT -->
+<div class="container1">
+    <header>
+      <div class="filterEntries">
+        <div class="entries">
+          <span>Show :</span>
+          <select id="table_size">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+          <span>entries.</span>
+        </div>
+        <div class="filter" style="margin-top: 10px;">
+          <label for="search">Search :</label>
+          <input type="search" id="searchInput" placeholder="Enter full name/class">
+        </div>
+      </div>
+    </header>
+  
+    <div class="table-wrapper">
+      <table id="studentTable" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #f4f4f4;">
+            <th>ID</th>
+            <th>Picture</th>
+            <th>Full Name</th>
+            <th>Class</th>
+            <th>Email</th>
+            <th>Date of Birth</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentBody">
+          <!-- Dynamic rows will be inserted here -->
+        </tbody>
+      </table>
+      <div class="no-results" style="display: none;">No results found</div>
+    </div>
+  
+    <footer>
+      <span class="showEntries"style="color: #2c2c2c;">Showing entries</span>
+      <div class="pagination" id="pagination"></div>
+    </footer>
+  </div>
+  
+  <!-- POPUP -->
+  <div class="dark_bg1" id="popupStudent">
+    <div class="popup1">
+      <button class="closeBtn1" onclick="document.getElementById('popupStudent').style.display='none'">&times;</button>
+      <h3>Student Information</h3>
+
+      <!-- Profile Picture Section -->
+      <div class="popup-section profile-section" style="box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h4>Profile Photo</h4>
+        <img id="popupImg" src="" alt="Student Profile">
+      </div>
+
+      <!-- Student Information Section -->
+      <div class="popup-section info-section" style="box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h4>Student Details</h4>
+        <p><strong>ID:</strong> <span id="popupId"></span></p>
+        <p><strong>Full Name:</strong> <span id="popupName"></span></p>
+        <p><strong>Class:</strong> <span id="popupClass"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="popupDob"></span></p>
+      </div>
+
+      <!-- Contact Information Section -->
+      <div class="popup-section contact-section" style="box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h4> Parent Contact Information</h4>
+        <p><strong>Email:</strong> <span id="popupEmail"></span></p>
+        <p><strong>Phone:</strong> <span id="popupPhone"></span></p>
+      </div>
+    </div>
+  </div>
+    </div>
+  <script>
+    // Function to fetch students from the server
+    async function fetchStudents() {
+        try {
+            const response = await fetch('teacher_students.php');
+            if (!response.ok) {
+                throw new Error('Failed to fetch students');
+            }
+            return await response.json();
+        } catch (error) {
+            console.error('Error fetching students:', error);
+            return [];
+        }
+    }
+
+    let students = [];
+    let currentPage = 1;
+    let rowsPerPage = 5;
+    let filteredData = [];
+
+    // Function to populate the table with students
+    async function populateStudentTable() {
+        students = await fetchStudents();
+        filteredData = [...students];
+        renderTable();
+    }
+
+    function renderTable() {
+        const tableBody = document.getElementById('studentBody');
+        tableBody.innerHTML = '';
+        const pagination = document.getElementById('pagination');
+        const showEntries = document.querySelector('.showEntries');
+
+        if (students.length === 0) {
+            tableBody.innerHTML = `<tr><td class=\"empty\" colspan=\"7\" style=\"text-align: center; background: var(--gray-light); color: var(--text-primary);\">No student registered.</td></tr>`;
+            pagination.innerHTML = '';
+            showEntries.textContent = 'Showing 0 to 0 of 0 entries';
+            return;
+        }
+
+        if (filteredData.length === 0) {
+            tableBody.innerHTML = `<tr><td class=\"empty\" colspan=\"7\" style=\"text-align: center; background: var(--gray-light); color: var(--text-primary);\">No student found.</td></tr>`;
+            pagination.innerHTML = '';
+            showEntries.textContent = 'Showing 0 to 0 of 0 entries';
+            return;
+        }
+
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        const pageData = filteredData.slice(start, end);
+
+        pageData.forEach(student => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${student.id}</td>
+                <td><img src="${student.picture}" alt="${student.name}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"></td>
+                <td>${student.name}</td>
+                <td>${student.class}</td>
+                <td>${student.email}</td>
+                <td>${student.dob}</td>
+                <td>
+                    <button class="action-icons" onclick="showStudentInfo(${student.id})">
+                        <i class="fa-regular fa-eye"></i> 
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        showEntries.textContent = `Showing ${start + 1} to ${Math.min(end, filteredData.length)} of ${filteredData.length} entries`;
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const pagination = document.getElementById('pagination');
+        pagination.innerHTML = '';
+        const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+
+        const prevButton = document.createElement('button');
+        prevButton.textContent = 'Previous';
+        prevButton.disabled = currentPage === 1;
+        if (!prevButton.disabled) prevButton.classList.add('act');
+        prevButton.onclick = () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        };
+        pagination.appendChild(prevButton);
+
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.textContent = i;
+            if (i === currentPage) btn.classList.add('active');
+            btn.onclick = () => {
+                currentPage = i;
+                renderTable();
+            };
+            pagination.appendChild(btn);
+        }
+
+        const nextButton = document.createElement('button');
+        nextButton.textContent = 'Next';
+        nextButton.disabled = currentPage === totalPages || totalPages === 0;
+        if (!nextButton.disabled) nextButton.classList.add('act');
+        nextButton.onclick = () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        };
+        pagination.appendChild(nextButton);
+    }
+
+    // Function to show student information in popup
+    function showStudentInfo(studentId) {
+        const student = students.find(s => s.id === studentId);
+        if (student) {
+            document.getElementById('popupId').textContent = student.id;
+            document.getElementById('popupName').textContent = student.name;
+            document.getElementById('popupClass').textContent = student.class;
+            document.getElementById('popupEmail').textContent = student.email;
+            document.getElementById('popupDob').textContent = student.dob;
+            document.getElementById('popupPhone').textContent = student.phone || 'Not provided';
+            document.getElementById('popupImg').src = student.picture;
+            document.getElementById('popupStudent').style.display = 'flex';
+        }
+    }
+
+    // Event listeners
+    document.getElementById('searchInput').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        filteredData = students.filter(student =>
+            student.name.toLowerCase().includes(searchTerm) ||
+            student.class.toLowerCase().includes(searchTerm)
+        );
+        currentPage = 1;
+        renderTable();
+    });
+
+    document.getElementById('table_size').addEventListener('change', function() {
+        rowsPerPage = parseInt(this.value);
+        currentPage = 1;
+        renderTable();
+    });
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', () => {
+        populateStudentTable();
+    });
+  </script>
+
+  
+<script src="profileprof.js"></script>
+<!-- Overlay -->
+<div id="profile-overlay" class="overlay"></div>
+<!-- Profile popup -->
+<div id="profile-popup" class="popup-overlay" style="display: none;">
+  <div class="popup-content profile-content">
+    <h3>User Profile</h3>
+    <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+    <form class="profile-form">
+      <label>First Name:</label>
+      <input type="text" id="first-name" readonly>
+      <label>Last Name:</label>
+      <input type="text" id="last-name" readonly>
+      <label>Email:</label>
+      <input type="email" id="email" readonly>
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" readonly>
+      <label>Class:</label>
+      <input type="text" id="class" readonly>
+      <label>Birth Date:</label>
+      <input type="text" id="birth-date" readonly>
+    </form>
+    <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+  </div>
+</div>
+<!-- Logout confirmation popup -->
+<div id="logout-popup" class="popup-overlay">
+  <div class="popup-content">
+    <p>Are you sure you want to logout?</p>
+    <div class="popup-buttons">
+      <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+      <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+    </div>
+  </div>
+</div>
+
+  
+</body>
+</html>

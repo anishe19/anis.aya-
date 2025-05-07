@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Parents Dashboard</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="icon" href="picturs/logo1111.png">
+  <style>
+    :root {
+      --primary-color: #4270f4;
+      --primary-light: #edf0fb;
+      --primary-dark: #0f2a65;
+      --gray-light: #f5f7ff;
+      --gray-medium: #e6e9f4;
+      --gray-dark: #828795;
+      --white: #ffffff;
+      --text-primary: #262a39;
+      --text-secondary: #6c7380;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--gray-light);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--white);
+      border-right: 1px solid var(--gray-medium);
+      padding: 35px 0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      box-shadow: 5px 0 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+      padding-bottom: 20px;
+    }
+
+    .logo img {
+      margin-top: 20px;
+      max-height: 130px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      padding: 0 15px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      margin-bottom: 8px;
+      transition: 0.3s ease;
+      border-radius: 12px;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      transform: translateX(5px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      font-weight: 600;
+      border-left: 3px solid var(--primary-color);
+    }
+
+    .nav-item i {
+      margin-right: 15px;
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 40px;
+      flex-grow: 1;
+      background-color: #f8f9fe;
+    }
+
+    .header {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .greeting {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .welcome-title {
+      font-size: 30px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--text-primary), var(--primary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .children-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .child-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .child-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .child-photo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+      border: 3px solid var(--primary-light);
+    }
+
+    .child-info h3 {
+      font-size: 18px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .child-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .child-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .stat-item {
+      background: var(--gray-light);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .notifications-section {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .notification-item {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid var(--gray-medium);
+    }
+
+    .notification-item:last-child {
+      border-bottom: none;
+    }
+
+    .notification-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+    }
+
+    .notification-icon i {
+      color: var(--primary-color);
+      font-size: 20px;
+    }
+
+    .notification-content {
+      flex-grow: 1;
+    }
+
+    .notification-title {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .calendar-section {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .upcoming-events {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: var(--gray-light);
+      border-radius: 10px;
+    }
+
+    .event-date {
+      min-width: 60px;
+      text-align: center;
+      margin-right: 15px;
+    }
+
+    .event-day {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .event-month {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .event-details h4 {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .event-details p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-title i {
+      margin-right: 10px;
+      color: var(--primary-color);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .action-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .action-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+    }
+
+    .action-icon i {
+      font-size: 24px;
+      color: var(--primary-color);
+    }
+
+    .action-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .action-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+       /* -------------------------------------------------------------------------------------------------------------------------- */
+.logout-btn {
+  color: #e74c3c; /* rouge */
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background-color: #f8d7da;
+}
+
+/* Popup style */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.popup-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.btn-confirm {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+      padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+      background-color: #506afe;
+      color: rgb(255, 255, 255);
+  border: none;
+      padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-confirm:hover {
+  background-color: #c0392b;
+}
+
+.btn-cancel:hover {
+      background-color: #0205cb;
+}
+/* ---------------------------------------------- */
+.profile-btn {
+  color: #3498db; /* bleu */
+  font-weight: bold;
+}
+
+.profile-btn:hover {
+  background-color: #e8f4fd;
+}
+
+/* Popup pour le profil */
+.profile-content {
+      width: 380px;
+      padding: 20px;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+      background: var(--white);
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--gray-medium);
+    }
+
+    .profile-content h3 {
+      color: var(--primary-color);
+      font-size: 22px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 600;
+}
+
+.profile-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+      margin: 0 auto 15px;
+  display: block;
+      border: 3px solid var(--primary-light);
+      box-shadow: 0 4px 15px rgba(66, 112, 244, 0.2);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.profile-form label {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+}
+
+.profile-form input {
+  padding: 8px;
+      border: 1px solid var(--gray-medium);
+      border-radius: 8px;
+      background-color: var(--gray-light);
+      color: var(--text-primary);
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    /* Overlay amélioré */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(5px);
+      z-index: 999;
+  display: none;
+}
+
+    /* Animation pour le popup */
+    @keyframes popupFadeIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -48%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .profile-content {
+      animation: popupFadeIn 0.3s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Sidebar -->
+ <div class="sidebar">
+    <div class="logo">
+      <img src="uploads/logo1.png" alt="Logo">
+    </div>
+    <div class="nav-menu">
+      <a href="parents.html" class="nav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="Pconsulting.html"      class="nav-item"><i class='bx bxs-objects-vertical-bottom'></i><span>View Grades</span></a>
+      <a href="Preport.html"      class="nav-item"><i class="fa-solid fa-scroll"></i><span>Progress Reports</span></a>
+      <a href="Pabsence.html"      class="nav-item"><i class="fa-solid fa-user-xmark"></i><span>Absences</span></a>
+      <a href="Pcontactprof.html"      class="nav-item"><i class="fas fa-comment-dots"></i><span>Contact teacher</span></a>
+      <a href="Pevent.html"      class="nav-item"><i class="far fa-calendar-check"></i><span>Events Calendar</span></a>
+    </div>
+    
+        <!-- Overlay -->
+        <div id="profile-overlay" class="overlay"></div>
+        <!-- Profile button -->
+        <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+            <i class="fas fa-user-circle"></i><span>Profile</span>
+        </a> -->
+        
+        <!-- Profile popup -->
+        <div id="profile-popup" class="popup-overlay">
+            <div class="popup-content profile-content">
+                <h3>User Profile</h3>
+                <img src="uploads/logo1.png" alt="" class="profile-photo">
+                <form class="profile-form">
+                    <label>First Name:</label>
+                    <input type="text" value="John" readonly>
+        
+                    <label>Last Name:</label>
+                    <input type="text" value="Doe" readonly>
+        
+                    <label>Email:</label>
+                    <input type="email" value="john.doe@example.com" readonly>
+        
+                    <label>phone number :</label>
+                    <input type="tel" value="0796847078" readonly>
+                </form>
+                <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+            </div>
+        </div>
+        
+        
+        <!-- Logout item -->
+        <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+            <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+        </a>
+        <!-- Logout confirmation popup -->
+        <div id="logout-popup" class="popup-overlay">
+            <div class="popup-content">
+                <p>Are you sure you want to logout?</p>
+                <div class="popup-buttons">
+                    <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+                    <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+                </div>
+            </div>
+        </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <p class="greeting">Welcome back, Mr. & Mrs</p>
+      <h1 class="welcome-title">Your Children's Academic Dashboard</h1>
+    </div>
+
+    <div class="children-overview">
+      <!-- <div class="child-card">
+        <div class="child-header">
+          <img src="uploads/uifaces-human-image (2).jpg" alt="Sarah Doe" class="child-photo">
+          <div class="child-info">
+            <h3>Sarah Doe</h3>
+            <p>Grade 11-A</p>
+          </div>
+        </div>
+        <div class="child-stats">
+          <div class="stat-item">
+            <div class="stat-value">92%</div>
+            <div class="stat-label">Average Grade</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">98%</div>
+            <div class="stat-label">Attendance</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">15</div>
+            <div class="stat-label">Assignments</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Upcoming Tests</div>
+          </div>
+        </div>
+    </div> -->
+
+      <div class="child-card">
+        <div class="child-header">
+          <img src="uploads/uifaces-human-image (1).jpg" alt="Adam Doe" class="child-photo">
+          <div class="child-info">
+            <h3>Adam Doe</h3>
+            <p>Grade 9-B</p>
+          </div>
+        </div>
+        <div class="child-stats">
+          <div class="stat-item">
+            <div class="stat-value">88%</div>
+            <div class="stat-label">Average Grade</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">95%</div>
+            <div class="stat-label">Attendance</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Assignments</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Upcoming Tests</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notifications-section">
+      <h2 class="section-title">
+        <i class="fas fa-bell"></i>
+        Recent Notifications
+      </h2>
+      <div class="notification-item">
+        <div class="notification-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-title">Sarah's Math Test Result Posted</div>
+          <div class="notification-time">2 hours ago</div>
+        </div>
+      </div>
+      <div class="notification-item">
+        <div class="notification-icon">
+          <i class="fas fa-user-check"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-title">Adam's Attendance Updated</div>
+          <div class="notification-time">Yesterday</div>
+        </div>
+      </div>
+      <div class="notification-item">
+        <div class="notification-icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-title">Parent-Teacher Meeting Scheduled</div>
+          <div class="notification-time">2 days ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calendar-section">
+      <h2 class="section-title">
+        <i class="fas fa-calendar"></i>
+        Upcoming Events
+      </h2>
+      <div class="upcoming-events">
+        <div class="event-item">
+          <div class="event-date">
+            <div class="event-day">15</div>
+            <div class="event-month">MAR</div>
+          </div>
+          <div class="event-details">
+            <h4>Mid-Term Examinations</h4>
+            <p>For both Sarah and Adam</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date">
+            <div class="event-day">20</div>
+            <div class="event-month">MAR</div>
+          </div>
+          <div class="event-details">
+            <h4>Science Fair</h4>
+            <p>Sarah's project presentation</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date">
+            <div class="event-day">25</div>
+            <div class="event-month">MAR</div>
+          </div>
+          <div class="event-details">
+            <h4>Sports Day</h4>
+            <p>Adam's basketball tournament</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-comments"></i>
+        </div>
+        <div class="action-title">Message Teachers</div>
+        <div class="action-description">Contact your children's teachers directly</div>
+      </div>
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-file-medical"></i>
+        </div>
+        <div class="action-title">Submit Documents</div>
+        <div class="action-description">Upload medical certificates or permission slips</div>
+      </div>
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="action-title">Schedule Meeting</div>
+        <div class="action-description">Book appointments with teachers or administration</div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    function showLogoutPopup() {
+        document.getElementById('logout-popup').style.display = 'flex';
+    }
+
+    function hideLogoutPopup() {
+        document.getElementById('logout-popup').style.display = 'none';
+    }
+
+  
+
+    function showProfilePopup() {
+        document.getElementById('profile-popup').style.display = 'flex';
+    }
+
+    function hideProfilePopup() {
+        document.getElementById('profile-popup').style.display = 'none';
+    }
+
+    function showLogoutPopup() {
+        document.getElementById('logout-popup').style.display = 'flex';
+    }
+
+    function hideLogoutPopup() {
+        document.getElementById('logout-popup').style.display = 'none';
+    }
+
+    function confirmLogout() {
+        // Redirection vers la page de connexion par exemple :
+        window.location.href = 'ex.html';
+    }
+</script>
+</body>
+</html>

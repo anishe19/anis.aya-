@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Absence Tracking</title>
+  <!-- Lien pour Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- Lien pour Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+:root {
+    --primary-color: #4270f4;
+    --primary-light: #edf0fb;
+    --primary-dark: #0f2a65;
+    --secondary-color: #3b3f5c;
+    --gray-light: #f5f7ff;
+    --gray-medium: #e6e9f4;
+    --gray-dark: #828795;
+    --danger: #f36c6c;
+    --success: #2dbf78;
+    --white: #ffffff;
+    --text-primary: #262a39;
+    --text-secondary: #6c7380;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --sidebar-width: 280px;
+    --header-height: 80px;
+    --border-radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--gray-light);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px; /* tu peux ajuster selon ta préférence */
+    padding-bottom: 20px;
+}
+
+.logo img {
+    margin-top: 20px;
+    max-height: 130px;
+    max-width: 100%;
+    object-fit: contain;
+}
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--white);
+    border-right: 1px solid var(--gray-medium);
+    padding: 35px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.03);
+    transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 0 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+}
+
+.nav-item i {
+    margin-right: 15px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+
+    /* Main Content Styles */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 40px;
+      max-width: 1800px;
+      transition: margin-left 0.3s ease;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .greeting {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-title {
+      font-size: 30px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--text-primary), var(--primary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .absence-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--white);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .absence-table th, 
+    .absence-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-medium);
+    }
+
+    .absence-table th {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+
+    .absence-table tbody tr:hover {
+      background-color: #f1f9ff;
+    }
+
+
+    /* -------------------------------------------------------------------------------------------------------------------------- */
+.logout-btn {
+  color: #e74c3c; /* rouge */
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background-color: #f8d7da;
+}
+
+/* Popup style */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.popup-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.btn-confirm {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background-color: #506afe;
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-confirm:hover {
+  background-color: #c0392b;
+}
+
+.btn-cancel:hover {
+  background-color: #0205cb;
+}
+/* ---------------------------------------------- */
+.profile-btn {
+  color: #3498db; /* bleu */
+  font-weight: bold;
+}
+
+.profile-btn:hover {
+  background-color: #e8f4fd;
+}
+
+/* Popup pour le profil */
+.profile-content {
+  width: 380px;
+  padding: 20px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: var(--white);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--gray-medium);
+}
+
+.profile-content h3 {
+  color: var(--primary-color);
+  font-size: 22px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.profile-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 15px;
+  display: block;
+  border: 3px solid var(--primary-light);
+  box-shadow: 0 4px 15px rgba(66, 112, 244, 0.2);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.profile-form label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.profile-form input {
+  padding: 8px;
+  border: 1px solid var(--gray-medium);
+  border-radius: 8px;
+  background-color: var(--gray-light);
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+/* Overlay (fond sombre derrière le popup) */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 998;
+  display: none;
+}
+  </style>
+<link rel="icon" href="picturs/logo1111.png">
+</head>
+<body> <!-- Sidebar -->
+    <div class="sidebar">
+       <div class="logo">
+           <img src="uploads/logo1.png" alt="Logo">
+         </div>
+         <div class="nav-menu">
+            <a href="parents.html" class="nav-item "><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="Pconsulting.html"      class="nav-item"><i class='bx bxs-objects-vertical-bottom'></i><span>View Grades</span></a>
+            <a href="Preport.html"      class="nav-item"><i class="fa-solid fa-scroll"></i><span>Progress Reports</span></a>
+            <a href="Pabsence.html"      class="nav-item active"><i class="fa-solid fa-user-xmark"></i><span>Absences</span></a>
+            <a href="Pcontactprof.html"      class="nav-item"><i class="fas fa-comment-dots"></i><span>Contact teacher</span></a>
+            <a href="Pevent.html"      class="nav-item"><i class="far fa-calendar-check"></i><span>Events Calendar</span></a>
+          </div>
+
+     
+  <!-- Overlay -->
+  <div id="profile-overlay" class="overlay"></div>
+  <!-- Profile button -->
+  <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+    <i class="fas fa-user-circle"></i><span>Profile</span>
+  </a> -->
+  
+  <!-- Profile popup -->
+  <div id="profile-popup" class="popup-overlay">
+    <div class="popup-content profile-content">
+      <h3>User Profile</h3>
+      <img src="photoss/default-user.png" alt="User Photo" class="profile-photo">
+      <form class="profile-form">
+        <label>First Name:</label>
+        <input type="text" value="John" readonly>
+  
+        <label>Last Name:</label>
+        <input type="text" value="Doe" readonly>
+  
+        <label>Email:</label>
+        <input type="email" value="john.doe@example.com" readonly>
+  
+        <label>phone number :</label>
+        <input type="tel" value="0796847078" readonly>
+      </form>
+      <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+    </div>
+  </div>
+
+
+  <!-- Logout item -->
+  <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+    <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+  </a>
+  <!-- Logout confirmation popup -->
+  <div id="logout-popup" class="popup-overlay">
+    <div class="popup-content">
+      <p>Are you sure you want to logout?</p>
+      <div class="popup-buttons">
+        <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+        <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+      </div>
+    </div>
+  </div>
+  
+   </div>
+   
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div class="welcome-section">
+        <!-- <p class="greeting">Hello Student</p> -->
+        <h1 class="welcome-title">Absence Tracking Overview</h1>
+      </div>
+    </div>
+
+    <!-- Absence Table -->
+    <table class="absence-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Module</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="attendance-data">
+        <!-- Data will be loaded here dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+
+
+
+    async function loadAttendanceData() {
+      try {
+        const response = await fetch('get_attendance_data.php');
+        const data = await response.json();
+        console.log('Attendance data response:', data);
+
+        if (data.success) {
+          const tbody = document.getElementById('attendance-data');
+          tbody.innerHTML = ''; // Clear existing data
+
+          if (data.data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;">No attendance records found.</td></tr>';
+          } else {
+            data.data.forEach(record => {
+              const tr = document.createElement('tr');
+              // Format date
+              const dateParts = record.date.split('-');
+              const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+              
+              tr.innerHTML = `
+                <td>${formattedDate}</td>
+                <td>${record.start_time}</td>
+                <td>${record.end_time}</td>
+                <td>${record.module}</td>
+                <td style="color: ${record.status === 'Present' ? 'green' : 'red'};">${record.status}</td>
+              `;
+              tbody.appendChild(tr);
+            });
+          }
+        } else {
+          console.error('Error loading attendance data:', data.error);
+          const tbody = document.getElementById('attendance-data');
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;">Error loading attendance data.</td></tr>';
+        }
+      } catch (error) {
+        console.error('Error fetching attendance data:', error);
+        const tbody = document.getElementById('attendance-data');
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;">Error loading attendance data.</td></tr>';
+      }
+    }
+
+    // Load data when page loads
+    document.addEventListener('DOMContentLoaded', loadAttendanceData);
+
+    function showLogoutPopup() {
+      document.getElementById('logout-popup').style.display = 'flex';
+    }
+  
+    function hideLogoutPopup() {
+      document.getElementById('logout-popup').style.display = 'none';
+    }
+  
+    function confirmLogout() {
+      // Redirection simulée
+      window.location.href = 'ex.html';
+    }
+  
+    function showProfilePopup() {
+      document.getElementById('profile-popup').style.display = 'flex';
+    }
+  
+    function hideProfilePopup() {
+      document.getElementById('profile-popup').style.display = 'none';
+    }
+  </script> 
+</body>
+</html>

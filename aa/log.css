@@ -1,0 +1,768 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300&family=Poppins:wght@100;200;300;400&display=swap');
+
+:root {
+    --primary-color: #4270f4;
+    --primary-light: #edf0fb;
+    --primary-dark: #0f2a65;
+    --secondary-color: #3b3f5c;
+    --gray-light: #f5f7ff;
+    --gray-medium: #e6e9f4;
+    --gray-dark: #828795;
+    --danger: #f36c6c;
+    --success: #2dbf78;
+    --white: #ffffff;
+    --text-primary: #262a39;
+    --text-secondary: #6c7380;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --sidebar-width: 280px;
+    --header-height: 80px;
+    --border-radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--gray-light);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px; /* tu peux ajuster selon ta préférence */
+    padding-bottom: 20px;
+}
+
+.logo img {
+    margin-top: 20px;
+    max-height: 130px;
+    max-width: 100%;
+    object-fit: contain;
+}
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--white);
+    border-right: 1px solid var(--gray-medium);
+    padding: 35px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.03);
+    /* overflow-y: auto;
+    height: 100vh; */
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 0 15px;
+    /* overflow-y: auto;
+    max-height: calc(100vh - 200px); */
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+}
+
+.nav-item i {
+    margin-right: 15px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Main Content Styles */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    max-width: 1800px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.greeting {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.welcome-title {
+    font-size: 30px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--text-primary), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 3fr 1.2fr;
+    gap: 30px;
+}
+
+/* Transfer Cards */
+.transfer-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 250px;
+    margin-bottom: 30px;
+}
+
+.transfer-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    padding: 18px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    height: 200px; /* Réduction de la hauteur des cartes */
+    width: 230px;
+}
+
+.transfer-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.transfer-card.active {
+    border: 2px solid var(--primary-color);
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.transfer-card:hover .card-icon {
+    transform: scale(1.1);
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.card-title {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.card-amount {
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #262a39, #4270f4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        width: 80px;
+        padding: 25px 0;
+    }
+
+    .nav-item span {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .nav-item i {
+        margin-right: 0;
+        font-size: 20px;
+    }
+
+    .main-content {
+        margin-left: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .transfer-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-title {
+        font-size: 20px;
+    }
+
+    .card-amount {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .transfer-cards {
+        grid-template-columns: repeat(4, minmax(120px, 1fr));
+        overflow-x: auto;
+    }
+    .transfer-card {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* deux colonnes égales */
+    gap: 30px;
+    width: 100%;
+    padding: 0 0 20px 0;
+}
+
+.chart1, .chart2 {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.chart1 h2, .chart2 h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #666;
+    text-align: center;
+}
+
+/* tableau add student */
+
+:root{
+    --dark1: #0000004d;
+    --dark2: #181c20;
+    --dark3: #212529;
+    --dark4: #2d3135;
+    --dark5: #424549;
+    --dark6: #404346;
+    --dark7: #9c9c9c;
+    --dark8: #dae0e7;
+    --dark9: #262a2e;
+    --red1: #902e31;
+}
+
+.container {
+    padding: 30px;
+    background-color: var(--white);
+    /* border-radius: var(--border-radius); */
+    border-radius:8px;
+    box-shadow: var(--card-shadow);
+    margin: 30px 0;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+  
+  .container:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  }
+  
+
+  .container header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .container header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .container .addMemberBtn button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(66, 112, 244, 0.2);
+    transition: background-color 0.3s;
+  }
+  
+  .container .addMemberBtn button:hover {
+    background-color: var(--primary-dark);
+  }
+
+
+
+  .filterEntries .entries {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.filterEntries .entries select,
+.filterEntries .filter input {
+    padding: 8px 12px; 
+    border: 1px solid var(--gray-medium);
+    color: var(--text-primary);
+    background: var(--white);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 13px; 
+    box-shadow: var(--card-shadow);
+    height: 32px; 
+    min-width: 80px; 
+}
+
+.filterEntries .entries select:hover,
+.filterEntries .filter input:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
+}
+
+.filterEntries .entries select {
+    padding: 6px 10px;
+}
+
+.filterEntries .filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filter input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
+}
+
+
+
+
+header .addMemberBtn button, .popup header .closeBtn, .popup footer .submitBtn{
+    padding: 9px 14px;
+    color: var(--dark8);
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    pointer-events: auto;
+    outline: none;
+    border: 1px solid var(--dark6);
+    background: var(--dark4);
+    border-radius: 5px;
+}
+
+/* .addMemberBtn button:hover{
+    background: var(--dark5);
+} */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-color: var(--white);
+    font-size: 14px;
+    color: var(--text-primary);
+    border-radius: 6px; 
+    overflow: hidden;
+}
+
+table thead {
+    background-color: var(--gray-medium);
+}
+
+table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-light);
+    font-weight: 500;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: var(--gray-light);
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--white);
+}
+
+table td img {
+    height: 40px;
+    width: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+table td button {
+    margin: 0 3px;
+    padding: 5px;
+    width: 35px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.container footer{
+    margin-top: 25px;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container footer span{
+    color: var(--dark8);
+}
+
+footer .pagination {
+    display: flex;
+}
+
+/* Style général des boutons de pagination */
+footer .pagination button {
+    width: 40px;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
+    border-left: none;
+    background-color: var(--gray-light); /* ✅ Couleur d'arrière-plan claire */
+    color: var(--text-primary); /* ✅ Texte assorti */
+    transition: background-color 0.3s;
+    
+}
+
+/* ✅ Premier bouton (Previous) */
+.pagination button:first-child {
+    width: 90px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-left: 1px solid var(--gray-medium);
+    background-color: var(--primary-color);
+    color: var(--white);/* ✅ Texte blanc */
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ✅ Dernier bouton (Next) */
+.pagination button:last-child {
+    width: 90px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background-color: var(--primary-color);
+    color: var(--white); /* ✅ Texte blanc */
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ✅ Bouton actif ou au survol */
+.pagination button.active,
+.pagination button:hover {
+    background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+    color: var(--white);
+}
+
+/* ✅ Activer le bouton Previous si possible */
+.pagination button.act:first-child {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ✅ Activer le bouton Next si possible */
+.pagination button.act:last-child {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+
+table tr .empty{
+    padding: 6px;
+    background: var(--dark9);
+}
+
+
+
+/* Popup Form */
+
+.dark_bg{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+.popup{
+    border-radius: 5px;
+    box-shadow: 3px 3px 20px rgba(0,0,0,0.3);
+    background: var(--dark6);
+    transition: 0.4s;
+    user-select: none;
+    transform: scale(0.7);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.popup header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--dark7);
+    padding: 10px 20px;
+}
+
+.popup header .closeBtn{
+    font-size: 30px;
+    font-weight: 300;
+    padding: 0 15px;
+}
+
+.popup header .closeBtn:hover, .popup footer .submitBtn:hover{
+    border-color: var(--dark7);
+    transition: 0.3s;
+}
+
+.popup footer{
+    border-top: 1px solid var(--dark7);
+    padding: 12px 20px;
+    text-align: right;
+}
+
+.popup form{
+    padding: 10px 20px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.popup .imgholder{
+    width: 150px;
+    height: 150px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    margin-right: 50px;
+    margin-top: 15px;
+}
+
+.popup .imgholder .upload{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(0,0,0,0.3);
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    cursor: pointer;
+    display: none;
+}
+
+.imgholder:hover .upload{
+    display: flex;
+}
+
+.imgholder .upload input{
+    display: none;
+}
+
+.imgholder .upload i{
+    color: #fff;
+    font-size: 35px;
+    font-weight: 300;
+}
+
+.imgholder .img{
+    width: 100%;
+    height: 100%;
+}
+
+form .inputFieldContainer .nameField,
+form .inputFieldContainer .ageCityField,
+form .inputFieldContainer .postSalary{
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+form .inputFieldContainer .nameField input,
+form .inputFieldContainer .ageCityField input,
+form .inputFieldContainer .postSalary input{
+    width: 200px;
+}
+
+.inputFieldContainer .form_control{
+    margin: 10px 0;
+}
+
+.inputFieldContainer .form_control label{
+    display: block;
+    color: var(--dark8);
+    margin-bottom: 5px;
+}
+
+.form_control input{
+    padding: 10px;
+    border: 1px solid var(--dark6);
+    color: var(--dark8);
+    background: var(--dark4);
+    border-radius: 5px;
+    outline: none;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.form_control input:focus,
+.form_control input:valid{
+    border-color: var(--dark7);
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button{
+    display: none;
+}
+
+
+.active{
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Style de la barre de défilement */
+/* .sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: var(--gray-light);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+} */
+
+
+
+

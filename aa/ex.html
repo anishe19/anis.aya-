@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="uploads/logo1111.png">
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="ex.css" />
+    <title>A-Education</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="#"><span>A-</span>Education</a>
+           <!-- <img src="uploads/logo1.png" alt="logo1"> -->
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-3-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#package">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__btns">
+        <a href="login.html" class="btnnn">Sign-in</a>
+      </div>
+    </nav>
+
+    <header class="section__container header__container" id="home">
+      <div class="header__content">
+        <h1><span>Single</span> Platform For All Your Learning Needs.</h1>
+        <p class="section__description"> 
+            <!-- color: var(--primary-color); -->
+            <span>A-Education</span> offers easy-to-use, secure, and reliable features to simplify 
+            school records management by centralizing all 
+            academic and administrative information.
+        </p>
+        <a href="login.html" type="button" class="btnn">Start Now</a>
+        <form action="/">
+          <div class="input__group">
+            <label for="location">Location</label>
+            <input type="text" name="location" placeholder="Setif" />
+          </div>
+          <div class="input__group">
+            <label for="date">Date</label>
+            <input type="text" name="date" placeholder="8 May, Thursday" />
+          </div>
+          <div class="input__group">
+            <label for="price">Price</label>
+            <input type="text" name="price" placeholder="42,000 DA" />
+          </div>
+          <button class="btn"><i class="ri-search-line"></i></button>
+        </form>
+      </div>
+      <div class="header__image">
+        <img src="uploads/A0.jfif" alt="header" />
+        <img src="uploads/A1.jfif" alt="header" />
+        <img src="uploads/A3.jfif" alt="header" />
+        <img src="uploads/bg.png" style="margin-top: -16px;" alt="bg" />
+      </div>
+    </header>
+
+    <section class="section__container choose__container" id="about">
+      <div class="choose__image">
+        <img src="uploads/A4.jfif" alt="choose" />
+      </div>
+      <div class="choose__content">
+        <p class="section__subheader">Why Choose Us?</p>
+        <h2 class="section__header">Plan Your Studies <span>With Us</span></h2>
+        <ul class="choose__list">
+          <li>
+            <span><i class="ri-verified-badge-fill"></i></span>
+            <div>
+              <h4>Best Price Gurantee</h4>
+              <p>
+                We ensure you get the most competitive rates for courses and educational programs, 
+                making quality education affordable.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span><i class="ri-calendar-fill"></i></span>
+            <div>
+              <h4>Flexible Registration Options</h4>
+              <p>
+                Experience the ease of flexible registration options tailored to your schedule and preferences,
+                making your academic journey stress-free.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span><i class="ri-font-size-ai"></i></span>
+            <div>
+              <h4>Track Your Progress</h4>
+              <p>
+                Navigate your educational journey with personalized tracking tools designed to help you monitor 
+                and enhance your academic performance.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section__container popular__container" id="package">
+      <img src="uploads/bg.png" alt="bg" class="popular__bg" />
+      <p class="section__subheader">Famous Courses</p>
+      <h2 class="section__header">Our Famous <span>Courses</span></h2>
+      <!-- Slider main container -->
+      <div class="swiper">
+        <!-- Additional required wrapper -->
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+          <div class="swiper-slide">
+            <div class="popular__card">
+              <img src="uploads/A2.jpg" alt="popular" />
+              <div class="popular__content">
+                <div class="popular__rating">
+                  <span><i class="ri-star-fill"></i></span>
+                  5.2(65) 😊
+                </div>
+                <h4>English</h4>
+                <p><span>36h</span> every month</p>
+                <div class="popular__card__footer">
+                  <div>
+                    <span><i class="ri-time-line"></i></span> 13 Day's
+                  </div>
+                  <div>
+                    <span><i class="ri-group-3-fill"></i></span> 20+
+                  </div>
+                  <div>
+                    <span><i class="ri-map-pin-2-fill"></i></span> Setif
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="popular__card">
+              <img src="uploads/A5.jfif" alt="popular" />
+              <div class="popular__content">
+                <div class="popular__rating">
+                  <span><i class="ri-star-fill"></i></span>
+                  4.0(34) 😊
+                </div>
+                <h4>Arabic</h4>
+                <p><span>28h</span> every month</p>
+                <div class="popular__card__footer">
+                  <div>
+                    <span><i class="ri-time-line"></i></span> 14 Days
+                  </div>
+                  <div>
+                    <span><i class="ri-group-3-fill"></i></span> 15+
+                  </div>
+                  <div>
+                    <span><i class="ri-map-pin-2-fill"></i></span> Setif
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="popular__card">
+              <img src="uploads/A6.jpg" alt="popular" />
+              <div class="popular__content">
+                <div class="popular__rating">
+                  <span><i class="ri-star-fill"></i></span>
+                  4.5(55) 😘
+                </div>
+                <h4>French</h4>
+                <p><span>25h</span> every month</p>
+                <div class="popular__card__footer">
+                  <div>
+                    <span><i class="ri-time-line"></i></span> 12 Day's
+                  </div>
+                  <div>
+                    <span><i class="ri-group-3-fill"></i></span> 10+
+                  </div>
+                  <div>
+                    <span><i class="ri-map-pin-2-fill"></i></span> Setif
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="popular__card">
+              <img src="uploads/A2.jpg" alt="popular" />
+              <div class="popular__content">
+                <div class="popular__rating">
+                  <span><i class="ri-star-fill"></i></span>
+                  5.2(65) 😊
+                </div>
+                <h4>English</h4>
+                <p><span>36h</span> every month</p>
+                <div class="popular__card__footer">
+                  <div>
+                    <span><i class="ri-time-line"></i></span> 13 Day's
+                  </div>
+                  <div>
+                    <span><i class="ri-group-3-fill"></i></span> 20+
+                  </div>
+                  <div>
+                    <span><i class="ri-map-pin-2-fill"></i></span> Setif
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="popular__card">
+              <img src="uploads/A5.jfif" alt="popular" />
+              <div class="popular__content">
+                <div class="popular__rating">
+                  <span><i class="ri-star-fill"></i></span>
+                  4.0(34) 😊
+                </div>
+                <h4>Arabic</h4>
+                <p><span>28h</span> every month</p>
+                <div class="popular__card__footer">
+                  <div>
+                    <span><i class="ri-time-line"></i></span> 14 Days
+                  </div>
+                  <div>
+                    <span><i class="ri-group-3-fill"></i></span> 15+
+                  </div>
+                  <div>
+                    <span><i class="ri-map-pin-2-fill"></i></span> Setif
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container explore__container">
+      <div class="explore__image">
+        <img src="uploads/A5.jfif" alt="explore" />
+      </div>
+      <div class="explore__content">
+        <p class="section__subheader">Explore With Us</p>
+        <h2 class="section__header">
+            Choose Your Learning Path to Explore <span>the World of Knowledge</span>
+        </h2>
+        <p class="section__description">
+            Discover a world of knowledge! Choose from our curated list of academic programs and begin your journey toward mastering new subjects, developing valuable skills, and building a brighter future.
+        </p>
+        <div class="explore__btn">
+          <button class="btn">About Us</button>
+        </div>
+        <div class="explore__grid">
+          <div>
+            <h4>14</h4>
+            <p>Years<br />Experience</p>
+          </div>
+          <div>
+            <h4>67+</h4>
+            <p>Learning<br />Goals</p>
+          </div>
+          <div>
+            <h4>320+</h4>
+            <p>Student<br />Testimonials</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container client__container">
+      <img src="uploads/bg.png" alt="bg" class="client__bg" />
+      <p class="section__subheader">What Our Users Say?</p>
+      <h2 class="section__header">Users <span>Testimonials</span></h2>
+      <div class="client__card">
+        <img src="uploads/A7.jfif" alt="client" />
+        <div class="client__content">
+          <h4>Emma Johnson</h4>
+          <h5>Parent</h5>
+          <p>
+            This education platform turned my child's academic goals into reality! The enrollment process was
+            seamless, and their team provided excellent guidance on must-study resources. Every step felt 
+            effortless, and I can't wait to see my child's next academic achievements with their help. Highly 
+            recommended!
+          </p>
+        </div>
+      </div>
+      <div class="client__card">
+        <img src="uploads/A8.jfif" alt="client" />
+        <div class="client__content">
+          <h4>Sophia Lee</h4>
+          <h5>Professor</h5>
+          <p>
+            Teaching with this platform was a pleasure! The flexible course management options gave me the freedom
+            to tailor my lessons at my own pace, and the detailed resources ensured my students had everything 
+            they needed. I felt like they genuinely cared about creating the perfect teaching experience for me
+            and my students. Absolutely fantastic!
+          </p>
+        </div>
+      </div>
+      <div class="client__card active">
+        <img src="uploads/A9.jfif" alt="client" />
+        <div class="client__content">
+          <h4>Michael Roberts</h4>
+          <h5>Student</h5>
+          <p>
+            As a student, finding the right resources and study materials is essential, 
+            and this platform exceeded my expectations. They not only made accessing content easy but also helped me 
+            discover some incredible study tools and tips. Their attention to detail made my academic 
+            journey smoother and more enjoyable!
+          </p>
+        </div>
+      </div>
+      <div class="client__btns">
+        <button class="btn" id="prev">
+          <i class="ri-arrow-left-line"></i>
+        </button>
+        <button class="btn" id="next">
+          <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="section__container subscribe__container" id="contact">
+      <h2 class="section__header">
+        Subscribe To Get The Latest News <span>About Us</span>
+      </h2>
+      <p class="section__description">
+        Stay updated with the latest learning resources, academic tips, and special announcements. 
+        Subscribe now and never miss out on important updates and new opportunities to
+        support your educational journey!
+      </p>
+      <form action="/">
+        <input type="text" placeholder="Your Email" />
+        <button class="btn">Subscribe</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="#">A-Education</a>
+          </div>
+          <p>
+            Discover the world of learning with us! Stay connected through our social media platforms, 
+            explore quick links to key academic resources, and access 24/7 support to make your educational
+            journey easier and more enriching.
+          </p>
+          <ul class="footer__socials">
+            <li>
+              <a href="#"><i class="ri-facebook-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-twitter-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-instagram-line"></i></a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul class="footer__links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Instagram</h4>
+          <div class="footer__col__flex">
+            <img src="uploads/A0.jfif" alt="instagram" />
+            <img src="uploads/A1.jfif" alt="instagram" />
+            <img src="uploads/A3.jfif" alt="instagram" />
+            <img src="uploads/A8.jfif" alt="instagram" />
+            <img src="uploads/A9.jfif" alt="instagram" />
+            <img src="uploads/A4.jfif" alt="instagram" />
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <ul class="footer__links">
+            <li>
+              <a href="#">
+                <span><i class="ri-phone-fill"></i></span> +213 796847078
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span><i class="ri-map-pin-fill"></i></span> Setif, Algeria
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span><i class="ri-mail-fill"></i></span> henouzanis@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2025 Web Design A-A. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="ex.js"></script>
+  </body>
+</html>

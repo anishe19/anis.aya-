@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Parents</title>
+  <link rel="stylesheet" href="log.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #4270f4;
+      --white: #ffffff;
+      --danger: #f36c6c;
+      --success: #2dbf78;
+      --gray-dark: #828795;
+    }
+
+    /* Popup amélioré */
+    .dark_bg1 {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup1 {
+      background: var(--white);
+      padding: 25px;
+      width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      text-align: center;
+    }
+
+    .popup1 input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .popup1 .btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 10px 15px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .closeBtn1 {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 18px;
+      background: none;
+      border: none;
+      color: red;
+      cursor: pointer;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 20px;
+      font-style: italic;
+      color: var(--gray-dark);
+    }
+
+    .action-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin: 0 4px;
+    }
+
+    .action-icons .bx { color: var(--primary-color); }
+    .action-icons .fa-pen { color: orange; }
+    .action-icons .fa-trash { color: var(--danger); }
+
+
+    .container1 {
+        padding: 30px;
+        background-color: var(--white);
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        margin-top: 40px;
+        transition: all 0.3s ease;
+        height: 83%;
+    }
+      
+      .container1:hover {
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      }
+      
+    
+      .container1 header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      
+      .container1 header h2 {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      
+      .container1 .addMemberBtn button {
+        background-color: var(--primary-color);
+        color: var(--white);
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(66, 112, 244, 0.2);
+        transition: background-color 0.3s;
+      }
+      
+      .container1 .addMemberBtn button:hover {
+        background-color: var(--primary-dark);
+      }
+      
+
+      .action-icons {
+        width: 130px;
+        height: 30px;
+        background-color: #3B82F6; /* Bleu clair */
+        color: white; /* Icône blanche */
+        border: none;
+        border-radius: 10px; /* Bords arrondis */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 5px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      
+      .action-icons:hover {
+        transform: scale(1.05); /* Petit effet au survol */
+      }
+      
+      .action-icons i {
+        font-size: 18px;
+      }
+      
+
+
+      .container1 footer{
+        margin-top: 25px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .container1 footer span{
+        color: var(--dark8);
+    }
+    
+    footer .pagination {
+        display: flex;
+    }
+    
+    /* Style général des boutons de pagination */
+    footer .pagination button {
+        width: 40px;
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
+        border-left: none;
+        background-color: var(--gray-light); /* ✅ Couleur d’arrière-plan claire */
+        color: var(--text-primary); /* ✅ Texte assorti */
+        transition: background-color 0.3s;
+        
+    }
+    
+    /* ✅ Premier bouton (Previous) */
+    .pagination button:first-child {
+        width: 90px;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+        border-left: 1px solid var(--gray-medium);
+        background-color: var(--primary-color);
+        color: var(--white);/* ✅ Texte blanc */
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    /* ✅ Dernier bouton (Next) */
+    .pagination button:last-child {
+        width: 90px;
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+        background-color: var(--primary-color);
+        color: var(--white); /* ✅ Texte blanc */
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    /* ✅ Bouton actif ou au survol */
+    .pagination button.active,
+    .pagination button:hover {
+        background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+        color: var(--white);
+    }
+    
+    /* ✅ Activer le bouton Previous si possible */
+    .pagination button.act:first-child {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    /* ✅ Activer le bouton Next si possible */
+    .pagination button.act:last-child {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+  </style>
+<link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo"><img src="uploads/logo1.png" alt="Logo"></div>
+        <div class="nav-menu">
+          <a href="log.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+          <a href="sudent.html" class="nav-item"><i class="fas fa-user-graduate"></i><span>Students</span></a>
+          <a href="teachers.html" class="nav-item"><i class="fas fa-chalkboard-teacher"></i><span>Teachers</span></a>
+          <a href="parent.html" class="nav-item active"><i class="fas fa-user-friends"></i><span>Parents</span></a>
+          <a href="schooltimetable.html" class="nav-item"><i class="fas fa-table"></i><span>School timetable</span></a>
+          <a href="adminanalystics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+          <a href="admincalendar.html" class="nav-item"><i class="far fa-calendar-alt"></i><span>Calendar</span></a>
+          <a href="message.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+          </div>
+          <!-- Profile button -->
+      <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a> -->
+
+      <!-- Logout item -->
+      <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+
+      </div>
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="welcome-section">
+          <h1 class="welcome-title">Parents list.</h1>
+        </div>
+      </div>
+<!-- TABLE CONTENT -->
+<div class="container1">
+    <header>
+      <div class="filterEntries">
+        <div class="entries">
+          <span>Show :</span>
+          <select id="table_size">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+          <span>entries.</span>
+        </div>
+        <div class="filter" style="margin-top: 10px;">
+          <label for="search">Search :</label>
+          <input type="search" id="searchInput" placeholder="Entre parent name, child name, or class..." onkeyup="filterParents()">
+        </div>
+      </div>
+    </header>
+  
+    <div class="table-wrapper">
+      <table id="studentTable" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #f4f4f4;">
+            <th>Parent Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Child Name</th>
+            <th>Class</th>
+            <th>Relation</th>
+          </tr>
+        </thead>
+        <tbody id="parentTableBody">
+          <!-- Dynamic rows will be inserted here -->
+        </tbody>
+      </table>
+      <div class="no-results" style="display: none;">No results found</div>
+    </div>
+  
+    <footer>
+      <span class="showEntries"style="color: #2c2c2c;">Showing entries</span>
+      <div class="pagination" id="pagination"></div>
+    </footer>
+  </div>
+</div>
+    <script>
+        const parents = [
+          {
+            parentName: "Samir Hadj",
+            phone: "0554 123 456",
+            email: "samir.hadj@mail.com",
+            child: {
+              name: "Imen Hadj",
+              class: "3CS",
+              dob: "2004-04-12"
+            },
+            relation: "Father"
+          },
+          {
+            parentName: "Leila Messaoud",
+            phone: "0662 987 654",
+            email: "leila.messaoud@mail.com",
+            child: {
+              name: "Yasmine Messaoud",
+              class: "2CS",
+              dob: "2005-08-25"
+            },
+            relation: "Mother"
+          },
+          {
+            parentName: "Ali Touati",
+            phone: "0777 321 456",
+            email: "ali.touati@mail.com",
+            child: {
+              name: "Walid Touati",
+              class: "1CS",
+              dob: "2006-01-10"
+            },
+            relation: "Father"
+          }
+        ];
+      
+        let filteredData = [...parents];
+        let currentPage = 1;
+        let rowsPerPage = 5;
+      
+        const tbody = document.getElementById("parentTableBody");
+        const pagination = document.getElementById('pagination');
+        const tableSizeSelect = document.getElementById('table_size');
+      
+        function renderTable() {
+          tbody.innerHTML = "";
+          let start = (currentPage - 1) * rowsPerPage;
+          let end = start + rowsPerPage;
+          let pageData = filteredData.slice(start, end);
+      
+          if (pageData.length === 0) {
+            document.querySelector('.no-results').style.display = 'block';
+          } else {
+            document.querySelector('.no-results').style.display = 'none';
+          }
+      
+          pageData.forEach(p => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${p.parentName}</td>
+              <td>${p.phone}</td>
+              <td>${p.email}</td>
+              <td>${p.child.name}</td>
+              <td>${p.child.class}</td>
+              <td>${p.relation}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+      
+          document.querySelector(".showEntries").textContent =
+            `Showing ${Math.min(start + 1, filteredData.length)} to ${Math.min(end, filteredData.length)} of ${filteredData.length} entries`;
+      
+          renderPagination();
+        }
+      
+        function renderPagination() {
+          pagination.innerHTML = '';
+          const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+      
+          const prevButton = document.createElement('button');
+          prevButton.textContent = 'Previous';
+          prevButton.disabled = currentPage === 1;
+          prevButton.addEventListener('click', () => {
+            if (currentPage > 1) {
+              currentPage--;
+              renderTable();
+            }
+          });
+          pagination.appendChild(prevButton);
+      
+          for (let i = 1; i <= totalPages; i++) {
+            const pageBtn = document.createElement('button');
+            pageBtn.textContent = i;
+            pageBtn.classList.toggle('active', i === currentPage);
+            pageBtn.addEventListener('click', () => {
+              currentPage = i;
+              renderTable();
+            });
+            pagination.appendChild(pageBtn);
+          }
+      
+          const nextButton = document.createElement('button');
+          nextButton.textContent = 'Next';
+          nextButton.disabled = currentPage === totalPages;
+          nextButton.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+              currentPage++;
+              renderTable();
+            }
+          });
+          pagination.appendChild(nextButton);
+        }
+      
+        document.getElementById('searchInput').addEventListener('input', function () {
+          const val = this.value.toLowerCase();
+          filteredData = parents.filter(p =>
+            p.parentName.toLowerCase().includes(val) ||
+            p.child.name.toLowerCase().includes(val) ||
+            p.child.class.toLowerCase().includes(val)
+          );
+          currentPage = 1;
+          renderTable();
+        });
+      
+        tableSizeSelect.addEventListener('change', function () {
+          rowsPerPage = parseInt(this.value);
+          currentPage = 1;
+          renderTable();
+        });
+      
+        renderTable();
+      </script>
+    <script src="profile.js"></script>
+      
+  <!-- Overlay -->
+  <div id="profile-overlay" class="overlay"></div>
+  <!-- Profile popup -->
+  <div id="profile-popup" class="popup-overlay" style="display: none;">
+    <div class="popup-content profile-content">
+      <h3>User Profile</h3>
+      <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+      <form class="profile-form">
+        <label>First Name:</label>
+        <input type="text" id="first-name" readonly>
+        <label>Last Name:</label>
+        <input type="text" id="last-name" readonly>
+        <label>Email:</label>
+        <input type="email" id="email" readonly>
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" readonly>
+        <label>Class:</label>
+        <input type="text" id="class" readonly>
+        <label>Birth Date:</label>
+        <input type="text" id="birth-date" readonly>
+      </form>
+      <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+    </div>
+  </div>
+  <!-- Logout confirmation popup -->
+  <div id="logout-popup" class="popup-overlay">
+    <div class="popup-content">
+      <p>Are you sure you want to logout?</p>
+      <div class="popup-buttons">
+        <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+        <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+</html>

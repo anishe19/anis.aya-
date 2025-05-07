@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>School Calendar</title>
+  <link rel="stylesheet" href="log.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css' rel='stylesheet' />
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+
+  <style>
+    :root {
+      --primary-color: #4270f4;
+      --white: #ffffff;
+      --danger: #f36c6c;
+      --success: #2dbf78;
+      --gray-dark: #828795;
+      --event-general: #4270f4;
+      --event-exam: #f36c6c;
+      --event-holiday: #2dbf78;
+      --event-meeting: #f4b942;
+    }
+
+    .dark_bg1 {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup1 {
+      background: var(--white);
+      padding: 30px;
+      width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .popup1 h3 {
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gray-dark);
+      font-weight: 500;
+    }
+
+    .popup1 input, .popup1 select, .popup1 textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .popup1 textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .recipients-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .recipient-option {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .recipient-option input[type="checkbox"] {
+      width: auto;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .closeBtn1 {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 20px;
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+    }
+
+    #calendar {
+      max-width: 100%;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .fc {
+      --fc-border-color: #e2e8f0;
+      --fc-button-bg-color: var(--primary-color);
+      --fc-button-border-color: var(--primary-color);
+      --fc-button-hover-bg-color: #2f5ae0;
+      --fc-button-hover-border-color: #2f5ae0;
+      --fc-button-active-bg-color: #2f5ae0;
+      --fc-button-active-border-color: #2f5ae0;
+    }
+
+    /* Calendar Header Button Styles */
+    .fc .fc-button-primary {
+      background: #ffffff;
+      border: none;
+      color: #666;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .fc .fc-button-primary:not(:disabled):hover {
+      background: #f8f9fa;
+      color: #333;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .fc .fc-button-primary:not(:disabled):active,
+    .fc .fc-button-primary:not(:disabled).fc-button-active {
+      background: #4270f4;
+      color: white;
+      box-shadow: 0 2px 4px rgba(66, 112, 244, 0.2);
+    }
+
+    /* Today Button */
+    .fc .fc-today-button {
+      background: #4270f4 !important;
+      color: white !important;
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    .fc .fc-today-button:hover {
+      background: #2f5ae0 !important;
+    }
+
+    /* Button Group Styles */
+    .fc .fc-button-group {
+      gap: 4px;
+    }
+
+    .fc .fc-button-group .fc-button-primary {
+      border-radius: 8px !important;
+    }
+
+    /* Navigation Buttons */
+    .fc .fc-prev-button,
+    .fc .fc-next-button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50% !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .fc .fc-prev-button:hover,
+    .fc .fc-next-button:hover {
+      background: #f8f9fa;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* View Toggle Buttons */
+    .fc .fc-dayGridMonth-button,
+    .fc .fc-timeGridWeek-button,
+    .fc .fc-timeGridDay-button {
+      text-transform: capitalize;
+      font-weight: 500;
+    }
+
+    /* Toolbar Container */
+    .fc .fc-toolbar {
+      padding: 16px;
+      margin-bottom: 0;
+      align-items: center;
+    }
+
+    .fc .fc-toolbar-title {
+      font-size: 1.5em;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .fc-daygrid-event {
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin: 2px 0;
+    }
+
+    .fc-event {
+      cursor: pointer;
+    }
+
+    .event-general { background-color: var(--event-general); }
+    .event-exam { background-color: var(--event-exam); }
+    .event-holiday { background-color: var(--event-holiday); }
+    .event-meeting { background-color: var(--event-meeting); }
+
+    .legend {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-color {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+    }
+  </style>
+<link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo"><img src="uploads/logo1.png" alt="Logo"></div>
+    <div class="nav-menu">
+      <a href="log.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="sudent.html" class="nav-item"><i class="fas fa-user-graduate"></i><span>Students</span></a>
+      <a href="teachers.html" class="nav-item"><i class="fas fa-chalkboard-teacher"></i><span>Teachers</span></a>
+      <a href="parent.html" class="nav-item"><i class="fas fa-user-friends"></i><span>Parents</span></a>
+      <a href="schooltimetable.html" class="nav-item"><i class="fas fa-table"></i><span>School timetable</span></a>
+      <a href="adminanalystics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="admincalendar.html" class="nav-item active"><i class="far fa-calendar-alt"></i><span>Calendar</span></a>
+      <a href="message.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+      
+    </div>
+    <!-- Profile button -->
+    <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+      <i class="fas fa-user-circle"></i><span>Profile</span>
+    </a> -->
+
+    <!-- Logout item -->
+    <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+      <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+    </a>
+
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <div class="welcome-section">
+        <h1 class="welcome-title">School Calendar</h1>
+        <p class="greeting">Create and manage events for students, teachers, and parents.</p>
+      </div>
+    </div>
+
+    <div class="big-card1" style="width: 100%;">
+      <div class="transfer-cards1">
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--event-general);"></div>
+            <span>General</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--event-exam);"></div>
+            <span>Exam</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--event-holiday);"></div>
+            <span>Holiday</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--event-meeting);"></div>
+            <span>Meeting</span>
+          </div>
+        </div>
+        <div id="calendar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="dark_bg1" id="calendarPopup">
+    <div class="popup1">
+      <button class="closeBtn1" onclick="closePopup()">×</button>
+      <h3 id="popupTitle">Add Event</h3>
+      <div class="form-group">
+        <label for="eventTitle">Event Title</label>
+        <input type="text" id="eventTitle" placeholder="Enter event title..." />
+      </div>
+      <div class="form-group">
+        <label for="eventType">Event Type</label>
+        <select id="eventType">
+          <option value="general">General</option>
+          <option value="exam">Exam</option>
+          <option value="holiday">Holiday</option>
+          <option value="meeting">Meeting</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="eventDescription">Description</label>
+        <textarea id="eventDescription" placeholder="Enter event description..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Recipients</label>
+        <div class="recipients-group">
+          <div class="recipient-option">
+            <input type="checkbox" id="students" checked>
+            <label for="students">Students</label>
+          </div>
+          <div class="recipient-option">
+            <input type="checkbox" id="teachers" checked>
+            <label for="teachers">Teachers</label>
+          </div>
+          <div class="recipient-option">
+            <input type="checkbox" id="parents" checked>
+            <label for="parents">Parents</label>
+          </div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="saveBtn" onclick="saveEvent()">Save Event</button>
+        <button class="btn btn-danger" id="deleteBtn" onclick="deleteEvent()" style="display: none;">Delete Event</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedDate = null;
+    let selectedEvent = null;
+    let calendar;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const calendarEl = document.getElementById('calendar');
+
+      calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        selectable: true,
+        editable: true,
+        allDayDefault: true,
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        eventDidMount: function(info) {
+          info.el.setAttribute('title', info.event.extendedProps.description || info.event.title);
+        },
+        select: function (info) {
+          selectedDate = info.startStr;
+          selectedEvent = null;
+          openPopup("Add Event", "", false);
+        },
+        eventClick: function (info) {
+          selectedEvent = info.event;
+          selectedDate = selectedEvent.startStr;
+          openPopup("Edit Event", selectedEvent.title, true);
+        }
+      });
+
+      // Load events from database
+      loadEvents().then(events => {
+        calendar.addEventSource(events);
+        calendar.render();
+      });
+    });
+
+    function openPopup(title, message, isEdit) {
+      document.getElementById("popupTitle").innerText = title;
+      document.getElementById("eventTitle").value = isEdit ? selectedEvent.title : "";
+      document.getElementById("eventDescription").value = isEdit ? (selectedEvent.extendedProps.description || "") : "";
+      document.getElementById("eventType").value = isEdit ? selectedEvent.extendedProps.type : "general";
+      
+      if (isEdit) {
+        const recipients = selectedEvent.extendedProps.recipients || {};
+        document.getElementById("students").checked = recipients.students !== false;
+        document.getElementById("teachers").checked = recipients.teachers !== false;
+        document.getElementById("parents").checked = recipients.parents !== false;
+      } else {
+        document.getElementById("students").checked = true;
+        document.getElementById("teachers").checked = true;
+        document.getElementById("parents").checked = true;
+      }
+
+      document.getElementById("deleteBtn").style.display = isEdit ? "inline-block" : "none";
+      document.getElementById("calendarPopup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("calendarPopup").style.display = "none";
+      selectedEvent = null;
+      selectedDate = null;
+    }
+
+    function loadEvents() {
+      return fetch('event_operations.php?action=get')
+        .then(response => response.json())
+        .catch(error => {
+          console.error('Error loading events:', error);
+          return [];
+        });
+    }
+
+    function saveEvent() {
+      const title = document.getElementById("eventTitle").value.trim();
+      const description = document.getElementById("eventDescription").value.trim();
+      const type = document.getElementById("eventType").value;
+      const recipients = {
+        students: document.getElementById("students").checked,
+        teachers: document.getElementById("teachers").checked,
+        parents: document.getElementById("parents").checked
+      };
+
+      if (!title) return;
+
+      const eventData = {
+        title: title,
+        start: selectedDate,
+        type: type,
+        description: description,
+        recipients: recipients
+      };
+
+      const url = selectedEvent ? 
+        'event_operations.php?action=update' : 
+        'event_operations.php?action=add';
+
+      if (selectedEvent) {
+        eventData.id = selectedEvent.id;
+      }
+
+      fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(eventData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          if (selectedEvent) {
+            selectedEvent.setProp("title", title);
+            selectedEvent.setExtendedProp("description", description);
+            selectedEvent.setExtendedProp("type", type);
+            selectedEvent.setExtendedProp("recipients", recipients);
+            selectedEvent.setProp("className", `event-${type}`);
+          } else {
+            calendar.addEvent({
+              ...eventData,
+              id: data.id,
+              allDay: true,
+              className: `event-${type}`
+            });
+          }
+          closePopup();
+        } else {
+          alert('Error saving event: ' + (data.error || 'Unknown error'));
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Error saving event. Please try again.');
+      });
+    }
+
+    function deleteEvent() {
+      if (!selectedEvent) return;
+
+      fetch(`event_operations.php?action=delete&id=${selectedEvent.id}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            selectedEvent.remove();
+            closePopup();
+          } else {
+            alert('Error deleting event: ' + (data.error || 'Unknown error'));
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Error deleting event. Please try again.');
+        });
+    }
+  </script>
+    <script src="profile.js"></script>
+    <!-- Overlay -->
+    <div id="profile-overlay" class="overlay"></div>
+    <!-- Profile popup -->
+    <div id="profile-popup" class="popup-overlay" style="display: none;">
+      <div class="popup-content profile-content">
+        <h3>User Profile</h3>
+        <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+        <form class="profile-form">
+          <label>First Name:</label>
+          <input type="text" id="first-name" readonly>
+          <label>Last Name:</label>
+          <input type="text" id="last-name" readonly>
+          <label>Email:</label>
+          <input type="email" id="email" readonly>
+          <label>Phone Number:</label>
+          <input type="tel" id="phone" readonly>
+          <label>Class:</label>
+          <input type="text" id="class" readonly>
+          <label>Birth Date:</label>
+          <input type="text" id="birth-date" readonly>
+        </form>
+        <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+      </div>
+    </div>
+    <!-- Logout confirmation popup -->
+    <div id="logout-popup" class="popup-overlay">
+      <div class="popup-content">
+        <p>Are you sure you want to logout?</p>
+        <div class="popup-buttons">
+          <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+          <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+        </div>
+      </div>
+    </div>
+
+    
+</body>
+</html>

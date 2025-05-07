@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+    <link rel="stylesheet" href="log.css" />
+    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f9;
+        color: #333;
+      }
+
+      .main {
+        display: flex;
+        flex-direction: column;
+        padding: 30px;
+        margin-right: 350px;
+        margin-top: -40px;
+      }
+
+      .message-section {
+        display: flex;
+        gap: 40px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: stretch;
+      }
+
+      .message-card {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        flex: 0 1 650px;
+        min-width: 500px;
+        max-width: 650px;
+        width: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .message-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .message-card h1 {
+        font-size: 28px;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .message-card h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: #4270f4;
+      }
+
+      .message-card label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 16px;
+      }
+
+      .message-card input,
+      .message-card select,
+      .message-card textarea {
+        width: 100%;
+        padding: 15px 20px;
+        margin-top: 5px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+      }
+
+      .message-card textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .message-card input:focus,
+      .message-card select:focus,
+      .message-card textarea:focus {
+        border-color: #4270f4;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(66, 112, 244, 0.1);
+        background-color: #fff;
+      }
+
+      .message-card button {
+        margin-top: 20px;
+        padding: 15px 30px;
+        background-color: #4270f4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .message-card button:hover {
+        background-color: #3461d1;
+        transform: translateY(-2px);
+      }
+
+      .message-card button i {
+        font-size: 16px;
+      }
+
+      .inbox-message {
+        border: 1px solid #e0e0e0;
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background-color: #fff;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .inbox-message:hover {
+        border-color: #4270f4;
+        box-shadow: 0 4px 15px rgba(66, 112, 244, 0.1);
+      }
+
+      .inbox-message .message-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .inbox-message .sender-info {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .inbox-message .date {
+        color: #7f8c8d;
+        font-size: 13px;
+      }
+
+      .inbox-message .subject {
+        font-weight: 600;
+        color: #4270f4;
+        margin-bottom: 8px;
+      }
+
+      .inbox-message .message-content {
+        color: #34495e;
+        line-height: 1.5;
+        font-size: 15px;
+        margin-top: 10px;
+      }
+
+      .custom-select-wrapper {
+        position: relative;
+        width: 100%;
+        margin-top: 8px;
+      }
+      
+      .custom-select {
+        font-size: 14px;
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .custom-select i {
+        transition: transform 0.3s ease;
+      }
+
+      .custom-select.open i {
+        transform: rotate(180deg);
+      }
+      
+      .options {
+        position: absolute;
+        top: 110%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+      }
+      
+      .options.open {
+        max-height: 300px;
+        border: 1px solid #4270f4;
+      }
+      
+      .option {
+        padding: 12px 15px;
+        color: #2c3e50;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .option:hover {
+        background-color: #f0f4ff;
+        color: #4270f4;
+      }
+      
+      .option.selected {
+        background-color: #4270f4;
+        color: white;
+      }
+
+      .empty-inbox {
+        text-align: center;
+        padding: 40px 20px;
+        color: #7f8c8d;
+      }
+
+      .empty-inbox i {
+        font-size: 48px;
+        margin-bottom: 15px;
+        color: #bdc3c7;
+      }
+
+      @media (max-width: 1200px) {
+        .message-section {
+          flex-direction: column;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        .message-card {
+          max-width: 95vw;
+          min-width: unset;
+        }
+      }
+
+      .welcome-section {
+        margin-bottom: 30px;
+      }
+
+      .welcome-title {
+        font-size: 32px;
+        color: #2c3e50;
+        margin: 0;
+        padding-bottom: 15px;
+        position: relative;
+      }
+
+    
+    </style>
+  <link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo"><img src="uploads/logo1.png" alt="Logo" /></div>
+      <div class="nav-menu">
+        <a href="log.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="sudent.html" class="nav-item"><i class="fas fa-user-graduate"></i><span>Students</span></a>
+        <a href="teachers.html" class="nav-item"><i class="fas fa-chalkboard-teacher"></i><span>Teachers</span></a>
+        <a href="parent.html" class="nav-item"><i class="fas fa-user-friends"></i><span>Parents</span></a>
+        <a href="schooltimetable.html" class="nav-item"><i class="fas fa-table"></i><span>School timetable</span></a>
+        <a href="adminanalystics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+        <a href="admincalendar.html" class="nav-item"><i class="far fa-calendar-alt"></i><span>Calendar</span></a>
+        <a href="message.html" class="nav-item active"><i class='far fa-comments'></i><span>Message</span></a>
+      </div>
+
+      <!-- Profile button -->
+      <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a> -->
+
+      <!-- Logout item -->
+      <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" >
+      <div class="main">
+        <div class="welcome-section">
+          <h1 class="welcome-title">Messages Dashboard</h1>
+        </div>
+
+        <div class="message-section">
+          <!-- Send Message -->
+          <div class="message-card">
+            <h1>Send a Message</h1>
+            <form id="messageForm">
+              <label for="recipientType">Recipient Type</label>
+              <div class="custom-select-wrapper">
+                <div class="custom-select" id="customSelect">
+                  <span>-- Select Recipient Type --</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="options" id="optionsList">
+                  <div class="option" data-value="teacher">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    Teacher
+                  </div>
+                  <div class="option" data-value="parent">
+                    <i class="fas fa-user-friends"></i>
+                    Parent
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="recipientType" name="recipientType" required />
+
+              <label for="recipientEmail">Recipient Email</label>
+              <input type="email" id="recipientEmail" placeholder="Enter recipient's email address" required />
+
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="Enter message subject" required />
+
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Write your message here..." required></textarea>
+
+              <button type="submit">
+                <i class="fas fa-paper-plane"></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Inbox -->
+          <div class="message-card">
+            <h1>Inbox</h1>
+            <div id="inboxMessages">
+              <!-- Messages will appear here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      const inboxMessages = [
+        {
+          senderType: "Student",
+          senderName: "Ahmed B.",
+          subject: "Request for timetable",
+          message: "Can I know the updated timetable for next week?",
+          date: "2025-04-18"
+        },
+        {
+          senderType: "Teacher",
+          senderName: "Mrs. Amina",
+          subject: "Exam Date",
+          message: "Please confirm the final exam date for my class.",
+          date: "2025-04-17"
+        }
+      ];
+
+      // Custom Select Functionality
+      const customSelect = document.getElementById('customSelect');
+      const optionsList = document.getElementById('optionsList');
+      const options = document.querySelectorAll('.option');
+      const recipientTypeInput = document.getElementById('recipientType');
+
+      customSelect.addEventListener('click', () => {
+        optionsList.classList.toggle('open');
+        customSelect.classList.toggle('open');
+      });
+
+      options.forEach(option => {
+        option.addEventListener('click', () => {
+          const value = option.getAttribute('data-value');
+          const text = option.textContent.trim();
+          
+          // Update the selected value
+          recipientTypeInput.value = value;
+          
+          // Update the display text
+          customSelect.querySelector('span').textContent = text;
+          
+          // Close the dropdown
+          optionsList.classList.remove('open');
+          customSelect.classList.remove('open');
+          
+          // Update selected state
+          options.forEach(opt => opt.classList.remove('selected'));
+          option.classList.add('selected');
+        });
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!customSelect.contains(e.target)) {
+          optionsList.classList.remove('open');
+          customSelect.classList.remove('open');
+        }
+      });
+
+      function displayInbox() {
+        const container = document.getElementById("inboxMessages");
+        container.innerHTML = "";
+
+        if (inboxMessages.length === 0) {
+          container.innerHTML = `
+            <div class="empty-inbox">
+              <i class="far fa-envelope-open"></i>
+              <p>No messages received yet</p>
+            </div>
+          `;
+          return;
+        }
+
+        inboxMessages.forEach(msg => {
+          const msgBox = document.createElement("div");
+          msgBox.className = "inbox-message";
+          msgBox.innerHTML = `
+            <div class="message-header">
+              <div class="sender-info">
+                <i class="fas fa-user"></i> ${msg.senderType} - ${msg.senderName}
+              </div>
+              <div class="date">
+                <i class="far fa-calendar-alt"></i> ${msg.date}
+              </div>
+            </div>
+            <div class="subject">
+              <i class="fas fa-tag"></i> ${msg.subject}
+            </div>
+            <div class="message-content">
+              ${msg.message}
+            </div>
+          `;
+          container.appendChild(msgBox);
+        });
+      }
+
+      // Call displayInbox when the page loads
+      document.addEventListener('DOMContentLoaded', displayInbox);
+
+      document.getElementById("messageForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        
+        // Récupérer les valeurs du formulaire
+        const recipientType = document.getElementById("recipientType").value;
+        const recipientEmail = document.getElementById("recipientEmail").value;
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value;
+
+        // Créer un objet FormData
+        const formData = new FormData();
+        formData.append("recipientType", recipientType);
+        formData.append("recipientEmail", recipientEmail);
+        formData.append("subject", subject);
+        formData.append("message", message);
+
+        // Envoyer les données au serveur
+        fetch("save_message.php", {
+          method: "POST",
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === "success") {
+            alert("Message sent successfully!");
+            // Réinitialiser le formulaire
+            document.getElementById("messageForm").reset();
+            customSelect.querySelector("span").textContent = "-- Select Recipient Type --";
+            recipientTypeInput.value = "";
+          } else {
+            alert("Error: " + data.message);
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          alert("An error occurred while sending the message.");
+        });
+      });
+    </script>
+    <script src="profile.js"></script>
+
+    <!-- Overlay -->
+    <div id="profile-overlay" class="overlay"></div>
+    <!-- Profile popup -->
+    <div id="profile-popup" class="popup-overlay" style="display: none;">
+      <div class="popup-content profile-content">
+        <h3>User Profile</h3>
+        <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+        <form class="profile-form">
+          <label>First Name:</label>
+          <input type="text" id="first-name" readonly>
+          <label>Last Name:</label>
+          <input type="text" id="last-name" readonly>
+          <label>Email:</label>
+          <input type="email" id="email" readonly>
+          <label>Phone Number:</label>
+          <input type="tel" id="phone" readonly>
+          <label>Class:</label>
+          <input type="text" id="class" readonly>
+          <label>Birth Date:</label>
+          <input type="text" id="birth-date" readonly>
+        </form>
+        <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+      </div>
+    </div>
+    <!-- Logout confirmation popup -->
+    <div id="logout-popup" class="popup-overlay">
+      <div class="popup-content">
+        <p>Are you sure you want to logout?</p>
+        <div class="popup-buttons">
+          <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+          <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

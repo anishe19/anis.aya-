@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Examen note</title>
+  <link rel="stylesheet" href="log.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #4270f4;
+      --white: #ffffff;
+      --danger: #f36c6c;
+      --success: #2dbf78;
+      --gray-dark: #828795;
+    }
+
+    /* Popup amélioré */
+    .dark_bg1 {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    
+
+
+    .popup1 {
+      background: var(--white);
+      padding: 40px 32px 32px 32px;
+      width: 420px;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(66,112,244,0.10);
+      position: relative;
+      text-align: left;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      animation: fadeInUp 0.4s;
+    }
+    
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .popup1 header h3 {
+      font-size: 24px;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    
+    .popup1 form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-height: 350px;
+      padding-right: 4px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .popup1 label {
+      font-size: 15px;
+      color: var(--gray-dark);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    
+    .popup1 input[type='number'] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gray-light);
+      background: #f5f7ff;
+      font-size: 16px;
+      transition: border 0.2s, box-shadow 0.2s;
+      margin-bottom: 2px;
+    }
+    
+    .popup1 input[type='number']:focus {
+      border: 1.5px solid var(--primary-color);
+      background: #fff;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(66,112,244,0.07);
+    }
+    
+    .popup1 .btn {
+      background: linear-gradient(90deg, #4270f4 60%, #6f9fe6 100%);
+      color: white;
+      padding: 13px 0;
+      width: 97%;
+      font-size: 17px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      margin-left:8px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(66,112,244,0.07);
+      transition: background 0.2s, transform 0.15s;
+    }
+    
+    .popup1 .btn:hover {
+      background: linear-gradient(90deg, #6f9fe6 0%, #4270f4 100%);
+      transform: scale(1.03);
+    }
+    
+    .closeBtn1 {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f5f7ff;
+      color: var(--danger);
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    
+    .closeBtn1:hover {
+      background: #ffeaea;
+      color: #b91c1c;
+      transform: scale(1.12);
+    }
+    
+
+    
+
+    .no-results {
+      text-align: center;
+      padding: 20px;
+      font-style: italic;
+      color: var(--gray-dark);
+    }
+
+    .action-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin: 0 4px;
+    }
+
+    .action-icons .bx { color: var(--primary-color); }
+    .action-icons .fa-pen { color: orange; }
+    .action-icons .fa-trash { color: var(--danger); }
+
+
+    .container1 {
+        padding: 30px;
+        background-color: var(--white);
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        margin-top: 40px;
+        transition: all 0.3s ease;
+        min-height: 200px;
+    }
+      
+      .container1:hover {
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      }
+      
+    
+      .container1 header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      
+      .container1 header h2 {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      
+      .container1 .addMemberBtn button {
+        background-color: var(--primary-color);
+        color: var(--white);
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(66, 112, 244, 0.2);
+        transition: background-color 0.3s;
+      }
+      
+      .container1 .addMemberBtn button:hover {
+        background-color: var(--primary-dark);
+      }
+      
+
+      .action-icons {
+        width: 40px;
+        height: 40px;
+        background-color: #3B82F6; /* Bleu clair */
+        color: white; /* Icône blanche */
+        border: none;
+        border-radius: 10px; /* Bords arrondis */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 5px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      
+      .action-icons:hover {
+        transform: scale(1.05); 
+      }
+      
+      .action-icons i {
+        font-size: 18px;
+      }
+      
+
+    
+
+      .container1 footer{
+        margin-top: 25px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .container1 footer span{
+        color: var(--dark8);
+    }
+    
+    footer .pagination {
+        display: flex;
+    }
+    
+    /* Style général des boutons de pagination */
+    footer .pagination button {
+        width: 40px;
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
+        border-left: none;
+        background-color: var(--gray-light); /* ✅ Couleur d'arrière-plan claire */
+        color: var(--text-primary); /* ✅ Texte assorti */
+        transition: background-color 0.3s;
+        
+    }
+    
+    /* ✅ Premier bouton (Previous) */
+    .pagination button:first-child {
+        width: 90px;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+        border-left: 1px solid var(--gray-medium);
+        background-color: var(--primary-color);
+        color: var(--white);/* ✅ Texte blanc */
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    /* ✅ Dernier bouton (Next) */
+    .pagination button:last-child {
+        width: 90px;
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+        background-color: var(--primary-color);
+        color: var(--white); /* ✅ Texte blanc */
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    /* ✅ Bouton actif ou au survol */
+    .pagination button.active,
+    .pagination button:hover {
+        background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+        color: var(--white);
+    }
+    
+    /* ✅ Activer le bouton Previous si possible */
+    .pagination button.act:first-child {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    /* ✅ Activer le bouton Next si possible */
+    .pagination button.act:last-child {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    /* Elegant Action Buttons */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin: 0 4px;
+      border: none;
+      border-radius: 50%;
+      background: #f5f7ff;
+      color: var(--primary-color);
+      box-shadow: 0 2px 8px rgba(66,112,244,0.07);
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .action-btn.add { color: #2dbf78; }
+    .action-btn.edit { color: #4270f4; }
+    .action-btn.delete { color: #f36c6c; }
+    .action-btn:hover { background: #e6e9f4; transform: scale(1.12); }
+    .action-btn.add:hover { background: #e6f9f0; color: #219150; }
+    .action-btn.edit:hover { background: #e6e9f4; color: #0f2a65; }
+    .action-btn.delete:hover { background: #ffeaea; color: #b91c1c; }
+
+    /* Add styles for grade colors */
+    .passing-grade {
+      color: var(--success);
+      font-weight: 600;
+    }
+    .failing-grade {
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .no-grade {
+      color: var(--gray-dark);
+    }
+    .last-updated {
+      margin-left: 8px;
+      color: var(--gray-dark);
+      font-size: 14px;
+      cursor: help;
+    }
+  </style>
+<link rel="icon" href="uploads/logo1111.png">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="uploads/logo1.png" alt="Logo">
+          </div>
+      <div class="nav-menu">
+        <a href="homeprof.html" class="nav-item">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="mystudent.html" class="nav-item">
+            <i class="fas fa-user-graduate"></i>
+            <span> My students</span>
+        </a>
+        <a href="note.html" class="nav-item active">
+          <i class="fas fa-pencil-alt"></i>
+            <span>Exam notes</span>
+        </a>
+        <a href="absences.html" class="nav-item"><i class="fa-solid fa-user-xmark"></i>
+          <span >Absences and tardiness</span></a>
+
+        <a href="mytimetable.html" class="nav-item">
+            <i class='fas fa-table'></i>
+            <span>My timetable </span>
+        </a>
+        <a href="myanalystics.html" class="nav-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Analytics</span>
+        </a>
+        <a href="calendar.html" class="nav-item">
+            <i class='far fa-calendar-alt'></i>
+            <span>Calendar</span>
+        </a>
+        <a href="profmessage.html" class="nav-item"><i class='far fa-comments'></i><span>Message</span></a>
+      </div>
+
+      <!-- Profile button -->
+      <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a>
+
+      <!-- Logout item -->
+      <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+
+
+    </div>
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="welcome-section">
+          <h1 class="welcome-title">Add a note to the materials.</h1>
+        </div>
+      </div>
+  
+      <!-- Table Container -->
+      <div class="container1" >
+        <header>
+          <div class="filterEntries">
+            <div class="entries">
+              <span>Show :</span>
+              <select id="table_size">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+              </select>
+              <span>entries.</span>
+            </div>
+            <div class="filter" style="margin-top: 10px;">
+              <label for="search">Search:</label>
+              <input type="search" id="searchInput" placeholder="Enter full name/class" />
+            </div>
+          </div>
+        </header>
+  
+        <div class="table-wrapper">
+          <table id="studentTable">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Full Name</th>
+                <th>Class</th>
+                <!-- <th>module</th> -->
+                <th id="subjectColumn">Module</th>
+                <th>Grade</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody class="userInfo">
+              <!-- Dynamically added rows -->
+            </tbody>
+          </table>
+        </div>
+  
+        <footer>
+          <span class="showEntries" style="color: #2c2c2c;">Showing entries</span>
+          <div class="pagination">
+            <!-- Pagination dynamically generated -->
+          </div>
+        </footer>
+      </div>
+  
+      <!-- Popup -->
+      <div class="dark_bg1" id="noteModal">
+        <div class="popup1">
+          <header>
+            <h3 id="popupTitle">Edit Grade</h3>
+            <button class="closeBtn1" onclick="closeModal()">&times;</button>
+          </header>
+  
+          <div id="editEmptyMsg" style="display:none; color: #d9534f; margin-bottom: 10px; text-align: center; font-weight: bold;">
+            No notes to change.
+          </div>
+  
+          <form id="noteForm">
+            <input type="number" id="gradeInput" placeholder="Enter grade" min="0" max="20" step="0.5" />
+            
+            <button type="submit" class="btn">Save</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  
+
+<script>
+  let currentPage = 1;
+  let rowsPerPage = 5;
+  let filteredData = [];
+  let allStudents = [];
+  let currentEditIndex = null;
+  let teacherModule = '';
+  let teacherName = '';
+
+  const tableBody = document.querySelector('.userInfo');
+  const pagination = document.querySelector('.pagination');
+  const tableSize = document.getElementById('table_size');
+  const noResultsDiv = document.getElementById('noResults');
+  const subjectColumn = document.getElementById('subjectColumn');
+  const welcomeTitle = document.querySelector('.welcome-title');
+
+  // Fetch teacher's module and students
+  async function fetchData() {
+    try {
+      const response = await fetch('teacher_notes.php');
+      if (!response.ok) throw new Error('Network response was not ok');
+      
+      const data = await response.json();
+      if (data.error) {
+        alert(data.error);
+        return;
+      }
+
+      // Update subject column header and welcome title
+      // subjectColumn.textContent = data.module || 'Subject';
+      teacherModule = data.module;
+      teacherName = data.teacher_name;
+      welcomeTitle.textContent = `${data.module} Grades - ${data.teacher_name}`;
+
+      allStudents = data.students || [];
+      filteredData = [...allStudents];
+      renderTable();
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      alert('Error loading data. Please try again.');
+    }
+  }
+
+  function renderTable() {
+    tableBody.innerHTML = "";
+    let start = (currentPage - 1) * rowsPerPage;
+    let end = start + rowsPerPage;
+    let paginatedItems = filteredData.slice(start, end);
+
+    if (paginatedItems.length === 0) {
+      tableBody.innerHTML = `<tr><td class="empty" colspan="6" style="text-align: center; background: var(--gray-light); color: var(--text-primary);">No students found in your class.</td></tr>`;
+      pagination.innerHTML = '';
+      document.querySelector(".showEntries").textContent = 'Showing 0 to 0 of 0 entries';
+      return;
+    }
+
+    paginatedItems.forEach((student, index) => {
+      const lastUpdated = student.last_updated ? new Date(student.last_updated).toLocaleDateString() : 'Never';
+      const gradeClass = student.grade === '-' ? 'no-grade' : 
+                        student.grade >= 10 ? 'passing-grade' : 'failing-grade';
+      
+      let row = `
+        <tr>
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+          <td>${student.class}</td>
+          <td>${teacherModule}</td>
+          <td class="${gradeClass}">${student.grade}</td>
+          <td>
+            <button class="action-btn ${student.grade === '-' ? 'add' : 'edit'}" 
+                    onclick="${student.grade === '-' ? 'openAddModal' : 'openEditModal'}(${start + index})" 
+                    title="${student.grade === '-' ? 'Add Grade' : 'Edit Grade'}">
+              <i class='bx ${student.grade === '-' ? 'bx-plus' : 'bx-edit'}'></i>
+            </button>
+            <span class="last-updated" title="Last updated: ${lastUpdated}">
+              <i class='bx bx-time'></i>
+            </span>
+          </td>
+        </tr>
+      `;
+      tableBody.innerHTML += row;
+    });
+
+    document.querySelector(".showEntries").textContent =
+      `Showing ${start + 1} to ${Math.min(end, filteredData.length)} of ${filteredData.length} entries`;
+
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+    pagination.innerHTML = '';
+  
+    // Previous button
+    const prevButton = document.createElement('button');
+    prevButton.textContent = 'Previous';
+    prevButton.disabled = currentPage === 1;
+    prevButton.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+      }
+    });
+    pagination.appendChild(prevButton);
+  
+    // Page numbers
+    for (let i = 1; i <= totalPages; i++) {
+      const pageButton = document.createElement('button');
+      pageButton.textContent = i;
+      pageButton.classList.toggle('active', i === currentPage);
+      pageButton.addEventListener('click', () => {
+        currentPage = i;
+        renderTable();
+      });
+      pagination.appendChild(pageButton);
+    }
+  
+    // Next button
+    const nextButton = document.createElement('button');
+    nextButton.textContent = 'Next';
+    nextButton.disabled = currentPage === totalPages;
+    nextButton.addEventListener('click', () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderTable();
+      }
+    });
+    pagination.appendChild(nextButton);
+  }
+  
+  document.getElementById('editEmptyMsg').style.display = 'none';
+
+  function openEditModal(index) {
+    currentEditIndex = index;
+    const student = filteredData[index];
+    
+    document.getElementById('gradeInput').value = student.grade === '-' ? '' : student.grade;
+    
+    document.getElementById("popupTitle").textContent = `Edit ${teacherModule} Grade - ${student.name}`;
+    document.getElementById('noteModal').style.display = 'flex';
+  }
+  
+  function closeModal() {
+    document.getElementById('noteModal').style.display = 'none';
+  }
+
+  document.getElementById('noteForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    if (currentEditIndex === null) return;
+    
+    const student = filteredData[currentEditIndex];
+    const grade = document.getElementById('gradeInput').value;
+    
+    if (!grade || grade < 0 || grade > 20) {
+      alert('Please enter a valid grade between 0 and 20');
+      return;
+    }
+
+    try {
+      const response = await fetch('teacher_notes.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          student_id: student.id,
+          grade: parseFloat(grade)
+        })
+      });
+
+      const result = await response.json();
+      
+      if (result.error) {
+        alert(result.error);
+        return;
+      }
+
+      // Update the local data
+      student.grade = grade;
+      renderTable();
+      closeModal();
+      alert('Grade saved successfully!');
+    } catch (error) {
+      console.error('Error saving grade:', error);
+      alert('Error saving grade. Please try again.');
+    }
+  });
+
+  function openAddModal(index) {
+    currentEditIndex = index;
+    const student = filteredData[index];
+    
+    document.getElementById('gradeInput').value = '';
+    document.getElementById("popupTitle").textContent = `Add ${teacherModule} Grade - ${student.name}`;
+    document.getElementById('noteModal').style.display = 'flex';
+  }
+
+  // Event listeners
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase().trim();
+    
+    if (searchTerm === '') {
+      filteredData = [...allStudents];
+    } else {
+      filteredData = allStudents.filter(student =>
+        student.name.toLowerCase().includes(searchTerm) ||
+        student.class.toLowerCase().includes(searchTerm)
+      );
+    }
+    
+    currentPage = 1;
+    renderTable();
+  });
+
+  tableSize.addEventListener("change", () => {
+    rowsPerPage = parseInt(tableSize.value);
+    currentPage = 1;
+    renderTable();
+  });
+
+  // Initial data fetch
+  fetchData();
+</script>
+
+
+<script src="profileprof.js"></script>
+    <!-- Overlay -->
+    <div id="profile-overlay" class="overlay"></div>
+    <!-- Profile popup -->
+    <div id="profile-popup" class="popup-overlay" style="display: none;">
+      <div class="popup-content profile-content">
+        <h3>User Profile</h3>
+        <img id="profile-photo" src="uploads/user.png" alt="User Photo" class="profile-photo">
+        <form class="profile-form">
+          <label>First Name:</label>
+          <input type="text" id="first-name" readonly>
+          <label>Last Name:</label>
+          <input type="text" id="last-name" readonly>
+          <label>Email:</label>
+          <input type="email" id="email" readonly>
+          <label>Phone Number:</label>
+          <input type="tel" id="phone" readonly>
+          <label>Class:</label>
+          <input type="text" id="class" readonly>
+          <label>Birth Date:</label>
+          <input type="text" id="birth-date" readonly>
+        </form>
+        <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+      </div>
+    </div>
+    <!-- Logout confirmation popup -->
+    <div id="logout-popup" class="popup-overlay">
+      <div class="popup-content">
+        <p>Are you sure you want to logout?</p>
+        <div class="popup-buttons">
+          <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+          <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+        </div>
+      </div>
+    </div>
+    
+
+
+</body>
+</html>

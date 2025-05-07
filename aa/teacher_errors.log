@@ -1,0 +1,190 @@
+2025-05-02 17:11:20 - Received POST request: {"first_name":"anis","last_name":"hnz","birth_date":"2000-02-11","module":"Physics","classes":"[{\"name\":\"1MS1\",\"semester\":1},{\"name\":\"2MS2\",\"semester\":1}]","email":"anis@gmail.com","phone":"0796847077","action":"add"}
+2025-05-02 17:11:20 - Photo upload info: {"name":"1746184854_uifaces-human-image (1).jpg","type":"image\/jpeg","tmp_name":"C:\\xampp\\tmp\\phpA267.tmp","error":0,"size":130337}
+2025-05-02 17:11:20 - Received classes JSON: [{"name":"1MS1","semester":1},{"name":"2MS2","semester":1}]
+2025-05-02 17:11:20 - Decoded classes: [{"name":"1MS1","semester":1},{"name":"2MS2","semester":1}]
+2025-05-02 17:11:20 - Attempting to upload file: 1746184854_uifaces-human-image (1).jpg
+2025-05-02 17:11:20 - Successfully uploaded photo to: uploads/6814e09848caf.jpg
+2025-05-02 17:11:20 - Inserted teacher with ID: 2
+2025-05-02 17:11:20 - Received classes JSON: [{"name":"1MS1","semester":1},{"name":"2MS2","semester":1}]
+2025-05-02 17:11:20 - Decoded classes data: Array
+(
+    [0] => Array
+        (
+            [name] => 1MS1
+            [semester] => 1
+        )
+
+    [1] => Array
+        (
+            [name] => 2MS2
+            [semester] => 1
+        )
+
+)
+
+2025-05-02 17:11:20 - Inserting class: Array
+(
+    [name] => 1MS1
+    [semester] => 1
+)
+
+2025-05-02 17:11:20 - Inserting class: Array
+(
+    [name] => 2MS2
+    [semester] => 1
+)
+
+2025-05-03 12:10:48 - Received POST request: {"first_name":"anis","last_name":"hnz","birth_date":"2000-02-11","module":"Physics","classes":"[{\"name\":\"1MS1\",\"semester\":1}]","email":"anis@gmail.com","phone":"0796847077","action":"update","id":"2"}
+2025-05-03 12:10:48 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-03 12:10:48 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-03 12:10:48 - Decoded classes: [{"name":"1MS1","semester":1}]
+2025-05-03 12:12:27 - Received POST request: {"first_name":"teacher","last_name":"02","birth_date":"2000-02-02","module":"Mathematics","classes":"[{\"name\":\"1MS2\",\"semester\":1}]","email":"teacher01@gmail.com","phone":"0777777777","action":"add"}
+2025-05-03 12:12:27 - Photo upload info: {"name":"uifaces-human-image (4).jpg","type":"image\/jpeg","tmp_name":"C:\\xampp\\tmp\\php5ACE.tmp","error":0,"size":84143}
+2025-05-03 12:12:27 - Received classes JSON: [{"name":"1MS2","semester":1}]
+2025-05-03 12:12:27 - Decoded classes: [{"name":"1MS2","semester":1}]
+2025-05-03 12:12:27 - Attempting to upload file: uifaces-human-image (4).jpg
+2025-05-03 12:12:27 - Successfully uploaded photo to: uploads/6815ec0b0b5b0.jpg
+2025-05-03 12:12:27 - Inserted teacher with ID: 3
+2025-05-03 12:12:27 - Received classes JSON: [{"name":"1MS2","semester":1}]
+2025-05-03 12:12:27 - Decoded classes data: Array
+(
+    [0] => Array
+        (
+            [name] => 1MS2
+            [semester] => 1
+        )
+
+)
+
+2025-05-03 12:12:27 - Inserting class: Array
+(
+    [name] => 1MS2
+    [semester] => 1
+)
+
+2025-05-04 15:38:44 - Received POST request: {"first_name":"teacher","last_name":"01","birth_date":"2000-02-02","module":"Mathematics","email":"teacher01@gmail.com","phone":"0777777777","classes":"[]","action":"update","id":"3"}
+2025-05-04 15:38:44 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 15:38:44 - Received classes JSON: []
+2025-05-04 15:38:44 - Decoded classes: []
+2025-05-04 15:38:44 - Error in teacher_crud.php: Please select at least one class
+2025-05-04 15:39:07 - Received POST request: {"first_name":"teacher","last_name":"01","birth_date":"2000-02-02","module":"Mathematics","classes":"[{\"name\":\"1MS2\",\"semester\":1}]","email":"teacher01@gmail.com","phone":"0777777777","action":"update","id":"3"}
+2025-05-04 15:39:07 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 15:39:07 - Received classes JSON: [{"name":"1MS2","semester":1}]
+2025-05-04 15:39:07 - Decoded classes: [{"name":"1MS2","semester":1}]
+2025-05-04 15:39:27 - Received POST request: {"first_name":"teacher","last_name":"00","birth_date":"2000-02-11","module":"Physics","classes":"[{\"name\":\"1MS1\",\"semester\":1}]","email":"anis@gmail.com","phone":"0796847077","action":"update","id":"2"}
+2025-05-04 15:39:27 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 15:39:27 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-04 15:39:27 - Decoded classes: [{"name":"1MS1","semester":1}]
+2025-05-04 15:41:10 - Received POST request: {"first_name":"teacher","last_name":"02","birth_date":"2000-07-07","module":"Arabic","classes":"[{\"name\":\"1MS1\",\"semester\":1}]","email":"teacher02@gmail.com","phone":"0777777777","action":"add"}
+2025-05-04 15:41:10 - Photo upload info: {"name":"uifaces-human-image (3).jpg","type":"image\/jpeg","tmp_name":"C:\\xampp\\tmp\\phpCD1A.tmp","error":0,"size":129348}
+2025-05-04 15:41:10 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-04 15:41:10 - Decoded classes: [{"name":"1MS1","semester":1}]
+2025-05-04 15:41:10 - Attempting to upload file: uifaces-human-image (3).jpg
+2025-05-04 15:41:10 - Successfully uploaded photo to: uploads/68176e762286e.jpg
+2025-05-04 15:41:10 - Inserted teacher with ID: 4
+2025-05-04 15:41:10 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-04 15:41:10 - Decoded classes data: Array
+(
+    [0] => Array
+        (
+            [name] => 1MS1
+            [semester] => 1
+        )
+
+)
+
+2025-05-04 15:41:10 - Inserting class: Array
+(
+    [name] => 1MS1
+    [semester] => 1
+)
+
+2025-05-04 15:53:06 - Received POST request: {"first_name":"teacher","last_name":"00","birth_date":"2000-02-11","module":"Physics","email":"teacher00@gmail.com","phone":"0796847077","classes":"[]","action":"update","id":"2"}
+2025-05-04 15:53:06 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 15:53:06 - Received classes JSON: []
+2025-05-04 15:53:06 - Decoded classes: []
+2025-05-04 15:53:06 - Error in teacher_crud.php: Please select at least one class
+2025-05-04 15:53:25 - Received POST request: {"first_name":"teacher","last_name":"00","birth_date":"2000-02-11","module":"Physics","classes":"[{\"name\":\"1MS1\",\"semester\":1}]","email":"teacher00@gmail.com","phone":"0796847077","action":"update","id":"2"}
+2025-05-04 15:53:25 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 15:53:25 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-04 15:53:25 - Decoded classes: [{"name":"1MS1","semester":1}]
+2025-05-04 16:05:58 - Received POST request: {"first_name":"teacher","last_name":"anis","birth_date":"2000-02-11","module":"Physics","classes":"[{\"name\":\"1MS1\",\"semester\":1}]","email":"teacher00@gmail.com","phone":"0796847077","action":"update","id":"2"}
+2025-05-04 16:05:58 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 16:05:58 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-04 16:05:58 - Decoded classes: [{"name":"1MS1","semester":1}]
+2025-05-04 16:06:20 - Received POST request: {"first_name":"teacher","last_name":"00","birth_date":"2000-02-11","module":"Physics","classes":"[{\"name\":\"1MS1\",\"semester\":1}]","email":"teacher00@gmail.com","phone":"0796847077","action":"update","id":"2"}
+2025-05-04 16:06:20 - Photo upload info: {"name":"","type":"","tmp_name":"","error":4,"size":0}
+2025-05-04 16:06:20 - Received classes JSON: [{"name":"1MS1","semester":1}]
+2025-05-04 16:06:20 - Decoded classes: [{"name":"1MS1","semester":1}]
+2025-05-05 14:08:56 - Received POST request: {"first_name":"teacher","last_name":"00","birth_date":"2004-11-01","module":"Mathematics","classes":"[{\"name\":\"1MS1\",\"semester\":1},{\"name\":\"1MS2\",\"semester\":1}]","email":"teacher00@gmail.com","phone":"0777777777","action":"add"}
+2025-05-05 14:08:56 - Photo upload info: {"name":"41.jpg","type":"image\/jpeg","tmp_name":"C:\\xampp\\tmp\\phpB994.tmp","error":0,"size":67400}
+2025-05-05 14:08:56 - Received classes JSON: [{"name":"1MS1","semester":1},{"name":"1MS2","semester":1}]
+2025-05-05 14:08:56 - Decoded classes: [{"name":"1MS1","semester":1},{"name":"1MS2","semester":1}]
+2025-05-05 14:08:56 - Attempting to upload file: 41.jpg
+2025-05-05 14:08:56 - Successfully uploaded photo to: uploads/6818aa5890ab8.jpg
+2025-05-05 14:08:56 - Inserted teacher with ID: 1
+2025-05-05 14:08:56 - Received classes JSON: [{"name":"1MS1","semester":1},{"name":"1MS2","semester":1}]
+2025-05-05 14:08:56 - Decoded classes data: Array
+(
+    [0] => Array
+        (
+            [name] => 1MS1
+            [semester] => 1
+        )
+
+    [1] => Array
+        (
+            [name] => 1MS2
+            [semester] => 1
+        )
+
+)
+
+2025-05-05 14:08:56 - Inserting class: Array
+(
+    [name] => 1MS1
+    [semester] => 1
+)
+
+2025-05-05 14:08:56 - Inserting class: Array
+(
+    [name] => 1MS2
+    [semester] => 1
+)
+
+2025-05-05 14:09:47 - Received POST request: {"first_name":"teacher","last_name":"01","birth_date":"2004-11-01","module":"Arabic","classes":"[{\"name\":\"1MS1\",\"semester\":1},{\"name\":\"1MS2\",\"semester\":1}]","email":"teacher01@gmail.com","phone":"0777777777","action":"add"}
+2025-05-05 14:09:47 - Photo upload info: {"name":"104.jpg","type":"image\/jpeg","tmp_name":"C:\\xampp\\tmp\\php80AD.tmp","error":0,"size":103230}
+2025-05-05 14:09:47 - Received classes JSON: [{"name":"1MS1","semester":1},{"name":"1MS2","semester":1}]
+2025-05-05 14:09:47 - Decoded classes: [{"name":"1MS1","semester":1},{"name":"1MS2","semester":1}]
+2025-05-05 14:09:47 - Attempting to upload file: 104.jpg
+2025-05-05 14:09:47 - Successfully uploaded photo to: uploads/6818aa8b819c7.jpg
+2025-05-05 14:09:47 - Inserted teacher with ID: 2
+2025-05-05 14:09:47 - Received classes JSON: [{"name":"1MS1","semester":1},{"name":"1MS2","semester":1}]
+2025-05-05 14:09:47 - Decoded classes data: Array
+(
+    [0] => Array
+        (
+            [name] => 1MS1
+            [semester] => 1
+        )
+
+    [1] => Array
+        (
+            [name] => 1MS2
+            [semester] => 1
+        )
+
+)
+
+2025-05-05 14:09:47 - Inserting class: Array
+(
+    [name] => 1MS1
+    [semester] => 1
+)
+
+2025-05-05 14:09:47 - Inserting class: Array
+(
+    [name] => 1MS2
+    [semester] => 1
+)
+

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Events</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="icon" href="picturs/logo1111.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    
+    :root {
+    --primary-color: #4270f4;
+    --primary-light: #edf0fb;
+    --primary-dark: #0f2a65;
+    --secondary-color: #3b3f5c;
+    --gray-light: #f5f7ff;
+    --gray-medium: #e6e9f4;
+    --gray-dark: #828795;
+    --danger: #f36c6c;
+    --success: #2dbf78;
+    --white: #ffffff;
+    --text-primary: #262a39;
+    --text-secondary: #6c7380;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --sidebar-width: 280px;
+    --header-height: 80px;
+    --border-radius: 18px;
+}
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--gray-light);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px; /* tu peux ajuster selon ta préférence */
+    padding-bottom: 20px;
+}
+
+.logo img {
+    margin-top: 20px;
+    max-height: 130px;
+    max-width: 100%;
+    object-fit: contain;
+}
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--white);
+    border-right: 1px solid var(--gray-medium);
+    padding: 35px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.03);
+    transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 0 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+}
+
+.nav-item i {
+    margin-right: 15px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 40px;
+      transition: margin-left 0.3s ease;
+      width: 100%;
+      background-color: #f8f9fe;
+    }
+
+    .header {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .event-filters {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      color: var(--text-secondary);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .filter-button.active {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .filter-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .events-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .event-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .event-content {
+      padding: 20px;
+    }
+
+    .event-category {
+      display: inline-block;
+      padding: 5px 12px;
+      background: var(--primary-light);
+      color: var(--primary-color);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .event-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .event-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .event-date, .event-time, .event-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .event-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+    .event-footer {
+  display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid var(--gray-medium);
+    }
+
+    .event-participants {
+      display: flex;
+      align-items: center;
+    }
+
+    .participant-avatars {
+      display: flex;
+      margin-right: 10px;
+    }
+
+    .participant-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid white;
+      margin-left: -10px;
+    }
+
+    .participant-avatar:first-child {
+      margin-left: 0;
+    }
+
+    .participant-count {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .event-action {
+      padding: 8px 20px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .event-action:hover {
+      background: var(--primary-dark);
+    }
+
+    .featured-event {
+      grid-column: 1 / -1;
+    display: flex;
+      background: white;
+      border-radius: 20px;
+    overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .featured-event-image {
+      width: 40%;
+      object-fit: cover;
+    }
+
+    .featured-event-content {
+      padding: 30px;
+      flex: 1;
+    }
+
+    .featured-label {
+      display: inline-block;
+      padding: 6px 15px;
+      background: #FFD700;
+      color: var(--text-primary);
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .greeting {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-title {
+      font-size: 30px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--text-primary), var(--primary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* -------------------------------------------------------------------------------------------------------------------------- */
+.logout-btn {
+  color: #e74c3c; /* rouge */
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background-color: #f8d7da;
+}
+
+/* Popup style */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.popup-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.btn-confirm {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background-color: #506afe;
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-confirm:hover {
+  background-color: #c0392b;
+}
+
+.btn-cancel:hover {
+  background-color: #0205cb;
+}
+/* ---------------------------------------------- */
+.profile-btn {
+  color: #3498db; /* bleu */
+  font-weight: bold;
+}
+
+.profile-btn:hover {
+  background-color: #e8f4fd;
+}
+
+/* Popup pour le profil */
+.profile-content {
+  width: 380px;
+  padding: 20px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: var(--white);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--gray-medium);
+}
+
+.profile-content h3 {
+  color: var(--primary-color);
+  font-size: 22px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.profile-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 15px;
+  display: block;
+  border: 3px solid var(--primary-light);
+  box-shadow: 0 4px 15px rgba(66, 112, 244, 0.2);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.profile-form label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.profile-form input {
+  padding: 8px;
+  border: 1px solid var(--gray-medium);
+  border-radius: 8px;
+  background-color: var(--gray-light);
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+/* Overlay (fond sombre derrière le popup) */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 998;
+  display: none;
+}
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+        <img src="uploads/logo1.png" alt="Logo">
+      </div>
+      <div class="nav-menu">
+        <a href="parents.html"      class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="Pconsulting.html"      class="nav-item"><i class='bx bxs-objects-vertical-bottom'></i><span>View Grades</span></a>
+        <a href="Preport.html"      class="nav-item"><i class="fa-solid fa-scroll"></i><span>Progress Reports</span></a>
+        <a href="Pabsence.html"      class="nav-item"><i class="fa-solid fa-user-xmark"></i><span>Absencs</span></a>
+        <a href="Pcontactprof.html"  class="nav-item"><i class="fas fa-comment-dots"></i><span>Contact teacher</span></a>
+        <a href="Pevent.html"      class="nav-item active"><i class="far fa-calendar-check"></i><span>Events Calendar</span></a>
+      </div>
+
+  <!-- Overlay -->
+  <div id="profile-overlay" class="overlay"></div>
+  <!-- Profile button -->
+  <!-- <a href="#" class="nav-item profile-btn" onclick="showProfilePopup()">
+    <i class="fas fa-user-circle"></i><span>Profile</span>
+  </a> -->
+  
+  <!-- Profile popup -->
+  <div id="profile-popup" class="popup-overlay">
+    <div class="popup-content profile-content">
+      <h3>User Profile</h3>
+      <img src="uploads/default-user.png" alt="User Photo" class="profile-photo">
+      <form class="profile-form">
+        <label>First Name:</label>
+        <input type="text" value="John" readonly>
+  
+        <label>Last Name:</label>
+        <input type="text" value="Doe" readonly>
+  
+        <label>Email:</label>
+        <input type="email" value="john.doe@example.com" readonly>
+  
+        <label>phone number :</label>
+        <input type="tel" value="0796847078" readonly>
+      </form>
+      <button onclick="hideProfilePopup()" class="btn-cancel" style="margin-top: 15px;">Close</button>
+    </div>
+  </div>
+
+
+  <!-- Logout item -->
+  <a href="#" class="nav-item logout-btn" onclick="showLogoutPopup()">
+    <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+  </a>
+  <!-- Logout confirmation popup -->
+  <div id="logout-popup" class="popup-overlay">
+    <div class="popup-content">
+      <p>Are you sure you want to logout?</p>
+      <div class="popup-buttons">
+        <button onclick="confirmLogout()" class="btn-confirm">Yes</button>
+        <button onclick="hideLogoutPopup()" class="btn-cancel">No</button>
+      </div>
+    </div>
+  </div>
+  
+  
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div class="welcome-section">
+        <p class="greeting">Stay Updated!</p>
+        <h1 class="welcome-title">School Events Calendar</h1>
+      </div>
+    </div>
+
+    <div class="event-filters">
+      <button class="filter-button active">All Events</button>
+      <button class="filter-button">Academic</button>
+      <button class="filter-button">Sports</button>
+      <button class="filter-button">Cultural</button>
+      <button class="filter-button">Parent Meetings</button>
+    </div>
+
+    <div class="featured-event">
+      <img src="uploads/school-trip.jpg" alt="Educational Adventure Trip" class="featured-event-image">
+      <div class="featured-event-content">
+        <span class="featured-label">Featured Event</span>
+        <h2 class="event-title">Adventure & Discovery Trip 2025</h2>
+        <div class="event-info">
+          <span class="event-date"><i class="far fa-calendar"></i> July 15-17, 2025</span>
+          <span class="event-time"><i class="far fa-clock"></i> Departure: 8:00 AM</span>
+          <span class="event-location"><i class="fas fa-map-marker-alt"></i> Science Museum & Adventure Park</span>
+        </div>
+        <p class="event-description">Join us for an amazing 3-day educational adventure! Visit the Interactive Science Museum, explore the Adventure Park, and enjoy outdoor activities with your friends. The trip includes:
+        <br>• Interactive science workshops and experiments
+        <br>• Fun team-building activities and games
+        <br>• Supervised outdoor adventures
+        <br>• All meals and transportation included
+        <br>• Professional guides and teachers supervision
+        <br><strong>Age group:</strong> 11-16 years</p>
+        <button class="event-action">Reserve Your Spot</button>
+      </div>
+    </div>
+  
+    <div class="events-container">
+      <div class="event-card">
+        <img src="uploads/science-fair.jpg" alt="Science Fair" class="event-image">
+        <div class="event-content">
+          <span class="event-category">Academic</span>
+          <h3 class="event-title">Fun Science Day</h3>
+          <div class="event-info">
+            <span class="event-date"><i class="far fa-calendar"></i> Apr 22</span>
+            <span class="event-time"><i class="far fa-clock"></i> 9:00 AM</span>
+          </div>
+          <p class="event-description">Get ready for an exciting day of cool experiments! Build your own volcano, learn about dinosaurs, make slime, and discover amazing things about space. Fun prizes for all participants!</p>
+          <div class="event-footer">
+            <div class="event-participants">
+              <div class="participant-avatars">
+                <img src="uploads/uifaces-human-image.jpg" alt="Participant" class="participant-avatar">
+                <img src="uploads/uifaces-human-image (1).jpg" alt="Participant" class="participant-avatar">
+                <img src="uploads/uifaces-human-image (2).jpg" alt="Participant" class="participant-avatar">
+              </div>
+              <span class="participant-count">+42 Young Scientists</span>
+            </div>
+            <button class="event-action">Join Event</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <img src="uploads/parent-meeting.jpg" alt="Parent-Teacher Meeting" class="event-image">
+        <div class="event-content">
+          <span class="event-category">Parent Meeting</span>
+          <h3 class="event-title">Future Stars Meeting</h3>
+          <div class="event-info">
+            <span class="event-date"><i class="far fa-calendar"></i> May 5</span>
+            <span class="event-time"><i class="far fa-clock"></i> 2:00 PM</span>
+          </div>
+          <p class="event-description">A special meeting for students and parents to explore exciting subjects for next year! Learn about cool clubs you can join and get tips on becoming a super student!</p>
+          <div class="event-footer">
+            <div class="event-participants">
+              <div class="participant-avatars">
+                <img src="uploads/uifaces-human-image (3).jpg" alt="Participant" class="participant-avatar">
+                <img src="uploads/uifaces-human-image (4).jpg" alt="Participant" class="participant-avatar">
+              </div>
+              <span class="participant-count">+28 Registered</span>
+            </div>
+            <button class="event-action">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <img src="uploads/sports-day.jpg" alt="Sports Day" class="event-image">
+        <div class="event-content">
+          <span class="event-category">Sports</span>
+          <h3 class="event-title">Super Sports Challenge</h3>
+          <div class="event-info">
+            <span class="event-date"><i class="far fa-calendar"></i> Jun 10</span>
+            <span class="event-time"><i class="far fa-clock"></i> 8:00 AM</span>
+          </div>
+          <p class="event-description">The most fun sports day ever! Join exciting games like treasure hunt races, team challenges, and mini-Olympics. Every class competes for the Golden Trophy! Free snacks for all players!</p>
+          <div class="event-footer">
+            <div class="event-participants">
+              <div class="participant-avatars">
+                <img src="uploads/uifaces-human-image (5).jpg" alt="Participant" class="participant-avatar">
+                <img src="uploads/uifaces-human-image (6).jpg" alt="Participant" class="participant-avatar">
+                <img src="uploads/uifaces-human-image (7).jpg" alt="Participant" class="participant-avatar">
+              </div>
+              <span class="participant-count">+120 Players</span>
+            </div>
+            <button class="event-action">Join Team</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <img src="uploads/art-exhibition.jpg" alt="Art Exhibition" class="event-image">
+        <div class="event-content">
+          <span class="event-category">Cultural</span>
+          <h3 class="event-title">Creative Kids Festival</h3>
+          <div class="event-info">
+            <span class="event-date"><i class="far fa-calendar"></i> Jun 15</span>
+            <span class="event-time"><i class="far fa-clock"></i> 3:00 PM</span>
+          </div>
+          <p class="event-description">Show off your amazing talents! Draw, paint, take cool photos, make TikTok-style videos, or perform your favorite songs. Special prizes for the most creative ideas!</p>
+          <div class="event-footer">
+            <div class="event-participants">
+              <div class="participant-avatars">
+                <img src="uploads/uifaces-human-image (8).jpg" alt="Participant" class="participant-avatar">
+                <img src="uploads/uifaces-human-image (9).jpg" alt="Participant" class="participant-avatar">
+              </div>
+              <span class="participant-count">+35 Young Artists</span>
+            </div>
+            <button class="event-action">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  <script>
+    function showLogoutPopup() {
+      document.getElementById('logout-popup').style.display = 'flex';
+    }
+
+    function hideLogoutPopup() {
+      document.getElementById('logout-popup').style.display = 'none';
+    }
+
+    function confirmLogout() {
+      // Redirection simulée
+      window.location.href = 'login.html';
+    }
+
+    function showProfilePopup() {
+      document.getElementById('profile-popup').style.display = 'flex';
+    }
+
+    function hideProfilePopup() {
+      document.getElementById('profile-popup').style.display = 'none';
+    }
+
+    function showLogoutPopup() {
+      document.getElementById('logout-popup').style.display = 'flex';
+    }
+
+    function hideLogoutPopup() {
+      document.getElementById('logout-popup').style.display = 'none';
+    }
+
+    function confirmLogout() {
+      // Redirection vers la page de connexion par exemple :
+      window.location.href = 'ex.html';
+    }
+  </script>
+  </body>
+  
+  </html>
